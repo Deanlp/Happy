@@ -1,0 +1,10 @@
+// Cloudflare settings for the Happy Home website.
+// The "name" must match the project name you choose in the Cloudflare dashboard.
+{
+  "name": "happyhome",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
