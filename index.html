@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Home Appliance Care | Cleaning & Maintenance in Cape Town</title>
+<meta name="description" content="Professional appliance cleaning and maintenance in Cape Town. Oven deep cleans, dishwasher and washing machine services, fridge care and annual maintenance plans by trained technicians.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ EASY-EDIT COLOURS ============ */
+  :root {
+    --brand: #0f766e;        /* main teal */
+    --brand-dark: #115e59;
+    --accent: #f59e0b;       /* warm highlight */
+    --ink: #1c2431;          /* main text */
+    --muted: #5b6575;        /* secondary text */
+    --bg: #fbfaf7;           /* page background */
+    --card: #ffffff;
+    --soft: #eef6f4;         /* tinted section background */
+    --line: #e4e7ea;
+    --radius: 18px;
+    --shadow: 0 10px 30px -12px rgba(16, 40, 50, .18);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.15; margin: 0 0 .5em; font-weight: 600; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); letter-spacing: -.01em; }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--brand); }
+  img, svg { display: block; }
+
+  .wrap { width: min(1140px, 100% - 32px); margin-inline: auto; }
+  section { padding: clamp(64px, 9vw, 110px) 0; }
+  .eyebrow {
+    display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--brand); margin-bottom: 14px;
+  }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+  .center { text-align: center; }
+  .center .lead { margin-inline: auto; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 999px; font-weight: 600; text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    border: 2px solid transparent; cursor: pointer; font-size: 1rem; font-family: inherit;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 20px -8px rgba(15,118,110,.6); }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: #fff; }
+  .btn-whatsapp { background: #25d366; color: #fff; }
+  .btn svg { width: 20px; height: 20px; }
+
+  /* ============ HEADER ============ */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(251, 250, 247, .88); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: "Fraunces", serif; font-weight: 600; font-size: 1.2rem; }
+  .logo-mark { width: 38px; height: 38px; border-radius: 11px; background: var(--brand); display: grid; place-items: center; }
+  .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; }
+  .nav-links a:hover { color: var(--brand); }
+  .nav .btn { padding: 10px 18px; font-size: .92rem; }
+  @media (max-width: 860px) { .nav-links { display: none; } }
+
+  /* ============ HERO ============ */
+  .hero { padding-top: clamp(48px, 7vw, 90px); position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto auto; width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(15,118,110,.14), transparent 65%); z-index: -1;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .hero h1 em { font-style: normal; color: var(--brand); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 32px; }
+  .trust-row { display: flex; flex-wrap: wrap; gap: 22px; color: var(--muted); font-size: .92rem; }
+  .trust-row span { display: flex; align-items: center; gap: 8px; }
+  .trust-row svg { width: 18px; height: 18px; color: var(--brand); }
+
+  .hero-card {
+    background: var(--card); border-radius: 28px; padding: 28px; box-shadow: var(--shadow);
+    border: 1px solid var(--line); position: relative;
+  }
+  .hero-visual {
+    aspect-ratio: 4 / 3; border-radius: 20px;
+    background: linear-gradient(160deg, #d9efe9, #f4efe2);
+    display: grid; place-items: center; margin-bottom: 20px; overflow: hidden;
+  }
+  .hero-visual svg { width: 70%; height: auto; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center; }
+  .stat strong { display: block; font-family: "Fraunces", serif; font-size: 1.5rem; color: var(--brand); }
+  .stat small { color: var(--muted); font-size: .8rem; }
+  .badge-float {
+    position: absolute; top: -16px; right: 20px; background: var(--accent); color: #3b2500;
+    font-weight: 600; font-size: .82rem; padding: 8px 14px; border-radius: 999px; box-shadow: var(--shadow);
+  }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  /* ============ SERVICES ============ */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin-top: 48px; }
+  .service {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    display: flex; flex-direction: column;
+  }
+  .service:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
+  .icon {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--soft); color: var(--brand);
+    display: grid; place-items: center; margin-bottom: 18px;
+  }
+  .icon svg { width: 26px; height: 26px; }
+  .service p { color: var(--muted); font-size: .96rem; }
+  .service ul { list-style: none; padding: 0; margin: 0 0 18px; font-size: .92rem; }
+  .service li { padding-left: 24px; position: relative; margin-bottom: 6px; }
+  .service li::before {
+    content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 7px;
+    border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg);
+  }
+  .service .price { margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--line); font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
+  .service .price span { color: var(--muted); font-weight: 400; font-size: .88rem; }
+
+  /* ============ HOW IT WORKS ============ */
+  .soft { background: var(--soft); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; counter-reset: step; }
+  .step { position: relative; padding-top: 8px; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+    background: var(--brand); color: #fff; font-family: "Fraunces", serif; font-size: 1.2rem; margin-bottom: 16px;
+  }
+  .step p { color: var(--muted); font-size: .95rem; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ============ PLANS ============ */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; align-items: stretch; }
+  .plan {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 32px;
+    display: flex; flex-direction: column;
+  }
+  .plan.featured { background: var(--ink); color: #fff; border-color: var(--ink); transform: scale(1.03); box-shadow: var(--shadow); }
+  .plan.featured p, .plan.featured li { color: #c9d1db; }
+  .plan .amount { font-family: "Fraunces", serif; font-size: 2.4rem; margin: 8px 0 4px; }
+  .plan .amount small { font-family: "Inter", sans-serif; font-size: .95rem; font-weight: 400; opacity: .7; }
+  .plan ul { list-style: none; padding: 0; margin: 18px 0 26px; flex: 1; }
+  .plan li { padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid rgba(128,128,128,.15); font-size: .95rem; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .plan .btn { justify-content: center; }
+  .plan.featured .btn-primary { background: var(--accent); color: #3b2500; box-shadow: none; }
+  .tag { align-self: flex-start; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; background: var(--accent); color: #3b2500; padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
+  @media (max-width: 900px) { .plans { grid-template-columns: 1fr; } .plan.featured { transform: none; } }
+
+  /* ============ WHY US ============ */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .why-list { display: grid; gap: 22px; }
+  .why-item { display: flex; gap: 16px; }
+  .why-item .icon { flex: none; margin: 0; }
+  .why-item p { color: var(--muted); margin: 0; font-size: .96rem; }
+  .why-item h3 { margin-bottom: 4px; }
+  .quote-card {
+    background: var(--card); border-radius: 24px; padding: 36px; box-shadow: var(--shadow); border: 1px solid var(--line);
+  }
+  .quote-card blockquote { margin: 0 0 20px; font-family: "Fraunces", serif; font-size: 1.35rem; line-height: 1.45; }
+  .quote-card cite { font-style: normal; color: var(--muted); font-size: .92rem; }
+  .stars { color: var(--accent); letter-spacing: 3px; margin-bottom: 14px; }
+  @media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; } }
+
+  /* ============ AREAS ============ */
+  .areas { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; }
+  .areas span { background: #fff; border: 1px solid var(--line); padding: 8px 16px; border-radius: 999px; font-size: .92rem; }
+
+  /* ============ FAQ ============ */
+  .faq { max-width: 780px; margin: 40px auto 0; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 22px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 600; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--brand); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); padding-bottom: 8px; }
+
+  /* ============ CONTACT ============ */
+  .contact-box {
+    background: var(--ink); color: #fff; border-radius: 28px; padding: clamp(28px, 5vw, 56px);
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px;
+  }
+  .contact-box .lead { color: #c9d1db; }
+  .contact-details { display: grid; gap: 14px; margin-top: 26px; }
+  .contact-details a, .contact-details div { color: #fff; text-decoration: none; display: flex; gap: 12px; align-items: center; }
+  .contact-details svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
+  form { display: grid; gap: 14px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { font-size: .85rem; color: #c9d1db; display: grid; gap: 6px; }
+  input, select, textarea {
+    font: inherit; padding: 12px 14px; border-radius: 12px; border: 1px solid #39465a;
+    background: #243044; color: #fff; width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  textarea { min-height: 110px; resize: vertical; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: .82rem; }
+  .consent input { width: auto; margin-top: 4px; }
+  @media (max-width: 900px) { .contact-box { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+
+  /* ============ FOOTER ============ */
+  footer { padding: 48px 0 32px; color: var(--muted); font-size: .88rem; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 28px; }
+  footer a { color: var(--muted); }
+
+  /* Floating WhatsApp button */
+  .wa-float {
+    position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 58px; height: 58px; border-radius: 50%;
+    background: #25d366; display: grid; place-items: center; box-shadow: 0 10px 25px -8px rgba(0,0,0,.4);
+  }
+  .wa-float svg { width: 30px; height: 30px; color: #fff; }
+
+  /* Gentle fade-in on scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<!-- Reusable icon library (referenced below with <use href="#name">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></symbol>
+    <symbol id="i-oven" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h18"/><rect x="7" y="11" width="10" height="7" rx="1"/><path d="M7 5.5h.01M10 5.5h.01"/></symbol>
+    <symbol id="i-washer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13.5" r="5"/><path d="M8 5.5h.01M11 5.5h.01"/><path d="M9.5 14.5c1.5-1 3.5 1 5 0"/></symbol>
+    <symbol id="i-dish" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16"/><path d="M8 4.5h.01M16 4.5h4"/><path d="M8 12v6M12 12v6M16 12v6"/></symbol>
+    <symbol id="i-fridge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 5v2M9 13v3"/></symbol>
+    <symbol id="i-hood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v6h-4z"/><path d="M4 16 8 8h8l4 8z"/><path d="M4 16h16v2H4z"/><path d="M8 21c0-1 1-1 1-2M12 21c0-1 1-1 1-2M16 21c0-1 1-1 1-2"/></symbol>
+    <symbol id="i-dryer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13.5" r="5"/><path d="M8 5.5h.01M11 5.5h.01"/><path d="M12 11v5M10 12.5l2-1.5 2 1.5"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L2 10l8-8z" transform="scale(.9) translate(1 1)"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Happy Home Appliance Care, home">
+      <span class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M9 15c1.5 1.5 4.5 1.5 6 0"/></svg>
+      </span>
+      Happy Home
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#plans">Care plans</a></li>
+      <li><a href="#why">Why us</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Book a service</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Cape Town appliance care</span>
+      <h1>Appliances that run like new, <em>for longer.</em></h1>
+      <p class="lead">Professional deep cleaning and preventative maintenance for your oven, dishwasher, washing machine, fridge and more, done in your home by trained appliance technicians.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Get a free quote</a>
+        <!-- EDIT: replace 27XXXXXXXXX with your WhatsApp number (country code, no + or spaces) -->
+        <a href="https://wa.me/27XXXXXXXXX" class="btn btn-whatsapp" target="_blank" rel="noopener">
+          <svg><use href="#i-whatsapp"/></svg> WhatsApp us
+        </a>
+      </div>
+      <div class="trust-row">
+        <span><svg><use href="#i-shield"/></svg> Trained repair technicians</span>
+        <span><svg><use href="#i-clock"/></svg> On-time, booked slots</span>
+        <span><svg><use href="#i-leaf"/></svg> Appliance-safe products</span>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <span class="badge-float">Book your annual service</span>
+      <div class="hero-visual" aria-hidden="true">
+        <!-- Illustration: a sparkling clean oven -->
+        <svg viewBox="0 0 200 160">
+          <rect x="30" y="20" width="140" height="125" rx="12" fill="#fff" stroke="#0f766e" stroke-width="4"/>
+          <rect x="30" y="20" width="140" height="28" rx="12" fill="#0f766e"/>
+          <rect x="30" y="36" width="140" height="12" fill="#0f766e"/>
+          <circle cx="52" cy="34" r="6" fill="#fff"/><circle cx="72" cy="34" r="6" fill="#fff"/>
+          <rect x="120" y="30" width="36" height="8" rx="4" fill="#99d5cc"/>
+          <rect x="48" y="62" width="104" height="66" rx="8" fill="#e6f4f1" stroke="#0f766e" stroke-width="3"/>
+          <rect x="62" y="55" width="76" height="5" rx="2.5" fill="#0f766e"/>
+          <path d="M60 110h80" stroke="#99d5cc" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#f59e0b">
+            <path d="M170 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+            <path d="M22 60l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+            <path d="M140 80l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+          </g>
+        </svg>
+      </div>
+      <!-- EDIT: replace with your real numbers -->
+      <div class="stat-row">
+        <div class="stat"><strong>10+</strong><small>Years' experience</small></div>
+        <div class="stat"><strong>6</strong><small>Appliance types</small></div>
+        <div class="stat"><strong>12 mo</strong><small>Workmanship guarantee</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">What we do</span>
+      <h2>Cleaning and maintenance, done properly</h2>
+      <p class="lead">We're appliance technicians, not general cleaners. Every visit includes a health check, so small problems get caught before they turn into expensive repairs.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service reveal">
+        <div class="icon"><svg><use href="#i-oven"/></svg></div>
+        <h3>Oven deep clean</h3>
+        <p>Racks, glass, door seal and cavity cleaned back to bright, without harsh chemicals that damage enamel.</p>
+        <ul><li>Door glass removed and cleaned between panes</li><li>Fan and element check</li><li>Seal and hinge inspection</li></ul>
+        <div class="price">Oven &amp; hob <span><!-- EDIT -->Quote on request</span></div>
+      </article>
+
+      <article class="service reveal">
+        <div class="icon"><svg><use href="#i-dish"/></svg></div>
+        <h3>Dishwasher service</h3>
+        <p>Cape Town's hard water builds up scale fast. We descale, clear the filters and check the spray arms.</p>
+        <ul><li>Filter, sump and spray-arm clean</li><li>Descale and odour treatment</li><li>Hose and leak check</li></ul>
+        <div class="price">Per machine <span>Quote on request</span></div>
+      </article>
+
+      <article class="service reveal">
+        <div class="icon"><svg><use href="#i-washer"/></svg></div>
+        <h3>Washing machine care</h3>
+        <p>Removes the mould, detergent build-up and smells hiding in the drum, seal and pump.</p>
+        <ul><li>Door seal and drawer deep clean</li><li>Drum hygiene cycle</li><li>Pump filter and inlet hose check</li></ul>
+        <div class="price">Per machine <span>Quote on request</span></div>
+      </article>
+
+      <article class="service reveal">
+        <div class="icon"><svg><use href="#i-fridge"/></svg></div>
+        <h3>Fridge &amp; freezer care</h3>
+        <p>Clean condenser coils and good seals mean lower electricity bills and food that stays fresh.</p>
+        <ul><li>Condenser coil and vent clean</li><li>Door seal test</li><li>Drain-hole clearing and temperature check</li></ul>
+        <div class="price">Per unit <span>Quote on request</span></div>
+      </article>
+
+      <article class="service reveal">
+        <div class="icon"><svg><use href="#i-hood"/></svg></div>
+        <h3>Extractor hood degrease</h3>
+        <p>Grease-clogged filters cut suction and are a fire risk. We degrease the canopy and filters.</p>
+        <ul><li>Metal filters degreased</li><li>Carbon filter replacement</li><li>Fan and light check</li></ul>
+        <div class="price">Per hood <span>Quote on request</span></div>
+      </article>
+
+      <article class="service reveal">
+        <div class="icon"><svg><use href="#i-dryer"/></svg></div>
+        <h3>Tumble dryer safety clean</h3>
+        <p>Lint build-up is one of the leading causes of dryer fires. We clear it and check the airflow.</p>
+        <ul><li>Lint trap and housing clean</li><li>Vent hose and condenser clear</li><li>Heat and sensor check</li></ul>
+        <div class="price">Per dryer <span>Quote on request</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="soft">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">How it works</span>
+      <h2>Four simple steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Tell us what you need</h3><p>Send a WhatsApp or fill in the form with your appliances and suburb.</p></div>
+      <div class="step reveal"><h3>Get a fixed quote</h3><p>You get a clear price upfront. No surprises on the day.</p></div>
+      <div class="step reveal"><h3>We come to you</h3><p>A technician arrives in your booked slot with everything they need.</p></div>
+      <div class="step reveal"><h3>Get a health report</h3><p>You get a short report on each appliance's condition and anything to watch.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARE PLANS ============ -->
+<section id="plans">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Annual care plans</span>
+      <h2>Set it and forget it</h2>
+      <p class="lead">We remind you when a visit is due and book it in. Plan members get priority repair bookings.</p>
+    </div>
+    <!-- EDIT: set your own plan names, prices and inclusions -->
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Essentials</h3>
+        <p>For smaller homes and flats.</p>
+        <div class="amount">R___ <small>/ year</small></div>
+        <ul><li>1 visit per year</li><li>Up to 2 appliances</li><li>Health report</li><li>10% off repairs</li></ul>
+        <a href="#contact" class="btn btn-ghost">Choose Essentials</a>
+      </div>
+      <div class="plan featured reveal">
+        <span class="tag">Most popular</span>
+        <h3>Family Home</h3>
+        <p>The full kitchen and laundry, covered.</p>
+        <div class="amount">R___ <small>/ year</small></div>
+        <ul><li>2 visits per year</li><li>Up to 5 appliances</li><li>Health report and reminders</li><li>15% off repairs</li><li>Priority booking</li></ul>
+        <a href="#contact" class="btn btn-primary">Choose Family Home</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Landlord &amp; Airbnb</h3>
+        <p>For rentals and holiday lets.</p>
+        <div class="amount">R___ <small>/ year</small></div>
+        <ul><li>Visits between guests or tenants</li><li>Multiple properties</li><li>Photo report for your records</li><li>Priority repair callouts</li></ul>
+        <a href="#contact" class="btn btn-ghost">Get a quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section id="why" class="soft">
+  <div class="wrap why-grid">
+    <div>
+      <span class="eyebrow">Why Happy Home</span>
+      <h2>Cleaned by people who actually repair appliances</h2>
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="icon"><svg><use href="#i-tool"/></svg></div>
+          <div><h3>Repair-trained technicians</h3><p>We know how your appliance is built inside, so nothing gets damaged and problems get spotted early.</p></div>
+        </div>
+        <div class="why-item reveal">
+          <div class="icon"><svg><use href="#i-shield"/></svg></div>
+          <div><h3>Guaranteed workmanship</h3><p>Every job is backed by our workmanship guarantee. If something's not right, we come back.</p></div>
+        </div>
+        <div class="why-item reveal">
+          <div class="icon"><svg><use href="#i-leaf"/></svg></div>
+          <div><h3>Safe for your appliance and your family</h3><p>We use manufacturer-approved, food-safe products, never abrasive cleaners that void warranties.</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- EDIT: replace with a real customer review (with their permission) -->
+    <div class="quote-card reveal">
+      <div class="stars">★★★★★</div>
+      <blockquote>“Add a real customer review here. Short, specific reviews work best, for example what was wrong and how it felt afterwards.”</blockquote>
+      <cite>Customer name, Suburb</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE AREAS ============ -->
+<section>
+  <div class="wrap center">
+    <span class="eyebrow">Where we work</span>
+    <h2>Serving greater Cape Town</h2>
+    <!-- EDIT: list the suburbs you actually cover -->
+    <div class="areas">
+      <span>Atlantic Seaboard</span><span>City Bowl</span><span>Southern Suburbs</span><span>Northern Suburbs</span>
+      <span>Durbanville</span><span>Table View</span><span>Constantia</span><span>Somerset West</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="soft">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently asked</h2>
+    </div>
+    <div class="faq">
+      <details><summary>How often should my appliances be serviced?</summary><p>Most households do well with a yearly service. With Cape Town's hard water, dishwashers and washing machines benefit from a visit every six months if they're used daily.</p></details>
+      <details><summary>How long does a visit take?</summary><p>An oven deep clean takes around 2 to 3 hours. Dishwasher, washing machine and fridge services take about an hour each.</p></details>
+      <details><summary>Do you work on all brands?</summary><p>Yes. We clean and maintain all major brands. If we find a fault during a service, we'll quote for the repair before doing anything.</p></details>
+      <details><summary>Do I need to be home?</summary><p>Someone needs to let us in. You don't need to stay for the whole visit, and we'll send you the health report when we're done.</p></details>
+      <details><summary>How do I pay?</summary><p>By EFT or card on completion. Care plans can be paid annually upfront.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <span class="eyebrow" style="color:var(--accent)">Book a service</span>
+        <h2>Get a free, no-obligation quote</h2>
+        <p class="lead">Tell us which appliances you'd like serviced and we'll reply within one working day.</p>
+        <!-- EDIT: your real contact details -->
+        <div class="contact-details">
+          <a href="tel:+27XXXXXXXXX"><svg><use href="#i-phone"/></svg> 0XX XXX XXXX</a>
+          <a href="https://wa.me/27XXXXXXXXX" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg> WhatsApp us</a>
+          <a href="mailto:hello@example.co.za"><svg><use href="#i-mail"/></svg> hello@example.co.za</a>
+          <div><svg><use href="#i-clock"/></svg> Mon to Fri 08:00 to 17:00, Sat 08:00 to 12:00</div>
+        </div>
+      </div>
+
+      <!-- This form opens WhatsApp with the details filled in, so no server is needed. -->
+      <form id="quote-form">
+        <div class="row">
+          <label>Name<input name="name" required autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>Suburb<input name="suburb" required></label>
+          <label>Service
+            <select name="service">
+              <option>Oven deep clean</option>
+              <option>Dishwasher service</option>
+              <option>Washing machine care</option>
+              <option>Fridge &amp; freezer care</option>
+              <option>Extractor hood degrease</option>
+              <option>Tumble dryer safety clean</option>
+              <option>Annual care plan</option>
+              <option>Several appliances</option>
+            </select>
+          </label>
+        </div>
+        <label>Appliance brand(s) and anything else we should know<textarea name="notes"></textarea></label>
+        <label class="consent"><input type="checkbox" required> I agree that Happy Home may use these details to contact me about my quote, as set out in the privacy policy.</label>
+        <button class="btn btn-primary" type="submit" style="justify-content:center;background:var(--accent);color:#3b2500">Send via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot">
+    <!-- EDIT: add your company registration number -->
+    <div>© <span id="year"></span> Happy Home Appliance Repairs (Pty) Ltd · Reg. no. ____/______/07 · Cape Town</div>
+    <div><a href="#">Privacy policy (POPIA)</a> · <a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/27XXXXXXXXX" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg><use href="#i-whatsapp"/></svg>
+</a>
+
+<script>
+  // EDIT: your WhatsApp number (country code, no + or spaces)
+  const WHATSAPP_NUMBER = "27XXXXXXXXX";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Turn the form into a pre-filled WhatsApp message
+  document.getElementById("quote-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const msg =
+      `Hi Happy Home, I'd like a quote.\n\n` +
+      `Name: ${f.get("name")}\nPhone: ${f.get("phone")}\nSuburb: ${f.get("suburb")}\n` +
+      `Service: ${f.get("service")}\nNotes: ${f.get("notes") || "-"}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  });
+
+  // Fade sections in as you scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
