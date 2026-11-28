@@ -80,3 +80,12 @@ export function hoursText(): string {
 export function tradingAsLine(): string {
   return `${business.tradingName} is a trading name of ${business.legalName}`;
 }
+
+/** "12+" from `foundedYear`, or the placeholder text while the year has not been supplied. */
+export function yearsInBusiness(now: Date = new Date()): string {
+  const year = Number(business.foundedYear);
+  if (!Number.isInteger(year) || year < 1900 || year > now.getFullYear()) {
+    return String(business.foundedYear);
+  }
+  return `${now.getFullYear() - year}+`;
+}

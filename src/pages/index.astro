@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import {
   business,
   hoursText,
+  yearsInBusiness,
   mailHref,
   telHref,
   whatsappHref,
@@ -55,7 +56,7 @@ const description =
             <svg>
               <use href="#i-leaf" />
             </svg>{" "}
-            Appliance-safe products
+            Careful, non-abrasive cleaning
           </span>
         </div>
       </div>
@@ -99,10 +100,10 @@ const description =
             </g>
           </svg>
         </div>
-        <!-- EDIT: replace with your real numbers -->
+        <!-- Numbers come from src/data/business.json (foundedYear, guaranteeMonths). -->
         <div class="stat-row">
           <div class="stat">
-            <strong>10+</strong>
+            <strong>{yearsInBusiness()}</strong>
             <small>Years' experience</small>
           </div>
           <div class="stat">
@@ -110,8 +111,8 @@ const description =
             <small>Appliance types</small>
           </div>
           <div class="stat">
-            <strong>12 mo</strong>
-            <small>Workmanship guarantee</small>
+            <strong>{business.guaranteeMonths} mo</strong>
+            <small>Guarantee on parts and labour</small>
           </div>
         </div>
       </div>
@@ -160,8 +161,8 @@ const description =
           </div>
           <h3>Dishwasher service</h3>
           <p>
-            Cape Town's hard water builds up scale fast. We descale, clear the filters and check the
-            spray arms.
+            Food residue, clogged filters and blocked spray arms are the usual causes of poor
+            results. We clear the filter and sump, descale where needed and check the spray arms.
           </p>
           <ul>
             <li>Filter, sump and spray-arm clean</li>
@@ -382,8 +383,9 @@ const description =
             <div>
               <h3>Guaranteed workmanship</h3>
               <p>
-                Every job is backed by our workmanship guarantee. If something's not right, we come
-                back.
+                Every repair carries a guarantee on parts and labour of at least 3 months under the
+                Consumer Protection Act, or longer where we say so in writing. If something's not
+                right, we come back.
               </p>
             </div>
           </div>
@@ -394,23 +396,14 @@ const description =
               </svg>
             </div>
             <div>
-              <h3>Safe for your appliance and your family</h3>
+              <h3>Gentle on your appliances</h3>
               <p>
-                We use manufacturer-approved, food-safe products, never abrasive cleaners that void
-                warranties.
+                We avoid abrasive cleaners that can scratch enamel and damage seals, and we check
+                your appliance's manual before we use any product on it.
               </p>
             </div>
           </div>
         </div>
-      </div>
-      <!-- EDIT: replace with a real customer review (with their permission) -->
-      <div class="quote-card reveal">
-        <div class="stars">★★★★★</div>
-        <blockquote>
-          “Add a real customer review here. Short, specific reviews work best, for example what was
-          wrong and how it felt afterwards.”
-        </blockquote>
-        <cite>Customer name, Suburb</cite>
       </div>
     </div>
   </section>
@@ -445,8 +438,9 @@ const description =
         <details>
           <summary>How often should my appliances be serviced?</summary>
           <p>
-            Most households do well with a yearly service. With Cape Town's hard water, dishwashers
-            and washing machines benefit from a visit every six months if they're used daily.
+            Most households do well with a yearly service. Dishwashers and washing machines that are
+            used every day benefit from a visit every six months, especially with heavy detergent
+            use or borehole water.
           </p>
         </details>
         <details>
@@ -554,7 +548,7 @@ const description =
           </label>
           <label class="consent">
             <input type="checkbox" required /> I agree that {business.tradingName} may use these
-            details to contact me about my quote, as set out in the privacy policy.
+            details to contact me about my quote.
           </label>
           <button
             class="btn btn-primary"
