@@ -1,0 +1,17 @@
+---
+import { business, tradingAsLine } from "../lib/business";
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      {`© ${year} ${tradingAsLine()} · Reg. no. ${business.registrationNumber} · ${business.address.city}`}
+    </div>
+    <!-- Privacy and Terms pages are built in #34 and #35; links stay as placeholders until then. -->
+    <div>
+      <a href="#">Privacy policy (POPIA)</a> · <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
