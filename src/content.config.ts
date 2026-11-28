@@ -56,8 +56,12 @@ const faqs = defineCollection({
   loader: md("faqs"),
   schema: z.object({
     question: z.string(),
+    topic: z.enum(["booking", "pricing", "warranty", "smeg", "parts", "areas", "services"]),
+    /** Extra tags used to pull FAQs onto other pages, e.g. an appliance slug. */
     tags: z.array(z.string()).default([]),
     order: z.number().default(100),
+    /** Draft FAQs are not published. Used for answers that wait on an owner decision. */
+    draft: z.boolean().default(false),
   }),
 });
 
