@@ -32,21 +32,31 @@ const suburbs = defineCollection({
   schema: z.object({
     name: z.string(),
     region: z.enum([
-      "City Bowl",
       "Atlantic Seaboard",
+      "Constantia & surrounds",
       "Southern Suburbs",
+      "City Bowl",
       "Northern Suburbs",
       "West Coast",
       "Helderberg",
       "Deep South",
       "Winelands",
     ]),
-    responseTime: z.string().optional(),
+    /** One line for cards and the areas hub. */
+    summary: z.string(),
+    /** Real places in or beside the suburb. Facts only. */
+    landmarks: z.array(z.string()).default([]),
+    /** Typical homes and streets, as they affect a visit. */
+    homes: z.string().optional(),
+    /** Practical notes for visits, e.g. access, parking, gates. */
+    visitNotes: z.array(z.string()).default([]),
     neighbours: z.array(z.string()).default([]),
-    localFacts: z.array(z.string()).default([]),
-    recentJobs: z
-      .array(z.object({ date: z.coerce.date(), appliance: z.string(), summary: z.string() }))
-      .default([]),
+    /**
+     * Completed jobs in this suburb since 2023, from Bigin ("Closed Job Complete").
+     * Shown on the page only from MIN_JOBS_TO_SHOW upwards. Owner confirms before publishing.
+     */
+    jobsCompleted: z.number().int().nonnegative().optional(),
+    order: z.number().default(100),
     draft: z.boolean().default(false),
   }),
 });

@@ -4,34 +4,44 @@
  * legacy page styles are migrated to tokens (see #45), because they still use some fixed colours.
  *
  * Contrast (WCAG): every text/background pair below is at least 4.5:1. Measured ratios:
- *   cta text on cta .......... 5.47   cta-hover text on cta-hover .. 7.58
- *   whatsapp text on whatsapp  5.95   ink on bg ................. 14.95
- *   muted on bg .............. 5.65   brand on bg ............... 5.24
- *   accent-ink on accent ..... 6.74
+ *   white on brand/cta ....... 12.03  white on cta-hover ......... 15.12
+ *   ink on bg ................ 16.33  muted on bg ............... 5.73
+ *   muted on soft ............ 5.29  accent-text on bg .......... 5.04
+ *   accent-text on soft ...... 4.66  on-deep on deep ........... 13.88
+ *   on-deep-muted on deep .... 9.03  accent-light on deep ....... 8.38
+ *   cta-on-dark-text on cta-on-dark 9.62   whatsapp text on whatsapp 5.95
  */
 :root {
-  /* Brand */
-  --brand: #0f766e;
-  --brand-dark: #115e59;
-  --accent: #f59e0b;
-  --accent-ink: #3b2500;
+  /* Brand: deep pine with brass. Calm, dark surfaces and warm neutrals. */
+  --brand: #0f3d38;
+  --brand-dark: #0a2b28;
+  --deep: #0d2623; /* dark section surface */
+  --accent: #b08d4f; /* brass: lines, icons, small details */
+  --accent-light: #d9b873; /* brass on dark surfaces */
+  --accent-text: #85642a; /* brass for small text on light surfaces */
+  --accent-ink: #1b1406;
 
-  /* The call-to-action colour. Use it only for Call, WhatsApp and Book buttons so it keeps its meaning. */
-  --cta: #0f766e;
-  --cta-hover: #115e59;
+  /* The call-to-action colour. Use it only for Call, WhatsApp and Book buttons so it keeps its meaning.
+     On dark surfaces the same buttons switch to --cta-on-dark. */
+  --cta: #0f3d38;
+  --cta-hover: #0a2b28;
   --cta-text: #ffffff;
+  --cta-on-dark: #d9b873;
+  --cta-on-dark-text: #1b1406;
   --whatsapp: #0c7339;
   --whatsapp-hover: #0b6e37;
   --whatsapp-text: #ffffff;
-  --focus-ring: #f59e0b;
+  --focus-ring: #b08d4f;
 
   /* Text and surfaces */
-  --ink: #1c2431;
-  --muted: #5b6575;
-  --bg: #fbfaf7;
+  --ink: #15191e;
+  --muted: #5a626b;
+  --bg: #f7f6f3;
   --card: #ffffff;
-  --soft: #eef6f4;
-  --line: #e4e7ea;
+  --soft: #efede8;
+  --line: #e3e0d9;
+  --on-deep: #f3efe6;
+  --on-deep-muted: #b9c6c1;
 
   /* Status */
   --success: #166534;
@@ -39,18 +49,18 @@
   --error: #b91c1c;
 
   /* Type */
-  --font-display: "Fraunces", serif;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
   --text-xs: 0.78rem;
   --text-sm: 0.88rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.35rem;
-  --text-2xl: clamp(1.6rem, 3vw, 2rem);
-  --text-3xl: clamp(2rem, 4.5vw, 3rem);
-  --text-4xl: clamp(2.4rem, 6vw, 3.75rem);
-  --leading-tight: 1.15;
-  --leading-body: 1.6;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.9rem, 3.4vw, 2.6rem);
+  --text-3xl: clamp(2.4rem, 5vw, 3.6rem);
+  --text-4xl: clamp(2.9rem, 7vw, 5rem);
+  --leading-tight: 1.08;
+  --leading-body: 1.65;
 
   /* Spacing (4px base) */
   --space-1: 0.25rem;
@@ -61,13 +71,14 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4.5rem;
+  --section-y: clamp(64px, 9vw, 120px);
 
-  /* Shape and depth */
-  --radius-sm: 8px;
-  --radius: 18px;
+  /* Shape and depth: square-ish and flat. Hairlines instead of shadows. */
+  --radius-sm: 4px;
+  --radius: 6px;
   --radius-pill: 999px;
-  --shadow: 0 10px 30px -12px rgba(16, 40, 50, 0.18);
-  --shadow-cta: 0 8px 20px -8px rgba(15, 118, 110, 0.6);
+  --shadow: 0 1px 0 rgba(21, 25, 30, 0.04);
+  --shadow-cta: none;
 }
 
 :root[data-theme="dark"] {

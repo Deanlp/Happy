@@ -1,22 +1,83 @@
 {
   "$comment": "Header and footer links. A link with \"enabled\": false stays hidden until its page exists, so the site never shows a dead link. Turn each on in the pull request that builds the page.",
   "main": [
-    { "label": "Services", "href": "/#services", "enabled": true, "dropdown": "services" },
-    { "label": "Care plans", "href": "/#plans", "enabled": true },
-    { "label": "SMEG authorised", "href": "/smeg-authorised-service-agent/", "enabled": false },
-    { "label": "Pricing", "href": "/pricing/", "enabled": false },
-    { "label": "Areas", "href": "/areas-we-serve/", "enabled": false },
-    { "label": "Reviews", "href": "/reviews/", "enabled": false },
-    { "label": "Why us", "href": "/#why", "enabled": true },
-    { "label": "FAQ", "href": "/#faq", "enabled": true },
-    { "label": "Contact", "href": "/#contact", "enabled": true }
+    {
+      "label": "Services",
+      "href": "/#services",
+      "enabled": true,
+      "dropdown": "services"
+    },
+    {
+      "label": "Care plans",
+      "href": "/#plans",
+      "enabled": true
+    },
+    {
+      "label": "SMEG authorised",
+      "href": "/smeg-authorised-service-agent/",
+      "enabled": false
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/",
+      "enabled": false
+    },
+    {
+      "label": "Areas",
+      "href": "/areas-we-serve/",
+      "enabled": true
+    },
+    {
+      "label": "Reviews",
+      "href": "/reviews/",
+      "enabled": false
+    },
+    {
+      "label": "Why us",
+      "href": "/#why",
+      "enabled": true
+    },
+    {
+      "label": "FAQ",
+      "href": "/#faq",
+      "enabled": true
+    },
+    {
+      "label": "Contact",
+      "href": "/#contact",
+      "enabled": true
+    }
   ],
   "footer": [
-    { "label": "Privacy policy", "href": "/privacy/", "enabled": false },
-    { "label": "Terms", "href": "/terms/", "enabled": false },
-    { "label": "PAIA manual", "href": "/paia/", "enabled": false },
-    { "label": "Guarantee", "href": "/guarantee/", "enabled": false },
-    { "label": "Pricing", "href": "/pricing/", "enabled": false },
-    { "label": "Areas we serve", "href": "/areas-we-serve/", "enabled": false }
+    {
+      "label": "Privacy policy",
+      "href": "/privacy/",
+      "enabled": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "enabled": false
+    },
+    {
+      "label": "PAIA manual",
+      "href": "/paia/",
+      "enabled": false
+    },
+    {
+      "label": "Guarantee",
+      "href": "/guarantee/",
+      "enabled": false
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/",
+      "enabled": false
+    },
+    {
+      "label": "Areas we serve",
+      "href": "/areas-we-serve/",
+      "enabled": true
+    }
   ]
 }

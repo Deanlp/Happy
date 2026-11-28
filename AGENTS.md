@@ -20,7 +20,9 @@ This is the website for **Happy Appliances**, a SMEG-authorised appliance repair
 - Every trust or product claim ("food-safe", "manufacturer-approved", "fastest", "cheapest") needs evidence on file under the ARB Code. Don't add new claims. Flag unsubstantiated ones in the pull request.
 - Guarantee wording: repairs carry at least **3 months on parts and labour** under the Consumer Protection Act (s57), "or longer where we say so in writing". Never present the 3-month minimum as a perk.
 - Cape Town tap water is soft. Don't claim hard water causes scale.
-- Photos of people only with signed consent. Don't use stock photos of people presented as staff.
+- **Photography is lifestyle only:** people enjoying their kitchens and appliances (cooking, baking, coffee, family meals). Never technicians, repairs in progress, tools or open appliances. Never present stock photos of people as staff.
+- Photos go in `src/assets/lifestyle/` and are recorded in `src/data/photos.json` with photographer, source and licence. Only use photos under a licence that allows commercial use without a model-release problem (Unsplash and Pexels "free" licences; not Unsplash+). Check the photo itself before adding it: no visible third-party brand logos and no SMEG products.
+- Photos of real people (customers or staff) only with signed consent.
 - Read `reports/Appliance repair marketing action plan.md` and `research_notes/` before writing copy. They hold the compliance rules and market facts.
 
 ## Style
