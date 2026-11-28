@@ -1,5 +1,6 @@
-// Placeholder guard: fails a production build while any {{PLACEHOLDER}} remains,
-// so an unconfirmed phone number, fee or claim can never go live.
+// Placeholder guard: fails a production build if any {{PLACEHOLDER}} would be shown on a page,
+// so an unconfirmed phone number, fee or claim can never go live. Placeholders in business.json that no page
+// shows (pages hide missing facts) are fine.
 // Runs after `astro build`. Only enforced when SITE_ENV=production.
 import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
@@ -18,10 +19,6 @@ async function* walk(dir) {
 }
 
 const findings = [];
-const business = await readFile(join(ROOT, "src/data/business.json"), "utf8");
-for (const match of new Set(business.match(PATTERN) ?? [])) {
-  findings.push(`src/data/business.json: ${match}`);
-}
 try {
   for await (const file of walk(DIST)) {
     const text = await readFile(file, "utf8");
@@ -41,7 +38,9 @@ if (findings.length === 0) {
     `Placeholder guard: ${findings.length} unfilled placeholder(s). Production build blocked.\n`,
   );
   for (const f of findings) console.error(`  ${f}`);
-  console.error("\nFill these in src/data/business.json (see GitHub issue #1).");
+  console.error(
+    "\nFill these in src/data/business.json (see GitHub issue #1), or make the page hide them.",
+  );
   process.exit(1);
 } else {
   console.warn(

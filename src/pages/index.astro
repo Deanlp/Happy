@@ -4,6 +4,7 @@ import Photo from "../components/Photo.astro";
 import ContactCTAs from "../components/ContactCTAs.astro";
 import {
   business,
+  isPlaceholder,
   hoursText,
   yearsInBusiness,
   mailHref,
@@ -11,6 +12,13 @@ import {
   whatsappHref,
   whatsappNumber,
 } from "../lib/business";
+
+// Numbers come from src/data/business.json. A number that hasn't been supplied yet is left out.
+const stats = [
+  { value: yearsInBusiness(), label: "Years' experience" },
+  { value: "6", label: "Appliance types" },
+  { value: `${business.guaranteeMonths} mo`, label: "Guarantee on parts and labour" },
+].filter((st) => !isPlaceholder(st.value));
 
 const title = `${business.tradingName} | Cleaning & Maintenance in Cape Town`;
 const description =
@@ -58,22 +66,18 @@ const description =
   </section>
 
   <!-- Numbers come from src/data/business.json (foundedYear, guaranteeMonths). -->
-  <div class="stat-strip">
-    <div class="wrap stat-strip-inner">
-      <div class="stat">
-        <strong>{yearsInBusiness()}</strong>
-        <small>Years' experience</small>
-      </div>
-      <div class="stat">
-        <strong>6</strong>
-        <small>Appliance types</small>
-      </div>
-      <div class="stat">
-        <strong>{business.guaranteeMonths} mo</strong>
-        <small>Guarantee on parts and labour</small>
+  {stats.length >= 2 && (
+    <div class="stat-strip">
+      <div class="wrap stat-strip-inner">
+        {stats.map((st) => (
+          <div class="stat">
+            <strong>{st.value}</strong>
+            <small>{st.label}</small>
+          </div>
+        ))}
       </div>
     </div>
-  </div>
+  )}
 
   <!-- ============ SERVICES ============ -->
   <section id="services">
@@ -280,7 +284,7 @@ const description =
           <h3>Essentials</h3>
           <p>For smaller homes and flats.</p>
           <div class="amount">
-            R___ <small>/ year</small>
+            Price on request <small>per year</small>
           </div>
           <ul>
             <li>1 visit per year</li>
@@ -297,7 +301,7 @@ const description =
           <h3>Family Home</h3>
           <p>The full kitchen and laundry, covered.</p>
           <div class="amount">
-            R___ <small>/ year</small>
+            Price on request <small>per year</small>
           </div>
           <ul>
             <li>2 visits per year</li>
@@ -314,7 +318,7 @@ const description =
           <h3>Landlord &amp; Airbnb</h3>
           <p>For rentals and holiday lets.</p>
           <div class="amount">
-            R___ <small>/ year</small>
+            Price on request <small>per year</small>
           </div>
           <ul>
             <li>Visits between guests or tenants</li>
