@@ -3,6 +3,8 @@
 // Astro builds the static site into ./dist, which the Worker serves as static assets.
 {
   "name": "happyhome",
+  // Builds the site before every deploy, so it works whatever the Cloudflare dashboard's build command says.
+  "build": { "command": "npm run build" },
   "compatibility_date": "2025-11-01",
   "assets": {
     "directory": "./dist",
