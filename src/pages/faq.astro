@@ -1,0 +1,59 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FAQ from "../components/FAQ.astro";
+import { business, telHref, whatsappHref } from "../lib/business";
+import { TOPIC_TITLES, getFaqs, plainText } from "../lib/faqs";
+
+const all = await getFaqs();
+const topics = Object.entries(TOPIC_TITLES)
+  .map(([topic, title]) => ({ topic, title, entries: all.filter((e) => e.data.topic === topic) }))
+  .filter((t) => t.entries.length > 0);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: all.map((e) => ({
+    "@type": "Question",
+    name: e.data.question,
+    acceptedAnswer: { "@type": "Answer", text: plainText(e.body ?? "") },
+  })),
+};
+---
+
+<Layout
+  title={`Frequently asked questions | ${business.tradingName}`}
+  description="Answers about booking a repair, call-out fees, quotes, guarantees, manufacturer warranties and the areas we serve in Cape Town."
+>
+  <section>
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Questions</span>
+        <h1>Frequently asked questions</h1>
+        <p class="lead">
+          Can't find your answer? <a href={telHref()}>Call us</a> or{" "}
+          <a href={whatsappHref()} target="_blank" rel="noopener">
+            send a WhatsApp message
+          </a>
+          .
+        </p>
+      </div>
+      {topics.map((t) => (
+        <>
+          <h2 id={t.topic} class="faq-topic">
+            {t.title}
+          </h2>
+          <FAQ entries={t.entries} schema={false} />
+        </>
+      ))}
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</Layout>
+
+<style is:global>
+  .faq-topic {
+    max-width: 780px;
+    margin: 48px auto 0;
+    font-size: 1.4rem;
+  }
+</style>
