@@ -1,8 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Photo from "../components/Photo.astro";
+import ContactCTAs from "../components/ContactCTAs.astro";
 import {
   business,
   hoursText,
+  yearsInBusiness,
   mailHref,
   telHref,
   whatsappHref,
@@ -16,107 +19,61 @@ const description =
 
 <Layout title={title} description={description}>
   <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Cape Town appliance care</span>
-        <h1>
-          Appliances that run like new, <em>for longer.</em>
-        </h1>
-        <p class="lead">
-          Professional deep cleaning and preventative maintenance for your oven, dishwasher, washing
-          machine, fridge and more, done in your home by trained appliance technicians.
-        </p>
-        <div class="hero-ctas">
-          <a href="#contact" class="btn btn-primary">
-            Get a free quote
-          </a>
-          <a href={whatsappHref()} class="btn btn-whatsapp" target="_blank" rel="noopener">
-            <svg>
-              <use href="#i-whatsapp" />
-            </svg>{" "}
-            WhatsApp us
-          </a>
-        </div>
-        <div class="trust-row">
-          <span>
-            <svg>
-              <use href="#i-shield" />
-            </svg>{" "}
-            Trained repair technicians
-          </span>
-          <span>
-            <svg>
-              <use href="#i-clock" />
-            </svg>{" "}
-            On-time, booked slots
-          </span>
-          <span>
-            <svg>
-              <use href="#i-leaf" />
-            </svg>{" "}
-            Appliance-safe products
-          </span>
-        </div>
-      </div>
-
-      <div class="hero-card reveal">
-        <span class="badge-float">Book your annual service</span>
-        <div class="hero-visual" aria-hidden="true">
-          <!-- Illustration: a sparkling clean oven -->
-          <svg viewBox="0 0 200 160">
-            <rect
-              x="30"
-              y="20"
-              width="140"
-              height="125"
-              rx="12"
-              fill="#fff"
-              stroke="#0f766e"
-              stroke-width="4"
-            />
-            <rect x="30" y="20" width="140" height="28" rx="12" fill="#0f766e" />
-            <rect x="30" y="36" width="140" height="12" fill="#0f766e" />
-            <circle cx="52" cy="34" r="6" fill="#fff" />
-            <circle cx="72" cy="34" r="6" fill="#fff" />
-            <rect x="120" y="30" width="36" height="8" rx="4" fill="#99d5cc" />
-            <rect
-              x="48"
-              y="62"
-              width="104"
-              height="66"
-              rx="8"
-              fill="#e6f4f1"
-              stroke="#0f766e"
-              stroke-width="3"
-            />
-            <rect x="62" y="55" width="76" height="5" rx="2.5" fill="#0f766e" />
-            <path d="M60 110h80" stroke="#99d5cc" stroke-width="3" stroke-linecap="round" />
-            <g fill="#f59e0b">
-              <path d="M170 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" />
-              <path d="M22 60l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />
-              <path d="M140 80l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" />
-            </g>
+  <section class="hero hero-photo">
+    <div class="hero-media">
+      <Photo slot="hero" loading="eager" sizes="100vw" decorative />
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="eyebrow">Cape Town appliance care</span>
+      <h1>
+        Appliances that run like new, <em>for longer.</em>
+      </h1>
+      <p class="lead">
+        Professional deep cleaning and preventative maintenance for your oven, dishwasher, washing
+        machine, fridge and more, done in your home by trained appliance technicians.
+      </p>
+      <ContactCTAs variant="hero" pageType="home" position="hero" />
+      <div class="trust-row">
+        <span>
+          <svg aria-hidden="true">
+            <use href="#i-shield"></use>
           </svg>
-        </div>
-        <!-- EDIT: replace with your real numbers -->
-        <div class="stat-row">
-          <div class="stat">
-            <strong>10+</strong>
-            <small>Years' experience</small>
-          </div>
-          <div class="stat">
-            <strong>6</strong>
-            <small>Appliance types</small>
-          </div>
-          <div class="stat">
-            <strong>12 mo</strong>
-            <small>Workmanship guarantee</small>
-          </div>
-        </div>
+          Trained repair technicians
+        </span>
+        <span>
+          <svg aria-hidden="true">
+            <use href="#i-clock"></use>
+          </svg>
+          On-time, booked slots
+        </span>
+        <span>
+          <svg aria-hidden="true">
+            <use href="#i-leaf"></use>
+          </svg>
+          Careful, non-abrasive cleaning
+        </span>
       </div>
     </div>
   </section>
+
+  <!-- Numbers come from src/data/business.json (foundedYear, guaranteeMonths). -->
+  <div class="stat-strip">
+    <div class="wrap stat-strip-inner">
+      <div class="stat">
+        <strong>{yearsInBusiness()}</strong>
+        <small>Years' experience</small>
+      </div>
+      <div class="stat">
+        <strong>6</strong>
+        <small>Appliance types</small>
+      </div>
+      <div class="stat">
+        <strong>{business.guaranteeMonths} mo</strong>
+        <small>Guarantee on parts and labour</small>
+      </div>
+    </div>
+  </div>
 
   <!-- ============ SERVICES ============ -->
   <section id="services">
@@ -160,8 +117,8 @@ const description =
           </div>
           <h3>Dishwasher service</h3>
           <p>
-            Cape Town's hard water builds up scale fast. We descale, clear the filters and check the
-            spray arms.
+            Food residue, clogged filters and blocked spray arms are the usual causes of poor
+            results. We clear the filter and sump, descale where needed and check the spray arms.
           </p>
           <ul>
             <li>Filter, sump and spray-arm clean</li>
@@ -285,6 +242,27 @@ const description =
     </div>
   </section>
 
+  <!-- ============ LIVING BANDS ============ -->
+  <section class="band">
+    <div class="wrap band-grid">
+      <div class="band-photo">
+        <Photo slot="living-morning" sizes="(min-width: 900px) 50vw, 100vw" decorative />
+      </div>
+      <div class="band-copy">
+        <span class="eyebrow">Made for real kitchens</span>
+        <h2>The kitchen works. You stop thinking about it.</h2>
+        <p>
+          Good appliances disappear into the day: coffee on time, dinner on the table, a fridge that
+          just keeps things cold. When one stops, everything around it slows down. We repair and
+          look after the appliances at the centre of your home, so you can get back to using them.
+        </p>
+        <a class="link-arrow" href="#services">
+          See what we do
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CARE PLANS ============ -->
   <section id="plans">
     <div class="wrap">
@@ -382,8 +360,9 @@ const description =
             <div>
               <h3>Guaranteed workmanship</h3>
               <p>
-                Every job is backed by our workmanship guarantee. If something's not right, we come
-                back.
+                Every repair carries a guarantee on parts and labour of at least 3 months under the
+                Consumer Protection Act, or longer where we say so in writing. If something's not
+                right, we come back.
               </p>
             </div>
           </div>
@@ -394,42 +373,48 @@ const description =
               </svg>
             </div>
             <div>
-              <h3>Safe for your appliance and your family</h3>
+              <h3>Gentle on your appliances</h3>
               <p>
-                We use manufacturer-approved, food-safe products, never abrasive cleaners that void
-                warranties.
+                We avoid abrasive cleaners that can scratch enamel and damage seals, and we check
+                your appliance's manual before we use any product on it.
               </p>
             </div>
           </div>
         </div>
       </div>
-      <!-- EDIT: replace with a real customer review (with their permission) -->
-      <div class="quote-card reveal">
-        <div class="stars">★★★★★</div>
-        <blockquote>
-          “Add a real customer review here. Short, specific reviews work best, for example what was
-          wrong and how it felt afterwards.”
-        </blockquote>
-        <cite>Customer name, Suburb</cite>
-      </div>
     </div>
   </section>
 
   <!-- ============ SERVICE AREAS ============ -->
-  <section>
-    <div class="wrap center">
-      <span class="eyebrow">Where we work</span>
-      <h2>Serving greater Cape Town</h2>
-      <!-- EDIT: list the suburbs you actually cover -->
-      <div class="areas">
-        <span>Atlantic Seaboard</span>
-        <span>City Bowl</span>
-        <span>Southern Suburbs</span>
-        <span>Northern Suburbs</span>
-        <span>Durbanville</span>
-        <span>Table View</span>
-        <span>Constantia</span>
-        <span>Somerset West</span>
+  <section class="band band-reverse">
+    <div class="wrap band-grid">
+      <div class="band-copy">
+        <span class="eyebrow">Where we work</span>
+        <h2>Close to home, wherever home is</h2>
+        <p>
+          We concentrate on the Atlantic Seaboard, Constantia and its neighbours, and the Southern
+          Suburbs, so a technician is rarely far away.
+        </p>
+        <ul class="area-regions">
+          <li>
+            <a href="/areas-we-serve/#atlantic-seaboard">Atlantic Seaboard</a>
+            <span>Sea Point, Green Point, Camps Bay, Clifton, Hout Bay</span>
+          </li>
+          <li>
+            <a href="/areas-we-serve/#constantia">Constantia &amp; surrounds</a>
+            <span>Constantia, Bishopscourt, Meadowridge</span>
+          </li>
+          <li>
+            <a href="/areas-we-serve/#southern-suburbs">Southern Suburbs</a>
+            <span>Claremont, Newlands, Rondebosch, Wynberg, Plumstead</span>
+          </li>
+        </ul>
+        <a class="link-arrow" href="/areas-we-serve/">
+          All areas we serve
+        </a>
+      </div>
+      <div class="band-photo">
+        <Photo slot="living-family" sizes="(min-width: 900px) 50vw, 100vw" decorative />
       </div>
     </div>
   </section>
@@ -445,8 +430,9 @@ const description =
         <details>
           <summary>How often should my appliances be serviced?</summary>
           <p>
-            Most households do well with a yearly service. With Cape Town's hard water, dishwashers
-            and washing machines benefit from a visit every six months if they're used daily.
+            Most households do well with a yearly service. Dishwashers and washing machines that are
+            used every day benefit from a visit every six months, especially with heavy detergent
+            use or borehole water.
           </p>
         </details>
         <details>
@@ -554,7 +540,7 @@ const description =
           </label>
           <label class="consent">
             <input type="checkbox" required /> I agree that {business.tradingName} may use these
-            details to contact me about my quote, as set out in the privacy policy.
+            details to contact me about my quote.
           </label>
           <button
             class="btn btn-primary"

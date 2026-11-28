@@ -1,0 +1,121 @@
+---
+/**
+ * The three ways to get in touch: Call, WhatsApp, Book.
+ * - hero: stacked full-width buttons on phones, a row on desktop
+ * - inline: a row that wraps, for use inside page sections
+ * - compact: small buttons for cards and tables
+ * Every button carries data attributes that the click tracker below reports (see #38 for GA4).
+ */
+import { business, telHref, whatsappHref } from "../lib/business";
+import { bookHref, whatsappMessage } from "../lib/cta";
+
+interface Props {
+  variant?: "hero" | "inline" | "compact";
+  /** Where the buttons sit, reported with each click, e.g. "hero", "footer-band". */
+  position?: string;
+  /** Page type reported with each click, e.g. "home", "service", "suburb". */
+  pageType?: string;
+  appliance?: string;
+  suburb?: string;
+}
+
+const {
+  variant = "inline",
+  position = variant,
+  pageType = "page",
+  appliance,
+  suburb,
+} = Astro.props;
+const track = { "data-page-type": pageType, "data-cta-position": position };
+const ctx = { appliance, suburb };
+---
+
+<div class:list={["ctas", `ctas-${variant}`]}>
+  <a
+    class="btn btn-primary cta"
+    href={telHref()}
+    data-cta="call"
+    {...track}
+    aria-label={`Call ${business.phone.display}`}
+  >
+    <svg aria-hidden="true">
+      <use href="#i-phone"></use>
+    </svg>{" "}
+    Call
+    <span class="cta-detail">{business.phone.display}</span>
+  </a>
+  <a
+    class="btn btn-whatsapp cta"
+    href={whatsappHref(whatsappMessage(ctx))}
+    target="_blank"
+    rel="noopener"
+    data-cta="whatsapp"
+    {...track}
+  >
+    <svg aria-hidden="true">
+      <use href="#i-whatsapp"></use>
+    </svg>{" "}
+    WhatsApp
+  </a>
+  <a class="btn btn-ghost cta" href={bookHref(ctx)} data-cta="book" {...track}>
+    {" "}
+    Book online{" "}
+  </a>
+</div>
+
+<style is:global>
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cta {
+    min-height: 48px;
+    justify-content: center;
+  }
+  .cta-detail {
+    font-weight: 500;
+    opacity: 0.9;
+  }
+  .cta:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .ctas-hero .cta {
+    min-height: 52px;
+    font-size: 1.05rem;
+  }
+  .ctas-compact .cta {
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 0.92rem;
+  }
+  .ctas-compact .cta-detail {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .ctas-hero {
+      flex-direction: column;
+    }
+    .ctas-hero .cta {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // Reports CTA clicks to the dataLayer (GA4 wiring and consent come in #37, #38).
+  type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
+  document.addEventListener("click", (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-cta]");
+    if (!el) return;
+    const w = window as DataLayerWindow;
+    w.dataLayer = w.dataLayer ?? [];
+    w.dataLayer.push({
+      event: `click_${el.dataset.cta}`,
+      cta_type: el.dataset.cta,
+      page_type: el.dataset.pageType,
+      cta_position: el.dataset.ctaPosition,
+    });
+  });
+</script>

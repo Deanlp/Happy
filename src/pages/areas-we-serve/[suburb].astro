@@ -1,0 +1,201 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import ContactCTAs from "../../components/ContactCTAs.astro";
+import FAQ from "../../components/FAQ.astro";
+import { business } from "../../lib/business";
+import { getFaqs } from "../../lib/faqs";
+import { getSuburbs, showJobs, suburbPath } from "../../lib/areas";
+
+export async function getStaticPaths() {
+  const suburbs = await getSuburbs();
+  return suburbs.map((s) => ({ params: { suburb: s.id }, props: { suburb: s } }));
+}
+
+const { suburb } = Astro.props;
+const { Content } = await render(suburb);
+const d = suburb.data;
+const jobs = showJobs(suburb);
+const all = await getSuburbs();
+const nearby = d.neighbours.map((name) => ({
+  name,
+  entry: all.find((s) => s.data.name === name),
+}));
+const faqs = await getFaqs({ topic: "areas" });
+const title = `Appliance repairs in ${d.name} | ${business.tradingName}`;
+const description = `Appliance repairs, servicing and deep cleaning in ${d.name}, ${d.region}. ${d.summary}`;
+---
+
+<Layout title={title} description={description}>
+  <section class="area-hero">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href="/">Home</a> / <a href="/areas-we-serve/">Areas we serve</a> / {d.name}
+      </nav>
+      <span class="eyebrow">{d.region}</span>
+      <h1>Appliance repairs in {d.name}</h1>
+      <p class="lead">{d.summary}</p>
+      <ContactCTAs variant="hero" pageType="suburb" position="suburb-hero" suburb={d.name} />
+      {jobs !== null && (
+        <p class="area-stat">
+          <strong>{jobs}</strong> jobs completed in {d.name} since 2023
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap area-grid">
+      <div class="area-copy">
+        <Content />
+      </div>
+      <aside class="area-aside">
+        {d.landmarks.length > 0 && (
+          <div class="area-card">
+            <h2>Around {d.name}</h2>
+            <ul>
+              {d.landmarks.map((l) => (
+                <li>{l}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {d.visitNotes.length > 0 && (
+          <div class="area-card">
+            <h2>For your visit</h2>
+            <ul>
+              {d.visitNotes.map((n) => (
+                <li>{n}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  {nearby.length > 0 && (
+    <section class="soft">
+      <div class="wrap">
+        <h2 class="area-h2">Nearby areas we cover</h2>
+        <ul class="area-chips">
+          {nearby.map(({ name, entry }) => (
+            <li>{entry ? <a href={suburbPath(entry)}>{name}</a> : <span>{name}</span>}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {faqs.length > 0 && (
+    <section>
+      <div class="wrap">
+        <h2 class="area-h2">Questions about visits in {d.name}</h2>
+        <FAQ entries={faqs} />
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap center">
+      <h2 class="area-h2">Book a visit in {d.name}</h2>
+      <p class="lead">
+        Tell us the appliance and what it is doing. We will confirm a time with you.
+      </p>
+      <div class="center-ctas">
+        <ContactCTAs variant="inline" pageType="suburb" position="suburb-footer" suburb={d.name} />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .area-hero {
+    padding-block: 56px 40px;
+  }
+  .area-hero .lead {
+    max-width: 60ch;
+  }
+  .crumbs {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .crumbs a {
+    color: var(--muted);
+  }
+  .area-stat {
+    margin-top: 24px;
+    color: var(--muted);
+  }
+  .area-stat strong {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--brand);
+    margin-right: 6px;
+  }
+  .area-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .area-copy p {
+    max-width: 62ch;
+  }
+  .area-aside {
+    display: grid;
+    gap: 16px;
+  }
+  .area-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 22px 24px;
+  }
+  .area-card h2 {
+    font-size: var(--text-lg);
+    margin: 0 0 10px;
+  }
+  .area-card ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 8px;
+    color: var(--muted);
+  }
+  .area-h2 {
+    font-size: var(--text-2xl);
+    margin: 0 0 20px;
+  }
+  .area-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .area-chips li > * {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .area-chips li > span {
+    color: var(--muted);
+  }
+  .center-ctas {
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 860px) {
+    .area-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+</style>

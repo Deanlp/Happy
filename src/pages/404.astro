@@ -1,0 +1,34 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { business, telHref, whatsappHref } from "../lib/business";
+---
+
+<Layout
+  title={`Page not found | ${business.tradingName}`}
+  description="We couldn't find that page. Use the links below to find a service, see where we work or get in touch."
+>
+  <section>
+    <div class="wrap center">
+      <span class="eyebrow">Error 404</span>
+      <h1>That page isn't here</h1>
+      <p class="lead">
+        The link may be old or mistyped. Here is where most people are looking for:
+      </p>
+      <div class="hero-ctas" style="justify-content: center">
+        <a href="/#services" class="btn btn-primary">
+          Our services
+        </a>
+        <a href="/#contact" class="btn btn-ghost">
+          Get a free quote
+        </a>
+      </div>
+      <p>
+        Need help now? <a href={telHref()}>Call {business.phone.display}</a> or
+        <a href={whatsappHref()} target="_blank" rel="noopener">
+          message us on WhatsApp
+        </a>
+        .
+      </p>
+    </div>
+  </section>
+</Layout>

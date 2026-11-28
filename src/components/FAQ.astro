@@ -1,0 +1,59 @@
+---
+/**
+ * Accessible FAQ list (<details>/<summary>) that also emits FAQPage JSON-LD for the items on this page only.
+ * Pass entries from getFaqs(), e.g. <FAQ entries={await getFaqs({ tag: "oven" })} />.
+ */
+import { render } from "astro:content";
+import { plainText, type FaqEntry } from "../lib/faqs";
+
+interface Props {
+  entries: FaqEntry[];
+  /** Set false when two lists on one page would repeat the same JSON-LD. */
+  schema?: boolean;
+}
+
+const { entries, schema = true } = Astro.props;
+const rendered = await Promise.all(
+  entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: entries.map((e) => ({
+    "@type": "Question",
+    name: e.data.question,
+    acceptedAnswer: { "@type": "Answer", text: plainText(e.body ?? "") },
+  })),
+};
+---
+
+{rendered.length > 0 && (
+  <div class="faq">
+    {rendered.map(({ entry, Content }) => (
+      <details>
+        <summary>{entry.data.question}</summary>
+        <div class="faq-answer">
+          <Content />
+        </div>
+      </details>
+    ))}
+  </div>
+)}
+{schema && rendered.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+)}
+
+<style is:global>
+  .faq-answer {
+    color: var(--muted);
+    padding-bottom: 8px;
+  }
+  .faq-answer p {
+    margin: 0 0 12px;
+  }
+  summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+</style>

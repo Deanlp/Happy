@@ -1,0 +1,27 @@
+{
+  "$comment": "Lifestyle photo slots. Put the file in src/assets/lifestyle/ named after `file` (e.g. hero.jpg). Until then the site shows a designed placeholder. Record the licence and photographer for each photo.",
+  "hero": {
+    "file": "hero",
+    "alt": "A couple cooking together in a bright kitchen",
+    "focal": "50% 40%",
+    "credit": "",
+    "licence": "",
+    "source": ""
+  },
+  "living-morning": {
+    "file": "living-morning",
+    "alt": "A woman enjoying her morning coffee in the kitchen",
+    "focal": "50% 40%",
+    "credit": "",
+    "licence": "",
+    "source": ""
+  },
+  "living-family": {
+    "file": "living-family",
+    "alt": "A family baking together in the kitchen",
+    "focal": "50% 40%",
+    "credit": "",
+    "licence": "",
+    "source": ""
+  }
+}

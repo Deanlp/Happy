@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Build, lint and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      # Placeholders are allowed on pull requests. Production builds enforce them (see the deploy notes in README).
+      - run: npm run build
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir "${{ github.workspace }}/dist" "dist/**/*.html"
+          fail: true
+      # Lighthouse needs an indexable build: the normal build writes a robots.txt that blocks crawlers
+      # (preview builds), which would fail its SEO check. Build again as production, skipping the
+      # placeholder guard (this build is only measured, never deployed).
+      - name: Build indexable copy for Lighthouse
+        run: SITE_ENV=production npx astro build
+      - name: Lighthouse (mobile)
+        run: npx --yes @lhci/cli@0.15.1 autorun

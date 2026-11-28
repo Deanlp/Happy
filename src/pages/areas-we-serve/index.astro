@@ -1,0 +1,113 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ContactCTAs from "../../components/ContactCTAs.astro";
+import { business } from "../../lib/business";
+import {
+  ALSO_COVERED,
+  FOCUS_REGIONS,
+  getSuburbs,
+  showJobs,
+  suburbPath,
+  suburbsInRegion,
+} from "../../lib/areas";
+
+const all = await getSuburbs();
+const regions = FOCUS_REGIONS.map((r) => ({
+  ...r,
+  suburbs: suburbsInRegion(all, r.region),
+})).filter((r) => r.suburbs.length > 0);
+---
+
+<Layout
+  title={`Areas we serve in Cape Town | ${business.tradingName}`}
+  description="Appliance repairs, servicing and deep cleaning on the Atlantic Seaboard, in Constantia and around, and across the Southern Suburbs."
+>
+  <section class="area-hero">
+    <div class="wrap">
+      <span class="eyebrow">Where we work</span>
+      <h1>Areas we serve</h1>
+      <p class="lead">
+        We concentrate on the Atlantic Seaboard, Constantia and its neighbours, and the Southern
+        Suburbs, so we are close by when you need us.
+      </p>
+    </div>
+  </section>
+
+  {regions.map((r) => (
+    <section id={r.slug} class={r.slug === "constantia" ? "soft" : undefined}>
+      <div class="wrap">
+        <h2 class="area-h2">{r.region}</h2>
+        <p class="lead area-intro">{r.intro}</p>
+        <ul class="area-cards">
+          {r.suburbs.map((s) => {
+            const jobs = showJobs(s);
+            return (
+              <li>
+                <a href={suburbPath(s)} class="area-link">
+                  <strong>{s.data.name}</strong>
+                  <span>{s.data.summary}</span>
+                  {jobs !== null && <em>{jobs} jobs completed since 2023</em>}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section>
+    <div class="wrap">
+      <h2 class="area-h2">Also covered</h2>
+      <p class="lead area-intro">
+        {ALSO_COVERED.join(", ")}. Don't see your suburb? Ask us when you book.
+      </p>
+      <ContactCTAs variant="inline" pageType="areas" position="areas-footer" />
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .area-intro {
+    max-width: 62ch;
+    margin: 0 0 24px;
+  }
+  .area-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .area-link {
+    display: grid;
+    gap: 6px;
+    height: 100%;
+    padding: 20px 22px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .area-link:hover,
+  .area-link:focus-visible {
+    border-color: var(--brand);
+  }
+  .area-link strong {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+  }
+  .area-link span {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  .area-link em {
+    font-style: normal;
+    font-size: var(--text-sm);
+    color: var(--brand);
+    font-weight: 600;
+  }
+</style>
