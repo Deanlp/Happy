@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of truth for every business fact the site publishes. Never hard-code these values in pages. Values in double curly braces are not yet supplied by the owner (see GitHub issue #1): pages hide them, and the production build fails if one would still be shown. Phone, WhatsApp and email were taken from the Bigin organisation profile on 28 Nov 2026; the owner should confirm that the mobile number is on WhatsApp.",
+  "$comment": "Single source of truth for every business fact the site publishes. Never hard-code these values in pages. Values in double curly braces are not yet supplied by the owner (see GitHub issue #1): pages hide them, and the production build fails if one would still be shown. Phone, WhatsApp and email were taken from the Bigin organisation profile on 28 Nov 2026; the owner chose info@happyappliances.co.za as the public email, and should confirm that the mobile number is on WhatsApp.",
   "legalName": "Happy Home Appliance Repairs (Pty) Ltd",
   "tradingName": "Happy Appliances",
   "registrationNumber": "{{CIPC_REGISTRATION_NUMBER}}",
@@ -12,7 +12,7 @@
     "display": "066 418 8555",
     "e164": "+27664188555"
   },
-  "email": "dean@happyappliances.co.za",
+  "email": "info@happyappliances.co.za",
   "address": {
     "serviceAreaOnly": "{{SERVICE_AREA_ONLY true|false}}",
     "streetAddress": "{{STREET_ADDRESS}}",
