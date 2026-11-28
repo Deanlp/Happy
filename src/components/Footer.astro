@@ -1,17 +1,94 @@
 ---
-import { business, tradingAsLine } from "../lib/business";
+import {
+  business,
+  hoursText,
+  mailHref,
+  telHref,
+  tradingAsLine,
+  whatsappHref,
+} from "../lib/business";
+import { footerLinks } from "../lib/navigation";
 
 const year = new Date().getFullYear();
+const a = business.address;
+const placeLine =
+  String(a.serviceAreaOnly) === "true"
+    ? `Serving ${a.city} and surrounds`
+    : `${a.streetAddress}, ${a.suburb}, ${a.city} ${a.postalCode}`;
 ---
 
 <footer>
-  <div class="wrap foot">
-    <div>
-      {`© ${year} ${tradingAsLine()} · Reg. no. ${business.registrationNumber} · ${business.address.city}`}
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <strong class="foot-brand">{business.tradingName}</strong>
+        <p>{placeLine}</p>
+        <p>{hoursText()}</p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p>
+          <a href={telHref()}>{business.phone.display}</a>
+        </p>
+        <p>
+          <a href={whatsappHref()} target="_blank" rel="noopener">
+            WhatsApp {business.whatsapp.display}
+          </a>
+        </p>
+        <p>
+          <a href={mailHref()}>{business.email}</a>
+        </p>
+      </div>
+      {footerLinks.length > 0 && (
+        <nav aria-label="Footer">
+          <strong>Information</strong>
+          <ul>
+            {footerLinks.map((l) => (
+              <li>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
+            <li>
+              <a href="#" class="cookie-settings" hidden>
+                Cookie settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
     </div>
-    <!-- Privacy and Terms pages are built in #34 and #35; links stay as placeholders until then. -->
-    <div>
-      <a href="#">Privacy policy (POPIA)</a> · <a href="#">Terms</a>
+    <div class="foot-legal">
+      {`© ${year} ${tradingAsLine()} · Reg. no. ${business.registrationNumber}`}
+      {String(business.vatNumber).trim() !== "" && ` · VAT no. ${business.vatNumber}`}
     </div>
   </div>
 </footer>
+
+<style is:global>
+  .foot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+  }
+  .foot-grid p {
+    margin: 6px 0;
+  }
+  .foot-grid ul {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .foot-grid strong {
+    color: var(--ink);
+  }
+  .foot-legal {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+  }
+</style>

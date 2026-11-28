@@ -1,5 +1,8 @@
 ---
-import { business } from "../lib/business";
+import { business, hoursText, telHref } from "../lib/business";
+import { mainLinks, serviceLinks } from "../lib/navigation";
+
+const services = await serviceLinks();
 ---
 
 <header>
@@ -23,22 +26,267 @@ import { business } from "../lib/business";
       </span>
       {business.tradingName}
     </a>
-    <ul class="nav-links">
-      <li>
-        <a href="/#services">Services</a>
-      </li>
-      <li>
-        <a href="/#plans">Care plans</a>
-      </li>
-      <li>
-        <a href="/#why">Why us</a>
-      </li>
-      <li>
-        <a href="/#faq">FAQ</a>
-      </li>
-    </ul>
-    <a href="/#contact" class="btn btn-primary">
+
+    <nav aria-label="Main" class="nav-desktop">
+      <ul class="nav-links">
+        {mainLinks.map((link) => (
+          <li
+            class:list={[{ "has-dropdown": link.dropdown === "services" && services.length > 0 }]}
+          >
+            <a href={link.href}>{link.label}</a>
+            {link.dropdown === "services" && services.length > 0 && (
+              <ul class="dropdown">
+                {services.map((s) => (
+                  <li>
+                    <a href={s.href}>{s.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href={telHref()} class="nav-phone" aria-label={`Call ${business.phone.display}`}>
+        <svg aria-hidden="true">
+          <use href="#i-phone"></use>
+        </svg>
+        <span>{business.phone.display}</span>
+      </a>
+      <a href="/#contact" class="btn btn-primary">
+        Book a service
+      </a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <ul>
+        {mainLinks.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+        {services.length > 0 &&
+          services.map((s) => (
+            <li class="sub">
+              <a href={s.href}>{s.label}</a>
+            </li>
+          ))}
+      </ul>
+    </nav>
+    <a href="/#contact" class="btn btn-primary mobile-book">
       Book a service
     </a>
+    <p class="mobile-hours">{hoursText()}</p>
   </div>
 </header>
+
+<style is:global>
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .nav-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .nav-phone svg {
+    width: 18px;
+    height: 18px;
+    color: var(--brand);
+  }
+  .nav-links .has-dropdown {
+    position: relative;
+  }
+  .nav-links .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    min-width: 220px;
+    padding: 8px;
+    margin: 0;
+    list-style: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+  .nav-links .has-dropdown:hover .dropdown,
+  .nav-links .has-dropdown:focus-within .dropdown {
+    display: block;
+  }
+  .nav-links .dropdown a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+  .nav-links .dropdown a:hover {
+    background: var(--soft);
+  }
+  .menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    cursor: pointer;
+    place-items: center;
+  }
+  .menu-toggle .bars,
+  .menu-toggle .bars::before,
+  .menu-toggle .bars::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    content: "";
+    position: relative;
+  }
+  .menu-toggle .bars::before {
+    position: absolute;
+    top: -6px;
+  }
+  .menu-toggle .bars::after {
+    position: absolute;
+    top: 6px;
+  }
+  .mobile-menu {
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    padding: 8px 20px 20px;
+  }
+  .mobile-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mobile-menu a {
+    display: block;
+    padding: 14px 4px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-menu .sub a {
+    padding-left: 20px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .mobile-menu a.mobile-book {
+    display: inline-flex;
+    margin-top: 16px;
+    padding: 12px 20px;
+    border-bottom: 0;
+    color: #fff;
+  }
+  .mobile-hours {
+    margin: 14px 4px 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .nav-desktop {
+    display: block;
+  }
+  @media (max-width: 1100px) {
+    .nav-phone span {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .nav-desktop {
+      display: none;
+    }
+    .menu-toggle {
+      display: grid;
+    }
+    .nav-actions .btn-primary {
+      display: none;
+    }
+    .nav-phone {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #fff;
+    }
+    .nav-phone svg {
+      color: #fff;
+    }
+  }
+  @media (min-width: 861px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  if (toggle && menu) {
+    const focusable = () => [
+      ...document.querySelectorAll<HTMLElement>(".nav-phone"),
+      toggle,
+      ...menu.querySelectorAll<HTMLElement>("a[href]"),
+    ];
+
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (open) menu.querySelector<HTMLElement>("a")?.focus();
+      else toggle.focus();
+    };
+
+    toggle.addEventListener("click", () => setOpen(menu.hidden === true));
+
+    document.addEventListener("keydown", (e) => {
+      if (menu.hidden === true) return;
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      // Keep Tab inside the open menu (the toggle is the last stop, so it can always close it).
+      const items = focusable();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    menu.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) setOpen(false);
+    });
+  }
+</script>
