@@ -81,10 +81,3 @@ export function hoursText(): string {
 export function tradingAsLine(): string {
   return `${business.tradingName} is a trading name of ${business.legalName}`;
 }
-
-/** Prefilled WhatsApp text that carries the page context, e.g. "Hi Happy Appliances, I need help with my oven in Claremont." */
-export function whatsappMessage(ctx: { appliance?: string; suburb?: string } = {}): string {
-  const what = ctx.appliance ? `my ${ctx.appliance}` : "an appliance";
-  const where = ctx.suburb ? ` in ${ctx.suburb}` : "";
-  return `Hi ${business.tradingName}, I need help with ${what}${where}.`;
-}
