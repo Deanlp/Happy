@@ -5,6 +5,8 @@
   "name": "happyhome",
   // Builds the site before every deploy, so it works whatever the Cloudflare dashboard's build command says.
   "build": { "command": "npm run build" },
+  // Lets `wrangler preview` (the dashboard's preview deploy command) create a preview for each branch.
+  "previews": {},
   "compatibility_date": "2025-11-01",
   "assets": {
     "directory": "./dist",
