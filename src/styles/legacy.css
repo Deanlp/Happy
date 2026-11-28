@@ -1,17 +1,4 @@
-/* ============ EASY-EDIT COLOURS ============ */
-:root {
-  --brand: #0f766e; /* main teal */
-  --brand-dark: #115e59;
-  --accent: #f59e0b; /* warm highlight */
-  --ink: #1c2431; /* main text */
-  --muted: #5b6575; /* secondary text */
-  --bg: #fbfaf7; /* page background */
-  --card: #ffffff;
-  --soft: #eef6f4; /* tinted section background */
-  --line: #e4e7ea;
-  --radius: 18px;
-  --shadow: 0 10px 30px -12px rgba(16, 40, 50, 0.18);
-}
+/* Colours, type and spacing now come from tokens.css. */
 
 * {
   box-sizing: border-box;
@@ -106,12 +93,12 @@ section {
   transform: translateY(-2px);
 }
 .btn-primary {
-  background: var(--brand);
-  color: #fff;
-  box-shadow: 0 8px 20px -8px rgba(15, 118, 110, 0.6);
+  background: var(--cta);
+  color: var(--cta-text);
+  box-shadow: var(--shadow-cta);
 }
 .btn-primary:hover {
-  background: var(--brand-dark);
+  background: var(--cta-hover);
 }
 .btn-ghost {
   border-color: var(--line);
@@ -119,8 +106,11 @@ section {
   background: #fff;
 }
 .btn-whatsapp {
-  background: #25d366;
-  color: #fff;
+  background: var(--whatsapp);
+  color: var(--whatsapp-text);
+}
+.btn-whatsapp:hover {
+  background: var(--whatsapp-hover);
 }
 .btn svg {
   width: 20px;
