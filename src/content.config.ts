@@ -1,0 +1,75 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+// Files starting with "_" (e.g. _README.md) are ignored by every collection.
+const md = (dir: string) => glob({ base: `./src/content/${dir}`, pattern: "**/[!_]*.md" });
+
+/** Service pages (#19). One Markdown file per service; the body is the page copy. */
+const appliances = defineCollection({
+  loader: md("appliances"),
+  schema: z.object({
+    title: z.string().max(60),
+    description: z.string().max(155),
+    applianceName: z.string(),
+    /** Plain-language summary that opens the page (who, what, where, cost) — see #54. */
+    summary: z.string(),
+    smegProductLines: z.array(z.string()).default([]),
+    commonFaults: z.array(z.string()).default([]),
+    /** Only codes supplied by the owner or SMEG service documentation. Never invented. */
+    faultCodes: z.array(z.object({ code: z.string(), meaning: z.string() })).default([]),
+    heroImage: z.string().optional(),
+    faqTags: z.array(z.string()).default([]),
+    relatedSuburbs: z.array(z.string()).default([]),
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }),
+});
+
+/** Areas we serve (#20). Individual suburb pages publish only with real local content. */
+const suburbs = defineCollection({
+  loader: md("suburbs"),
+  schema: z.object({
+    name: z.string(),
+    region: z.enum([
+      "City Bowl",
+      "Atlantic Seaboard",
+      "Southern Suburbs",
+      "Northern Suburbs",
+      "West Coast",
+      "Helderberg",
+      "Deep South",
+      "Winelands",
+    ]),
+    responseTime: z.string().optional(),
+    neighbours: z.array(z.string()).default([]),
+    localFacts: z.array(z.string()).default([]),
+    recentJobs: z
+      .array(z.object({ date: z.coerce.date(), appliance: z.string(), summary: z.string() }))
+      .default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+/** FAQs (#22). The question is in frontmatter; the Markdown body is the answer. */
+const faqs = defineCollection({
+  loader: md("faqs"),
+  schema: z.object({
+    question: z.string(),
+    tags: z.array(z.string()).default([]),
+    order: z.number().default(100),
+  }),
+});
+
+/** Other brands serviced (#21). Only brands the owner confirms. */
+const brands = defineCollection({
+  loader: md("brands"),
+  schema: z.object({
+    name: z.string(),
+    /** True only for brands with a written authorisation (SMEG). */
+    authorised: z.boolean().default(false),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { appliances, suburbs, faqs, brands };

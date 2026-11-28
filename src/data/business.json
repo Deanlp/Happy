@@ -1,0 +1,49 @@
+{
+  "$comment": "Single source of truth for every business fact the site publishes. Never hard-code these values in pages. Values in double curly braces are not yet supplied by the owner (see GitHub issue #1); the production build fails while any remain.",
+  "legalName": "Happy Home Appliance Repairs (Pty) Ltd",
+  "tradingName": "Happy Appliances",
+  "registrationNumber": "{{CIPC_REGISTRATION_NUMBER}}",
+  "vatNumber": "{{VAT_NUMBER_OR_EMPTY}}",
+  "phone": {
+    "display": "{{PHONE_DISPLAY e.g. 021 123 4567}}",
+    "e164": "{{PHONE_E164 e.g. +27211234567}}"
+  },
+  "whatsapp": {
+    "display": "{{WHATSAPP_DISPLAY e.g. 082 123 4567}}",
+    "e164": "{{WHATSAPP_E164 e.g. +27821234567}}"
+  },
+  "email": "{{BOOKING_EMAIL}}",
+  "address": {
+    "serviceAreaOnly": "{{SERVICE_AREA_ONLY true|false}}",
+    "streetAddress": "{{STREET_ADDRESS}}",
+    "suburb": "{{SUBURB}}",
+    "city": "Cape Town",
+    "province": "Western Cape",
+    "postalCode": "{{POSTAL_CODE}}",
+    "country": "ZA"
+  },
+  "hours": [
+    { "days": "Mon to Fri", "opens": "08:00", "closes": "17:00" },
+    { "days": "Sat", "opens": "08:00", "closes": "12:00" }
+  ],
+  "callOutFee": {
+    "amountZar": "{{CALL_OUT_FEE_ZAR}}",
+    "includesVat": "{{CALL_OUT_FEE_INCLUDES_VAT true|false}}",
+    "deductedFromRepair": "{{CALL_OUT_FEE_DEDUCTED true|false}}"
+  },
+  "guaranteeMonths": "{{GUARANTEE_MONTHS}}",
+  "foundedYear": "{{FOUNDED_YEAR}}",
+  "technicianCount": "{{TECHNICIAN_COUNT}}",
+  "smeg": {
+    "authorisedSince": "{{SMEG_AUTHORISED_SINCE}}",
+    "authLabel": "{{SMEG_AUTH_LABEL approved wording from issue #2}}",
+    "logoApproved": false
+  },
+  "brandsServiced": [],
+  "informationOfficer": {
+    "name": "{{INFORMATION_OFFICER_NAME}}",
+    "email": "{{INFORMATION_OFFICER_EMAIL}}"
+  },
+  "googleBusinessProfileUrl": "{{GOOGLE_BUSINESS_PROFILE_URL}}",
+  "sameAs": []
+}

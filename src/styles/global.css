@@ -1,0 +1,8 @@
+/*
+ * Tailwind CSS without Preflight (its CSS reset), so the ported styles in
+ * legacy.css keep rendering exactly as the original page did. The design
+ * system ticket (#45) decides whether to adopt Preflight and replace legacy.css.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
