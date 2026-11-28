@@ -1,0 +1,204 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { business } from "../lib/business";
+
+const colours = [
+  ["--brand", "Brand"],
+  ["--brand-dark", "Brand dark"],
+  ["--accent", "Accent"],
+  ["--cta", "CTA (Call, WhatsApp, Book only)"],
+  ["--whatsapp", "WhatsApp"],
+  ["--ink", "Text"],
+  ["--muted", "Muted text"],
+  ["--bg", "Page"],
+  ["--card", "Card"],
+  ["--soft", "Soft section"],
+  ["--line", "Lines"],
+  ["--success", "Success"],
+  ["--warning", "Warning"],
+  ["--error", "Error"],
+];
+const sizes = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl"];
+const spaces = [1, 2, 3, 4, 5, 6, 7, 8];
+---
+
+<Layout
+  title={`Style guide | ${business.tradingName}`}
+  description="Internal style guide: colours, type, buttons and form fields."
+  noindex
+>
+  <section>
+    <div class="wrap sg">
+      <span class="eyebrow">Internal</span>
+      <h1>Style guide</h1>
+      <p class="lead">
+        Tokens live in <code>src/styles/tokens.css</code>. This page is not in the sitemap and is
+        marked <code>noindex</code>.
+      </p>
+
+      <h2>Colour</h2>
+      <div class="sg-swatches">
+        {colours.map(([v, label]) => (
+          <div class="sg-swatch">
+            <span class="chip" style={`background: var(${v})`} />
+            <strong>{label}</strong>
+            <code>{v}</code>
+          </div>
+        ))}
+      </div>
+
+      <h2>Type</h2>
+      {sizes.map((s) => (
+        <p style={`font-size: var(--text-${s}); margin: 0.4em 0; font-family: var(--font-display)`}>
+          --text-{s}: Appliances that run like new
+        </p>
+      ))}
+      <p>
+        Body text uses Inter at <code>--text-base</code> on a 1.6 line height.
+      </p>
+
+      <h2>Spacing</h2>
+      <div class="sg-spaces">
+        {spaces.map((n) => (
+          <div>
+            <span class="bar" style={`width: var(--space-${n})`} />
+            <code>--space-{n}</code>
+          </div>
+        ))}
+      </div>
+
+      <h2>Buttons</h2>
+      <p class="muted-note">
+        The CTA colour is reserved for Call, WhatsApp and Book. Don't use it for anything else.
+      </p>
+      <div class="sg-row">
+        <a class="btn btn-primary" href="#sg">
+          Call
+        </a>
+        <a class="btn btn-whatsapp" href="#sg">
+          WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#sg">
+          Book online
+        </a>
+      </div>
+
+      <h2>Form fields</h2>
+      <form class="sg-form" onsubmit="return false">
+        <label>
+          Name
+          <input name="name" />
+        </label>
+        <label>
+          Appliance
+          <select name="appliance">
+            <option>Oven</option>
+            <option>Dishwasher</option>
+          </select>
+        </label>
+        <label>
+          Notes<textarea name="notes"></textarea>
+        </label>
+      </form>
+
+      <h2>Card and review badge</h2>
+      <div class="sg-row">
+        <div class="sg-card">
+          <h3>Service card</h3>
+          <p>
+            Cards use <code>--card</code>, <code>--line</code>, <code>--radius</code> and{" "}
+            <code>--shadow</code>.
+          </p>
+        </div>
+        <div class="sg-badge">
+          ★★★★★ <span>Google rating and review count (see #25)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .sg h2 {
+    margin: 48px 0 12px;
+    font-size: var(--text-2xl);
+  }
+  .sg code {
+    font-size: var(--text-sm);
+    background: var(--soft);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+  .sg-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .sg-swatch {
+    display: grid;
+    gap: 4px;
+    font-size: var(--text-sm);
+  }
+  .sg-swatch .chip {
+    height: 56px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+  }
+  .sg-spaces .bar {
+    display: inline-block;
+    height: 12px;
+    background: var(--brand);
+    margin-right: 10px;
+    border-radius: 3px;
+  }
+  .sg-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: center;
+  }
+  .sg-form {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 420px;
+  }
+  .sg-form label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+  .sg-form input,
+  .sg-form select,
+  .sg-form textarea {
+    font: inherit;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--ink);
+  }
+  .sg-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: var(--space-5);
+    max-width: 320px;
+  }
+  .sg-badge {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    padding: 10px 16px;
+    font-weight: 600;
+  }
+  .sg-badge span {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  .muted-note {
+    color: var(--muted);
+  }
+</style>
