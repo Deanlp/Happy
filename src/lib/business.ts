@@ -55,8 +55,7 @@ export function telHref(): string {
 
 /** wa.me link (digits only, no "+"), optionally with a prefilled message. */
 export function whatsappHref(message?: string): string {
-  const digits = business.whatsapp.e164.replace(/\D/g, "");
-  const number = digits || business.whatsapp.e164;
+  const number = whatsappNumber();
   return message
     ? `https://wa.me/${number}?text=${encodeURIComponent(message)}`
     : `https://wa.me/${number}`;
@@ -64,7 +63,9 @@ export function whatsappHref(message?: string): string {
 
 /** wa.me number only, for client-side scripts that build their own message. */
 export function whatsappNumber(): string {
-  return business.whatsapp.e164.replace(/\D/g, "") || business.whatsapp.e164;
+  const raw = business.whatsapp.e164;
+  // Keep a placeholder intact so the production guard still sees it in the built HTML.
+  return isPlaceholder(raw) ? raw : raw.replace(/\D/g, "");
 }
 
 export function mailHref(): string {
@@ -79,4 +80,11 @@ export function hoursText(): string {
 /** Legal disclosure line required when trading under a name other than the registered one. */
 export function tradingAsLine(): string {
   return `${business.tradingName} is a trading name of ${business.legalName}`;
+}
+
+/** Prefilled WhatsApp text that carries the page context, e.g. "Hi Happy Appliances, I need help with my oven in Claremont." */
+export function whatsappMessage(ctx: { appliance?: string; suburb?: string } = {}): string {
+  const what = ctx.appliance ? `my ${ctx.appliance}` : "an appliance";
+  const where = ctx.suburb ? ` in ${ctx.suburb}` : "";
+  return `Hi ${business.tradingName}, I need help with ${what}${where}.`;
 }
