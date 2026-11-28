@@ -16,6 +16,12 @@ Built with [Astro](https://astro.build) (static output) and served by the Cloudf
 | `npm run format`    | Prettier                                         |
 | `npm run deploy`    | Build and deploy to Cloudflare with Wrangler     |
 
+## Checks and deploys
+
+Every pull request runs `.github/workflows/ci.yml`: typecheck, lint, format check, build, an internal link check and Lighthouse on the built site (mobile). Lighthouse thresholds are in `lighthouserc.json`: performance 90, accessibility 95, best practices 90, SEO 100, LCP under 2.5 s, CLS under 0.1.
+
+Deploys are handled by Cloudflare Workers Builds, not GitHub Actions: pushing a branch creates a preview URL (`<branch>-happyhome.<account>.workers.dev`), shown in a comment on the pull request. Production deploys come from the production branch set in Cloudflare (Settings → Build).
+
 ## Business facts
 
 Every phone number, address, fee, guarantee and name the site shows comes from `src/data/business.json`, read through `src/lib/business.ts`. Never hard-code them in pages.
