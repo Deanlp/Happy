@@ -2,6 +2,7 @@
 import {
   business,
   hoursText,
+  isPlaceholder,
   mailHref,
   telHref,
   tradingAsLine,
@@ -11,10 +12,21 @@ import { footerLinks } from "../lib/navigation";
 
 const year = new Date().getFullYear();
 const a = business.address;
-const placeLine =
-  String(a.serviceAreaOnly) === "true"
-    ? `Serving ${a.city} and surrounds`
-    : `${a.streetAddress}, ${a.suburb}, ${a.city} ${a.postalCode}`;
+// Show the street address only once every part of it has been supplied. Until then, say where we work.
+const addressParts = [a.streetAddress, a.suburb, a.postalCode];
+const showAddress =
+  String(a.serviceAreaOnly) !== "true" && !addressParts.some((part) => isPlaceholder(part));
+const placeLine = showAddress
+  ? `${a.streetAddress}, ${a.suburb}, ${a.city} ${a.postalCode}`
+  : `Serving ${a.city} and surrounds`;
+// Legal line: leave out any number that hasn't been supplied yet.
+const legalParts = [
+  `© ${year} ${tradingAsLine()}`,
+  isPlaceholder(business.registrationNumber) ? "" : `Reg. no. ${business.registrationNumber}`,
+  isPlaceholder(business.vatNumber) || String(business.vatNumber).trim() === ""
+    ? ""
+    : `VAT no. ${business.vatNumber}`,
+].filter(Boolean);
 ---
 
 <footer>
@@ -57,10 +69,7 @@ const placeLine =
         </nav>
       )}
     </div>
-    <div class="foot-legal">
-      {`© ${year} ${tradingAsLine()} · Reg. no. ${business.registrationNumber}`}
-      {String(business.vatNumber).trim() !== "" && ` · VAT no. ${business.vatNumber}`}
-    </div>
+    <div class="foot-legal">{legalParts.join(" · ")}</div>
   </div>
 </footer>
 

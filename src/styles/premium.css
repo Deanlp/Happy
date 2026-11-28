@@ -222,7 +222,7 @@ header {
 }
 .stat-strip-inner {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
 }
 .stat-strip .stat {
   min-width: 0;
@@ -477,4 +477,9 @@ footer .foot-brand {
 }
 .wa-float {
   box-shadow: 0 6px 18px rgba(13, 38, 35, 0.3);
+}
+
+/* Care plan prices are not published yet: keep the line modest. */
+.plan .amount {
+  font-size: var(--text-xl);
 }
