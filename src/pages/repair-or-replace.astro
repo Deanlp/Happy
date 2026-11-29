@@ -1,0 +1,78 @@
+---
+import "../styles/landing.css";
+import Layout from "../layouts/Layout.astro";
+import ContactCTAs from "../components/ContactCTAs.astro";
+import FAQ from "../components/FAQ.astro";
+import { business } from "../lib/business";
+import { getFaqs } from "../lib/faqs";
+
+const faqs = (await getFaqs({ topic: "pricing" })).filter((f) =>
+  ["repair-or-replace", "quote-first"].includes(f.id),
+);
+---
+
+<Layout
+  title={`Repair or replace your appliance? | ${business.tradingName}`}
+  description="Not sure whether to repair or replace? We look at the age and the fault and tell you plainly."
+>
+  <section class="lp-hero">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="lp-crumbs">
+        <a href="/">Home</a> / Repair or replace
+      </nav>
+      <span class="eyebrow">An honest answer</span>
+      <h1>Repair or replace?</h1>
+      <p class="lead">
+        We look at the age of the appliance and the fault, and tell you plainly whether a repair
+        makes sense. There is no pressure to replace.
+      </p>
+      <ContactCTAs variant="hero" pageType="guide" position="guide-hero" />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap lp-grid">
+      <div class="lp-copy">
+        <h2 class="lp-h2">What we look at</h2>
+        <ul>
+          <li>How old the appliance is.</li>
+          <li>What the fault is, and whether it has happened before.</li>
+          <li>What the repair would cost compared with a new one.</li>
+        </ul>
+        <p>
+          If the quote is a large share of what a new appliance would cost, or the appliance is old
+          and has failed more than once, replacing it may make more sense. If it makes sense to
+          repair it, we say so.
+        </p>
+      </div>
+      <aside>
+        <div class="lp-card">
+          <h2>What to send us</h2>
+          <ul>
+            <li>The appliance and brand</li>
+            <li>What it is doing</li>
+            <li>About how old it is</li>
+            <li>Your suburb</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {faqs.length > 0 && (
+    <section class="soft">
+      <div class="wrap">
+        <FAQ entries={faqs} />
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap center">
+      <h2 class="lp-h2">Not sure? Ask us.</h2>
+      <div class="lp-center-ctas">
+        <ContactCTAs variant="inline" pageType="guide" position="guide-footer" />
+      </div>
+    </div>
+  </section>
+</Layout>

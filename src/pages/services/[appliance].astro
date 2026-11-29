@@ -1,0 +1,130 @@
+---
+import "../../styles/landing.css";
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import ContactCTAs from "../../components/ContactCTAs.astro";
+import FAQ from "../../components/FAQ.astro";
+import { business, isPlaceholder } from "../../lib/business";
+import { getFaqs } from "../../lib/faqs";
+import { getSuburbs, suburbPath } from "../../lib/areas";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("appliances", ({ data }) => !data.draft);
+  return entries.map((e) => ({ params: { appliance: e.id }, props: { entry: e } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const suburbs = await getSuburbs();
+const related = d.relatedSuburbs
+  .map((name) => suburbs.find((s) => s.data.name === name))
+  .filter((s) => s !== undefined);
+const own = await getFaqs({ tag: d.faqTags[0] });
+const general = (await getFaqs({ topic: "pricing" })).filter((f) =>
+  ["quote-first", "call-out-fee", "repair-or-replace"].includes(f.id),
+);
+const faqs = [...own, ...general];
+const fee = Number(business.callOutFee.amountZar);
+const feeKnown = Number.isFinite(fee) && fee > 0 && !isPlaceholder(business.callOutFee.amountZar);
+const deducted = business.callOutFee.deductedFromRepair === true;
+const smegKnown = !isPlaceholder(business.smeg.authLabel);
+---
+
+<Layout title={d.title} description={d.description}>
+  <section class="lp-hero">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="lp-crumbs">
+        <a href="/">Home</a> / <a href="/#services">Services</a> / {d.applianceName}
+      </nav>
+      <span class="eyebrow">Southern Suburbs, Cape Town</span>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+      <ContactCTAs
+        variant="hero"
+        pageType="service"
+        position="service-hero"
+        appliance={d.applianceName.toLowerCase()}
+      />
+      {smegKnown && <p class="lead">{business.smeg.authLabel}</p>}
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap lp-grid">
+      <div class="lp-copy">
+        <Content />
+        {d.commonFaults.length > 0 && (
+          <>
+            <h2 class="lp-h2">Common faults we repair</h2>
+            <ul>
+              {d.commonFaults.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+      <aside>
+        {feeKnown && (
+          <div class="lp-card">
+            <h2>Call-out fee</h2>
+            <p class="lp-fee">R {fee}</p>
+            <p>
+              Covers the visit and diagnosis.{" "}
+              {deducted
+                ? "It is deducted from the repair cost."
+                : "It is not deducted from the repair cost."}{" "}
+              We quote the repair before any work starts.
+            </p>
+            <p>
+              <a href="/pricing/">How our pricing works</a>
+            </p>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="soft">
+      <div class="wrap">
+        <h2 class="lp-h2">Where we repair {d.applianceName.toLowerCase()}s</h2>
+        <ul class="lp-chips">
+          {related.map((s) => (
+            <li>
+              <a href={suburbPath(s)}>{s.data.name}</a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/southern-suburbs/">All Southern Suburbs areas</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  {faqs.length > 0 && (
+    <section>
+      <div class="wrap">
+        <h2 class="lp-h2">Questions about {d.applianceName.toLowerCase()} repairs</h2>
+        <FAQ entries={faqs} />
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap center">
+      <h2 class="lp-h2">Book a {d.applianceName.toLowerCase()} repair</h2>
+      <p class="lead">Tell us the brand, what it is doing and your suburb.</p>
+      <div class="lp-center-ctas">
+        <ContactCTAs
+          variant="inline"
+          pageType="service"
+          position="service-footer"
+          appliance={d.applianceName.toLowerCase()}
+        />
+      </div>
+    </div>
+  </section>
+</Layout>
