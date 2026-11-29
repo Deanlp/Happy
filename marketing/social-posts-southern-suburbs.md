@@ -19,7 +19,7 @@ Scope: Southern Suburbs only (Claremont, Newlands, Rondebosch, Bishopscourt, Con
 | # | Item | Why |
 |---|---|---|
 | 1 | **Hours conflict.** Handoff says Mon–Sat 8am–5pm. `business.json` says Mon–Fri 8–5, Sat 8–12. | No post below states hours. Confirm, then fix whichever is wrong. |
-| 2 | **Call-out fee is R 700 per your latest message (your handoff said R 805), but `business.json` still holds a placeholder.** Confirm whether it includes VAT. | VAT Act s65: a VAT vendor's advertised price must include VAT. Posts 3 and 10 show the fee and need a "(incl. VAT)" or "(excl. VAT)" confirmation. |
+| 2 | **Call-out fee is R 700 per your latest message (your handoff said R 805), but `business.json` still holds a placeholder.** Not VAT-registered, so no VAT wording is needed. | Posts 3 and 10 show R 700 with no VAT note. If you register later, advertised prices must include VAT (VAT Act s65). |
 | 3 | **SMEG wording.** Issue #2 hasn't approved a label. Posts use `[SMEG LABEL]`. | Repo rule: an independent company authorised by Smeg South Africa, using only approved wording. Never imply out-of-warranty work is SMEG warranty work. No SMEG logo, no SMEG product photos, no "SMEG" in handles. |
 | 4 | **Brand name.** Posts say "Happy Appliances" only. | The registered name is for legal text. |
 | 5 | **Dropped from the handoff:** "manufacturer-trained expertise" and "same working week" booking promises. | No evidence on file (ARB Code, CPA s41). Add back only with proof. |
@@ -90,10 +90,10 @@ Message us your suburb and oven brand on WhatsApp: 066 418 8555.
 
 **Visual:** Clean text card in the brand colours. No photo needed.
 
-**Card text:** "Call-out fee: R 700 [incl. VAT? confirm]. Covers the visit and diagnosis. We quote the repair before any work starts."
+**Card text:** "Call-out fee: R 700. Covers the visit and diagnosis. We quote the repair before any work starts."
 
 **Caption:**
-No surprises: our call-out fee is R 700 [confirm VAT]. It covers the technician's visit and diagnosis.
+No surprises: our call-out fee is R 700. It covers the technician's visit and diagnosis.
 
 Then we give you a written quote for the repair. You decide whether to go ahead. The call-out fee is not deducted from the repair cost.
 
@@ -201,7 +201,7 @@ If any answer is no, send us a message with the appliance and your suburb: 066 4
 **Caption:**
 We're taking Southern Suburbs bookings until [OFFICE CLOSING DATE], and reopening on [REOPENING DATE].
 
-If something isn't working, message us now with your suburb, the appliance and what it's doing. Call-out fee: R 700 [confirm VAT].
+If something isn't working, message us now with your suburb, the appliance and what it's doing. Call-out fee: R 700.
 
 📞 021 690 8192 · 💬 066 418 8555
 
