@@ -16,34 +16,52 @@ Scope: Southern Suburbs only (Claremont, Newlands, Rondebosch, Bishopscourt, Con
 
 ## Fix before anything is posted
 
-| # | Item | Why |
-|---|---|---|
-| 1 | **Hours conflict.** Handoff says Mon–Sat 8am–5pm. `business.json` says Mon–Fri 8–5, Sat 8–12. | No post below states hours. Confirm, then fix whichever is wrong. |
-| 2 | **Call-out fee is R 700 per your latest message (your handoff said R 805), but `business.json` still holds a placeholder.** Not VAT-registered, so no VAT wording is needed. | Posts 3 and 10 show R 700 with no VAT note. If you register later, advertised prices must include VAT (VAT Act s65). |
-| 3 | **SMEG wording.** Issue #2 hasn't approved a label. Posts use `[SMEG LABEL]`. | Repo rule: an independent company authorised by Smeg South Africa, using only approved wording. Never imply out-of-warranty work is SMEG warranty work. No SMEG logo, no SMEG product photos, no "SMEG" in handles. |
-| 4 | **Brand name.** Posts say "Happy Appliances" only. | The registered name is for legal text. |
-| 5 | **Dropped from the handoff:** "manufacturer-trained expertise" and "same working week" booking promises. | No evidence on file (ARB Code, CPA s41). Add back only with proof. |
-| 6 | **Photos: lifestyle only.** No technicians, tools or open appliances. | Use `brand/photo-shortlist.md` and Unsplash/Pexels free licences. No visible third-party logos or SMEG products. |
+| #   | Item                                                                                                                                                                         | Why                                                                                                                                                                                                                 |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Hours conflict.** Handoff says Mon–Sat 8am–5pm. `business.json` says Mon–Fri 8–5, Sat 8–12.                                                                                | No post below states hours. Confirm, then fix whichever is wrong.                                                                                                                                                   |
+| 2   | **Call-out fee is R 700 per your latest message (your handoff said R 805), but `business.json` still holds a placeholder.** Not VAT-registered, so no VAT wording is needed. | Posts 3 and 10 show R 700 with no VAT note. If you register later, advertised prices must include VAT (VAT Act s65).                                                                                                |
+| 3   | **SMEG wording.** Issue #2 hasn't approved a label. Posts use `[SMEG LABEL]`.                                                                                                | Repo rule: an independent company authorised by Smeg South Africa, using only approved wording. Never imply out-of-warranty work is SMEG warranty work. No SMEG logo, no SMEG product photos, no "SMEG" in handles. |
+| 4   | **Brand name.** Posts say "Happy Appliances" only.                                                                                                                           | The registered name is for legal text.                                                                                                                                                                              |
+| 5   | **Dropped from the handoff:** "manufacturer-trained expertise" and "same working week" booking promises.                                                                     | No evidence on file (ARB Code, CPA s41). Add back only with proof.                                                                                                                                                  |
+| 6   | **Photos: lifestyle only.** No technicians, tools or open appliances.                                                                                                        | Use `brand/photo-shortlist.md` and Unsplash/Pexels free licences. No visible third-party logos or SMEG products.                                                                                                    |
 
 Each post ends with the WhatsApp number from `business.json`: **066 418 8555** (confirm it's on WhatsApp). Phone: **021 690 8192**.
 
+## Landing pages (built)
+
+Link each post to its page. Add `?utm_source=facebook|instagram|google&utm_medium=social&utm_campaign=southern-suburbs-dec26` to every link.
+
+| Post | Link to                                                                  |
+| ---- | ------------------------------------------------------------------------ |
+| 1, 9 | `/southern-suburbs/`                                                     |
+| 2    | `/services/oven-and-stove/`                                              |
+| 3    | `/pricing/`                                                              |
+| 4    | `/services/fridge-and-freezer/`                                          |
+| 5    | `/areas-we-serve/claremont/` (Newlands: `/areas-we-serve/newlands/`)     |
+| 6    | `/services/dishwasher/`                                                  |
+| 7    | `/repair-or-replace/`                                                    |
+| 8    | `/areas-we-serve/constantia/` (also `bishopscourt`, `meadowridge`)       |
+| S2   | `/services/microwave/`                                                   |
+| 10   | `/southern-suburbs/` until the closing dates are confirmed               |
+| 11   | Your Google review link (no page: there are no real reviews to show yet) |
+
 ## Calendar
 
-| Date | Channel | Post | Theme |
-|---|---|---|---|
-| Mon 30 Nov | FB + IG + GBP | 1 | Introduction: Southern Suburbs |
-| Wed 2 Dec | FB + IG | 2 | Pre-Christmas oven |
-| Thu 3 Dec | IG Story | S1 | Poll: what's your kitchen's weak spot? |
-| Fri 4 Dec | FB + IG + GBP | 3 | Call-out fee, plainly |
-| Mon 7 Dec | FB + IG | 4 | Fridge before the festive shop |
-| Wed 9 Dec | FB + IG + GBP | 5 | Claremont and Newlands |
-| Fri 11 Dec | FB + IG | 6 | Dishwasher not draining |
-| Mon 14 Dec | FB + IG | 7 | Repair or replace |
-| Wed 16 Dec | FB + IG + GBP | 8 | Constantia, Bishopscourt, Meadowridge |
-| Thu 17 Dec | IG Story | S2 | Microwave sparking |
-| Fri 18 Dec | FB + IG | 9 | Hosting week: appliance checklist |
-| Mon 21 Dec | FB + IG + GBP | 10 | Book before the break |
-| Wed 23 Dec | FB + IG | 11 | Thank you and review ask |
+| Date       | Channel       | Post | Theme                                  |
+| ---------- | ------------- | ---- | -------------------------------------- |
+| Mon 30 Nov | FB + IG + GBP | 1    | Introduction: Southern Suburbs         |
+| Wed 2 Dec  | FB + IG       | 2    | Pre-Christmas oven                     |
+| Thu 3 Dec  | IG Story      | S1   | Poll: what's your kitchen's weak spot? |
+| Fri 4 Dec  | FB + IG + GBP | 3    | Call-out fee, plainly                  |
+| Mon 7 Dec  | FB + IG       | 4    | Fridge before the festive shop         |
+| Wed 9 Dec  | FB + IG + GBP | 5    | Claremont and Newlands                 |
+| Fri 11 Dec | FB + IG       | 6    | Dishwasher not draining                |
+| Mon 14 Dec | FB + IG       | 7    | Repair or replace                      |
+| Wed 16 Dec | FB + IG + GBP | 8    | Constantia, Bishopscourt, Meadowridge  |
+| Thu 17 Dec | IG Story      | S2   | Microwave sparking                     |
+| Fri 18 Dec | FB + IG       | 9    | Hosting week: appliance checklist      |
+| Mon 21 Dec | FB + IG + GBP | 10   | Book before the break                  |
+| Wed 23 Dec | FB + IG       | 11   | Thank you and review ask               |
 
 Next batch (January, write once real review quotes and the 3-month guarantee wording are confirmed): Rondebosch and Wynberg/Plumstead suburb posts, tumble dryer not heating, washing machine won't drain or spin, guarantee post.
 
