@@ -37,7 +37,66 @@
   "callOutFee": {
     "amountZar": 700,
     "includesVat": false,
-    "deductedFromRepair": false
+    "deductedFromRepair": false,
+    "waivedFromInvoiceZar": 800,
+    "waivedForCarePlans": true
+  },
+  "carePricing": {
+    "$comment": "Appliance Care prices from the owner (Dec 2026). Starting prices in rand; shown as \"From R …\".",
+    "services": {
+      "oven": {
+        "fromZar": 850,
+        "time": "1.5 – 2 hours",
+        "note": "Double ovens, built-in ovens or heavily burnt-on grime may be higher."
+      },
+      "dishwasher": {
+        "fromZar": 600,
+        "time": "45 – 75 minutes",
+        "note": "Covers filter, sump, spray arms and descaling."
+      },
+      "washer": {
+        "fromZar": 550,
+        "time": "40 – 70 minutes",
+        "note": "Covers door seal, drum, pump filter and checks. Excessive mould may incur a surcharge."
+      },
+      "fridge": {
+        "fromZar": 650,
+        "time": "45 – 90 minutes",
+        "note": "Access to condenser coils can vary (e.g. integrated units)."
+      },
+      "hood": {
+        "fromZar": 400,
+        "time": "30 – 70 minutes",
+        "note": "Carbon filter replacement is not included.",
+        "extra": {
+          "label": "Carbon filter replacement",
+          "minZar": 150,
+          "maxZar": 300
+        }
+      },
+      "dryer": {
+        "fromZar": 400,
+        "time": "30 – 60 minutes",
+        "note": "Covers lint trap, housing, condenser and vent. Long vent runs may incur a surcharge."
+      }
+    },
+    "plans": {
+      "essentials": {
+        "fromZar": 1250
+      },
+      "family": {
+        "fromZar": 2100
+      },
+      "landlord": {
+        "fromZar": 2400,
+        "note": "Quoted based on portfolio size."
+      }
+    },
+    "notes": [
+      "Parts are excluded from the prices above (e.g. carbon filters, door seals, hoses, pumps) and will be quoted on-site before fitting.",
+      "Surcharges may apply for excessive grime (R 100 – R 200), hard-to-access areas (including certain Hout Bay properties or difficult access), long tumble dryer vent runs, or after-hours callouts.",
+      "Prices shown are starting prices and may vary depending on the condition, brand, model or accessibility of your appliance."
+    ]
   },
   "guaranteeMonths": "{{GUARANTEE_MONTHS}}",
   "foundedYear": "{{FOUNDED_YEAR}}",

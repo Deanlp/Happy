@@ -1,8 +1,8 @@
 ---
 title: "Fridge and freezer repairs in Cape Town"
-description: "Fridge and freezer repairs across the Southern Suburbs. Call-out fee R 700. We quote before any repair work starts."
+description: "Fridge and freezer repairs across the Southern Suburbs. Call-out fee R 700, waived on invoices of R 800 or more. We quote before any repair work starts."
 applianceName: "Fridge and freezer"
-summary: "We repair fridges and freezers in homes across the Southern Suburbs. The call-out fee is R 700, and we quote before any repair work starts."
+summary: "We repair fridges and freezers in homes across the Southern Suburbs. The call-out fee is R 700 (waived if your invoice is R 800 or more, or if you're on any of our care plans), and we quote before any repair work starts."
 commonFaults:
   - "Not cooling, or cooling inconsistently"
   - "Frost building up"

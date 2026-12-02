@@ -3,12 +3,13 @@ import "../styles/landing.css";
 import Layout from "../layouts/Layout.astro";
 import ContactCTAs from "../components/ContactCTAs.astro";
 import FAQ from "../components/FAQ.astro";
-import { business, isPlaceholder } from "../lib/business";
+import { business, callOutWaiverText, isPlaceholder } from "../lib/business";
 import { getFaqs } from "../lib/faqs";
 
 const fee = Number(business.callOutFee.amountZar);
 const feeKnown = Number.isFinite(fee) && fee > 0 && !isPlaceholder(business.callOutFee.amountZar);
 const deducted = business.callOutFee.deductedFromRepair === true;
+const waiver = callOutWaiverText();
 const faqs = (await getFaqs({ topic: "pricing" })).filter((f) => f.id !== "call-out-fee");
 ---
 
@@ -48,7 +49,10 @@ const faqs = (await getFaqs({ topic: "pricing" })).filter((f) => f.id !== "call-
             <p class="lp-fee">R {fee}</p>
             <p>
               Covers the visit and diagnosis.{" "}
-              {deducted ? "Deducted from the repair cost." : "Not deducted from the repair cost."}
+              {waiver ||
+                (deducted
+                  ? "Deducted from the repair cost."
+                  : "Not deducted from the repair cost.")}
             </p>
           </div>
         )}

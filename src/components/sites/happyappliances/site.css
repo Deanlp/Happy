@@ -138,6 +138,11 @@
   font-weight: 500;
   text-align: right;
 }
+@media (min-width: 1025px) {
+  .ha-topbar__list {
+    flex: none;
+  }
+}
 
 .ha-navrow {
   display: grid;

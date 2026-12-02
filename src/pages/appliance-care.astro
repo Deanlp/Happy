@@ -7,7 +7,9 @@ import { ASSET } from "../components/sites/happyappliances/site";
 import "../components/sites/happyappliances/care.css";
 import {
   business,
+  callOutFeeText,
   isPlaceholder,
+  zar,
   hoursText,
   yearsInBusiness,
   mailHref,
@@ -29,7 +31,8 @@ const trust = [
   "Careful, non-abrasive cleaning",
 ];
 
-// EDIT: prices stay "Quote on request" until fixed prices are agreed.
+// Prices, times and notes come from business.json (carePricing).
+const care = business.carePricing;
 const services = [
   {
     title: "Oven deep clean",
@@ -41,6 +44,7 @@ const services = [
       "Seal and hinge inspection",
     ],
     unit: "Oven & hob",
+    price: care.services.oven,
   },
   {
     title: "Dishwasher service",
@@ -52,6 +56,7 @@ const services = [
       "Hose and leak check",
     ],
     unit: "Per machine",
+    price: care.services.dishwasher,
   },
   {
     title: "Washing machine care",
@@ -63,6 +68,7 @@ const services = [
       "Pump filter and inlet hose check",
     ],
     unit: "Per machine",
+    price: care.services.washer,
   },
   {
     title: "Fridge & freezer care",
@@ -74,6 +80,7 @@ const services = [
       "Drain-hole clearing and temperature check",
     ],
     unit: "Per unit",
+    price: care.services.fridge,
   },
   {
     title: "Extractor hood degrease",
@@ -81,6 +88,7 @@ const services = [
     text: "Grease-clogged filters cut suction and are a fire risk. We degrease the canopy and filters.",
     items: ["Metal filters degreased", "Carbon filter replacement", "Fan and light check"],
     unit: "Per hood",
+    price: care.services.hood,
   },
   {
     title: "Tumble dryer safety clean",
@@ -92,6 +100,7 @@ const services = [
       "Heat and sensor check",
     ],
     unit: "Per dryer",
+    price: care.services.dryer,
   },
 ];
 
@@ -118,12 +127,13 @@ const steps = [
   },
 ];
 
-// EDIT: set your own plan names, prices and inclusions.
+// Plan prices come from business.json (carePricing.plans).
 const plans = [
   {
     name: "Essentials",
     blurb: "For smaller homes and flats.",
     items: ["1 visit per year", "Up to 2 appliances", "Health report", "10% off repairs"],
+    price: care.plans.essentials,
     cta: "Choose Essentials",
     featured: false,
   },
@@ -137,6 +147,7 @@ const plans = [
       "15% off repairs",
       "Priority booking",
     ],
+    price: care.plans.family,
     cta: "Choose Family Home",
     featured: true,
   },
@@ -148,7 +159,9 @@ const plans = [
       "Multiple properties",
       "Photo report for your records",
       "Priority repair callouts",
+      "Repair discount",
     ],
+    price: care.plans.landlord,
     cta: "Get a quote",
     featured: false,
   },
@@ -213,6 +226,31 @@ const faqs = [
   },
 ];
 
+const feeText = callOutFeeText();
+
+// Service + Offer structured data for the six services (starting prices in ZAR).
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": services.map((s) => ({
+    "@type": "Service",
+    name: s.title,
+    description: s.text,
+    serviceType: "Appliance cleaning and maintenance",
+    areaServed: { "@type": "City", name: business.address.city },
+    provider: { "@type": "LocalBusiness", name: business.tradingName },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "ZAR",
+      price: s.price.fromZar,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "ZAR",
+        minPrice: s.price.fromZar,
+      },
+    },
+  })),
+};
+
 const serviceOptions = [...services.map((s) => s.title), "Annual care plan", "Several appliances"];
 
 const title = `Appliance Care | ${business.tradingName}`;
@@ -221,6 +259,7 @@ const description =
 ---
 
 <SiteLayout title={title} description={description} quoteHref="#contact">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <!-- Hero -->
   <section class="ha-hero ha-care-hero" aria-labelledby="care-title">
     <div class="ha-hero__slides" aria-hidden="true">
@@ -308,13 +347,33 @@ const description =
                 </li>
               ))}
             </ul>
-            <p class="ha-care-card__price">
-              <span>{s.unit}</span>
-              <strong>Quote on request</strong>
-            </p>
+            <div class="ha-care-card__price">
+              <p class="ha-care-card__from">
+                <span>{s.unit}</span>
+                <strong>From {zar(s.price.fromZar)}</strong>
+              </p>
+              {s.price.extra && (
+                <p class="ha-care-card__extra">
+                  Extras: {s.price.extra.label} {zar(s.price.extra.minZar)} –{" "}
+                  {zar(s.price.extra.maxZar)}
+                </p>
+              )}
+              <p class="ha-care-card__time">Takes about {s.price.time}</p>
+              <p class="ha-care-card__note">{s.price.note}</p>
+            </div>
           </li>
         ))}
       </ul>
+
+      <aside class="ha-care-notes" aria-labelledby="care-notes-title">
+        <h3 id="care-notes-title">Pricing notes</h3>
+        <ul>
+          {care.notes.map((n) => (
+            <li>{n}</li>
+          ))}
+          {feeText && <li>Callout fee: {feeText}</li>}
+        </ul>
+      </aside>
     </div>
   </section>
 
@@ -384,8 +443,9 @@ const description =
             <h3>{p.name}</h3>
             <p class="ha-care-plan__blurb">{p.blurb}</p>
             <p class="ha-care-plan__price">
-              Price on request <small>per year</small>
+              From {zar(p.price.fromZar)} <small>p.a.</small>
             </p>
+            {p.price.note && <p class="ha-care-plan__note">{p.price.note}</p>}
             <ul class="ha-care-ticks">
               {p.items.map((it) => (
                 <li>

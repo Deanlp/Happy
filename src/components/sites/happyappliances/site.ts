@@ -1,4 +1,4 @@
-import { business, isPlaceholder } from "../../../lib/business";
+import { business, callOutFeeText, isPlaceholder } from "../../../lib/business";
 
 /** Where the rebuilt homepage's images live (copied from happyappliances.co.za/wp-content/uploads). */
 export const ASSET = "/sites/happyappliances";
@@ -53,9 +53,9 @@ export const hoursShort =
     ? `${weekday.days.replace(" to ", "-")}: ${shortTime(weekday.opens)} - ${shortTime(weekday.closes)}`
     : "";
 
-/** "Callout Fee: R 700" once the owner has supplied the fee in business.json; empty until then. */
-const fee = business.callOutFee.amountZar;
-export const calloutNote = isPlaceholder(fee) ? "" : `Callout Fee: R ${fee}`;
+/** "Callout Fee: R 700 – waived if …" once the owner has supplied the fee in business.json; empty until then. */
+const feeText = callOutFeeText();
+export const calloutNote = feeText ? `Callout Fee: ${feeText}` : "";
 
 /** Brand logos shown in the carousel, in the source's order. The SMEG logo only appears once approved. */
 export const brandLogos = [
