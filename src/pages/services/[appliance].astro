@@ -4,7 +4,7 @@ import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import ContactCTAs from "../../components/ContactCTAs.astro";
 import FAQ from "../../components/FAQ.astro";
-import { business, callOutWaiverText, isPlaceholder } from "../../lib/business";
+import { business, isPlaceholder } from "../../lib/business";
 import { getFaqs } from "../../lib/faqs";
 import { getSuburbs, suburbPath } from "../../lib/areas";
 
@@ -28,7 +28,6 @@ const faqs = [...own, ...general];
 const fee = Number(business.callOutFee.amountZar);
 const feeKnown = Number.isFinite(fee) && fee > 0 && !isPlaceholder(business.callOutFee.amountZar);
 const deducted = business.callOutFee.deductedFromRepair === true;
-const waiver = callOutWaiverText();
 const smegKnown = !isPlaceholder(business.smeg.authLabel);
 ---
 
@@ -73,10 +72,9 @@ const smegKnown = !isPlaceholder(business.smeg.authLabel);
             <p class="lp-fee">R {fee}</p>
             <p>
               Covers the visit and diagnosis.{" "}
-              {waiver ||
-                (deducted
-                  ? "It is deducted from the repair cost."
-                  : "It is not deducted from the repair cost.")}{" "}
+              {deducted
+                ? "It is deducted from the repair cost."
+                : "It is not deducted from the repair cost."}{" "}
               We quote the repair before any work starts.
             </p>
             <p>

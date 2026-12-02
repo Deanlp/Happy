@@ -35,8 +35,6 @@ export interface Business {
     amountZar: string | number;
     includesVat: string | boolean;
     deductedFromRepair: string | boolean;
-    waivedFromInvoiceZar?: number;
-    waivedForCarePlans?: boolean;
   };
   carePricing: CarePricing;
   guaranteeMonths: string | number;
@@ -72,26 +70,10 @@ export function zar(amount: number): string {
   return `R ${amount.toLocaleString("en-US")}`;
 }
 
-/**
- * The call-out fee with its waiver, e.g. "R 700 – waived if your invoice is R 800 or more, or if
- * you're on any of our care plans." Empty while the fee is a placeholder.
- */
+/** The call-out fee, e.g. "R 700". Empty while the fee is a placeholder. */
 export function callOutFeeText(): string {
-  const { amountZar, waivedFromInvoiceZar, waivedForCarePlans } = business.callOutFee;
-  if (isPlaceholder(amountZar)) return "";
-  const fee = zar(Number(amountZar));
-  const waivers = [
-    waivedFromInvoiceZar ? `if your invoice is ${zar(waivedFromInvoiceZar)} or more` : "",
-    waivedForCarePlans ? "if you're on any of our care plans" : "",
-  ].filter(Boolean);
-  return waivers.length ? `${fee} – waived ${waivers.join(", or ")}.` : fee;
-}
-
-/** Just the waiver sentence, e.g. "Waived if your invoice is R 800 or more, or …". Empty if none. */
-export function callOutWaiverText(): string {
-  const full = callOutFeeText();
-  const i = full.indexOf("waived");
-  return i < 0 ? "" : `W${full.slice(i + 1)}`;
+  const { amountZar } = business.callOutFee;
+  return isPlaceholder(amountZar) ? "" : zar(Number(amountZar));
 }
 
 /** `tel:` link in international format, e.g. tel:+27211234567. */

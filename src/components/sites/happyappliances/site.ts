@@ -53,7 +53,7 @@ export const hoursShort =
     ? `${weekday.days.replace(" to ", "-")}: ${shortTime(weekday.opens)} - ${shortTime(weekday.closes)}`
     : "";
 
-/** "Callout Fee: R 700 – waived if …" once the owner has supplied the fee in business.json; empty until then. */
+/** "Callout Fee: R 700" once the owner has supplied the fee in business.json; empty until then. */
 const feeText = callOutFeeText();
 export const calloutNote = feeText ? `Callout Fee: ${feeText}` : "";
 

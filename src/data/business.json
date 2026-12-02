@@ -37,9 +37,7 @@
   "callOutFee": {
     "amountZar": 700,
     "includesVat": false,
-    "deductedFromRepair": false,
-    "waivedFromInvoiceZar": 800,
-    "waivedForCarePlans": true
+    "deductedFromRepair": false
   },
   "carePricing": {
     "$comment": "Appliance Care prices from the owner (Dec 2026). Starting prices in rand; shown as \"From R …\".",
