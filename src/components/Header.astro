@@ -7,7 +7,7 @@ const services = await serviceLinks();
 
 <header>
   <div class="wrap nav">
-    <a href="/" class="logo" aria-label={`${business.tradingName}, home`}>
+    <a href="/appliance-care/" class="logo" aria-label={`${business.tradingName}, home`}>
       <span class="logo-mark">
         <svg
           width="22"
@@ -55,7 +55,7 @@ const services = await serviceLinks();
         </svg>
         <span>{business.phone.display}</span>
       </a>
-      <a href="/#contact" class="btn btn-primary">
+      <a href="/appliance-care/#contact" class="btn btn-primary">
         Book a service
       </a>
       <button
@@ -86,7 +86,7 @@ const services = await serviceLinks();
           ))}
       </ul>
     </nav>
-    <a href="/#contact" class="btn btn-primary mobile-book">
+    <a href="/appliance-care/#contact" class="btn btn-primary mobile-book">
       Book a service
     </a>
     <p class="mobile-hours">{hoursText()}</p>

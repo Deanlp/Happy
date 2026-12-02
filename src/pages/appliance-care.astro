@@ -1,0 +1,576 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Photo from "../components/Photo.astro";
+import ContactCTAs from "../components/ContactCTAs.astro";
+import {
+  business,
+  isPlaceholder,
+  hoursText,
+  yearsInBusiness,
+  mailHref,
+  telHref,
+  whatsappHref,
+  whatsappNumber,
+} from "../lib/business";
+
+// Numbers come from src/data/business.json. A number that hasn't been supplied yet is left out.
+const stats = [
+  { value: yearsInBusiness(), label: "Years' experience" },
+  { value: "6", label: "Appliance types" },
+  { value: `${business.guaranteeMonths} mo`, label: "Guarantee on parts and labour" },
+].filter((st) => !isPlaceholder(st.value));
+
+const title = `${business.tradingName} | Cleaning & Maintenance in Cape Town`;
+const description =
+  "Professional appliance cleaning and maintenance in Cape Town. Oven deep cleans, dishwasher and washing machine services, fridge care and annual maintenance plans by trained technicians.";
+---
+
+<Layout title={title} description={description}>
+  <!-- ============ HERO ============ -->
+  <section class="hero hero-photo">
+    <div class="hero-media">
+      <Photo slot="hero" loading="eager" sizes="100vw" decorative />
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="eyebrow">Cape Town appliance care</span>
+      <h1>
+        Appliances that run like new, <em>for longer.</em>
+      </h1>
+      <p class="lead">
+        Professional deep cleaning and preventative maintenance for your oven, dishwasher, washing
+        machine, fridge and more, done in your home by trained appliance technicians.
+      </p>
+      <ContactCTAs variant="hero" pageType="home" position="hero" />
+      <div class="trust-row">
+        <span>
+          <svg aria-hidden="true">
+            <use href="#i-shield"></use>
+          </svg>
+          Trained repair technicians
+        </span>
+        <span>
+          <svg aria-hidden="true">
+            <use href="#i-clock"></use>
+          </svg>
+          On-time, booked slots
+        </span>
+        <span>
+          <svg aria-hidden="true">
+            <use href="#i-leaf"></use>
+          </svg>
+          Careful, non-abrasive cleaning
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers come from src/data/business.json (foundedYear, guaranteeMonths). -->
+  {stats.length >= 2 && (
+    <div class="stat-strip">
+      <div class="wrap stat-strip-inner">
+        {stats.map((st) => (
+          <div class="stat">
+            <strong>{st.value}</strong>
+            <small>{st.label}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">What we do</span>
+        <h2>Cleaning and maintenance, done properly</h2>
+        <p class="lead">
+          We're appliance technicians, not general cleaners. Every visit includes a health check, so
+          small problems get caught before they turn into expensive repairs.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service reveal">
+          <div class="icon">
+            <svg>
+              <use href="#i-oven" />
+            </svg>
+          </div>
+          <h3>Oven deep clean</h3>
+          <p>
+            Racks, glass, door seal and cavity cleaned back to bright, without harsh chemicals that
+            damage enamel.
+          </p>
+          <ul>
+            <li>Door glass removed and cleaned between panes</li>
+            <li>Fan and element check</li>
+            <li>Seal and hinge inspection</li>
+          </ul>
+          <div class="price">
+            Oven &amp; hob <span><!-- EDIT -->Quote on request</span>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">
+            <svg>
+              <use href="#i-dish" />
+            </svg>
+          </div>
+          <h3>Dishwasher service</h3>
+          <p>
+            Food residue, clogged filters and blocked spray arms are the usual causes of poor
+            results. We clear the filter and sump, descale where needed and check the spray arms.
+          </p>
+          <ul>
+            <li>Filter, sump and spray-arm clean</li>
+            <li>Descale and odour treatment</li>
+            <li>Hose and leak check</li>
+          </ul>
+          <div class="price">
+            Per machine <span>Quote on request</span>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">
+            <svg>
+              <use href="#i-washer" />
+            </svg>
+          </div>
+          <h3>Washing machine care</h3>
+          <p>Removes the mould, detergent build-up and smells hiding in the drum, seal and pump.</p>
+          <ul>
+            <li>Door seal and drawer deep clean</li>
+            <li>Drum hygiene cycle</li>
+            <li>Pump filter and inlet hose check</li>
+          </ul>
+          <div class="price">
+            Per machine <span>Quote on request</span>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">
+            <svg>
+              <use href="#i-fridge" />
+            </svg>
+          </div>
+          <h3>Fridge &amp; freezer care</h3>
+          <p>
+            Clean condenser coils and good seals mean lower electricity bills and food that stays
+            fresh.
+          </p>
+          <ul>
+            <li>Condenser coil and vent clean</li>
+            <li>Door seal test</li>
+            <li>Drain-hole clearing and temperature check</li>
+          </ul>
+          <div class="price">
+            Per unit <span>Quote on request</span>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">
+            <svg>
+              <use href="#i-hood" />
+            </svg>
+          </div>
+          <h3>Extractor hood degrease</h3>
+          <p>
+            Grease-clogged filters cut suction and are a fire risk. We degrease the canopy and
+            filters.
+          </p>
+          <ul>
+            <li>Metal filters degreased</li>
+            <li>Carbon filter replacement</li>
+            <li>Fan and light check</li>
+          </ul>
+          <div class="price">
+            Per hood <span>Quote on request</span>
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <div class="icon">
+            <svg>
+              <use href="#i-dryer" />
+            </svg>
+          </div>
+          <h3>Tumble dryer safety clean</h3>
+          <p>
+            Lint build-up is one of the leading causes of dryer fires. We clear it and check the
+            airflow.
+          </p>
+          <ul>
+            <li>Lint trap and housing clean</li>
+            <li>Vent hose and condenser clear</li>
+            <li>Heat and sensor check</li>
+          </ul>
+          <div class="price">
+            Per dryer <span>Quote on request</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="soft">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">How it works</span>
+        <h2>Four simple steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>Tell us what you need</h3>
+          <p>Send a WhatsApp or fill in the form with your appliances and suburb.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Get a fixed quote</h3>
+          <p>You get a clear price upfront. No surprises on the day.</p>
+        </div>
+        <div class="step reveal">
+          <h3>We come to you</h3>
+          <p>A technician arrives in your booked slot with everything they need.</p>
+        </div>
+        <div class="step reveal">
+          <h3>Get a health report</h3>
+          <p>You get a short report on each appliance's condition and anything to watch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVING BANDS ============ -->
+  <section class="band">
+    <div class="wrap band-grid">
+      <div class="band-photo">
+        <Photo slot="living-morning" sizes="(min-width: 900px) 50vw, 100vw" decorative />
+      </div>
+      <div class="band-copy">
+        <span class="eyebrow">Made for real kitchens</span>
+        <h2>The kitchen works. You stop thinking about it.</h2>
+        <p>
+          Good appliances disappear into the day: coffee on time, dinner on the table, a fridge that
+          just keeps things cold. When one stops, everything around it slows down. We repair and
+          look after the appliances at the centre of your home, so you can get back to using them.
+        </p>
+        <a class="link-arrow" href="#services">
+          See what we do
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARE PLANS ============ -->
+  <section id="plans">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Annual care plans</span>
+        <h2>Set it and forget it</h2>
+        <p class="lead">
+          We remind you when a visit is due and book it in. Plan members get priority repair
+          bookings.
+        </p>
+      </div>
+      <!-- EDIT: set your own plan names, prices and inclusions -->
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>Essentials</h3>
+          <p>For smaller homes and flats.</p>
+          <div class="amount">
+            Price on request <small>per year</small>
+          </div>
+          <ul>
+            <li>1 visit per year</li>
+            <li>Up to 2 appliances</li>
+            <li>Health report</li>
+            <li>10% off repairs</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">
+            Choose Essentials
+          </a>
+        </div>
+        <div class="plan featured reveal">
+          <span class="tag">Most popular</span>
+          <h3>Family Home</h3>
+          <p>The full kitchen and laundry, covered.</p>
+          <div class="amount">
+            Price on request <small>per year</small>
+          </div>
+          <ul>
+            <li>2 visits per year</li>
+            <li>Up to 5 appliances</li>
+            <li>Health report and reminders</li>
+            <li>15% off repairs</li>
+            <li>Priority booking</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">
+            Choose Family Home
+          </a>
+        </div>
+        <div class="plan reveal">
+          <h3>Landlord &amp; Airbnb</h3>
+          <p>For rentals and holiday lets.</p>
+          <div class="amount">
+            Price on request <small>per year</small>
+          </div>
+          <ul>
+            <li>Visits between guests or tenants</li>
+            <li>Multiple properties</li>
+            <li>Photo report for your records</li>
+            <li>Priority repair callouts</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">
+            Get a quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY US ============ -->
+  <section id="why" class="soft">
+    <div class="wrap why-grid">
+      <div>
+        <span class="eyebrow">Why {business.tradingName}</span>
+        <h2>Cleaned by people who actually repair appliances</h2>
+        <div class="why-list">
+          <div class="why-item reveal">
+            <div class="icon">
+              <svg>
+                <use href="#i-tool" />
+              </svg>
+            </div>
+            <div>
+              <h3>Repair-trained technicians</h3>
+              <p>
+                We know how your appliance is built inside, so nothing gets damaged and problems get
+                spotted early.
+              </p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <div class="icon">
+              <svg>
+                <use href="#i-shield" />
+              </svg>
+            </div>
+            <div>
+              <h3>Guaranteed workmanship</h3>
+              <p>
+                Every repair carries a guarantee on parts and labour of at least 3 months under the
+                Consumer Protection Act, or longer where we say so in writing. If something's not
+                right, we come back.
+              </p>
+            </div>
+          </div>
+          <div class="why-item reveal">
+            <div class="icon">
+              <svg>
+                <use href="#i-leaf" />
+              </svg>
+            </div>
+            <div>
+              <h3>Gentle on your appliances</h3>
+              <p>
+                We avoid abrasive cleaners that can scratch enamel and damage seals, and we check
+                your appliance's manual before we use any product on it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICE AREAS ============ -->
+  <section class="band band-reverse">
+    <div class="wrap band-grid">
+      <div class="band-copy">
+        <span class="eyebrow">Where we work</span>
+        <h2>Close to home, wherever home is</h2>
+        <p>
+          We concentrate on the Atlantic Seaboard, Constantia and its neighbours, and the Southern
+          Suburbs, so a technician is rarely far away.
+        </p>
+        <ul class="area-regions">
+          <li>
+            <a href="/areas-we-serve/#atlantic-seaboard">Atlantic Seaboard</a>
+            <span>Sea Point, Green Point, Camps Bay, Clifton, Hout Bay</span>
+          </li>
+          <li>
+            <a href="/areas-we-serve/#constantia">Constantia &amp; surrounds</a>
+            <span>Constantia, Bishopscourt, Meadowridge</span>
+          </li>
+          <li>
+            <a href="/areas-we-serve/#southern-suburbs">Southern Suburbs</a>
+            <span>Claremont, Newlands, Rondebosch, Wynberg, Plumstead</span>
+          </li>
+        </ul>
+        <a class="link-arrow" href="/areas-we-serve/">
+          All areas we serve
+        </a>
+      </div>
+      <div class="band-photo">
+        <Photo slot="living-family" sizes="(min-width: 900px) 50vw, 100vw" decorative />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="soft">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Questions</span>
+        <h2>Frequently asked</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>How often should my appliances be serviced?</summary>
+          <p>
+            Most households do well with a yearly service. Dishwashers and washing machines that are
+            used every day benefit from a visit every six months, especially with heavy detergent
+            use or borehole water.
+          </p>
+        </details>
+        <details>
+          <summary>How long does a visit take?</summary>
+          <p>
+            An oven deep clean takes around 2 to 3 hours. Dishwasher, washing machine and fridge
+            services take about an hour each.
+          </p>
+        </details>
+        <details>
+          <summary>Do you work on all brands?</summary>
+          <p>
+            Yes. We clean and maintain all major brands. If we find a fault during a service, we'll
+            quote for the repair before doing anything.
+          </p>
+        </details>
+        <details>
+          <summary>Do I need to be home?</summary>
+          <p>
+            Someone needs to let us in. You don't need to stay for the whole visit, and we'll send
+            you the health report when we're done.
+          </p>
+        </details>
+        <details>
+          <summary>How do I pay?</summary>
+          <p>By EFT or card on completion. Care plans can be paid annually upfront.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <span class="eyebrow" style="color:var(--accent)">
+            Book a service
+          </span>
+          <h2>Get a free, no-obligation quote</h2>
+          <p class="lead">
+            Tell us which appliances you'd like serviced and we'll reply within one working day.
+          </p>
+          <div class="contact-details">
+            <a href={telHref()}>
+              <svg>
+                <use href="#i-phone" />
+              </svg>{" "}
+              {business.phone.display}
+            </a>
+            <a href={whatsappHref()} target="_blank" rel="noopener">
+              <svg>
+                <use href="#i-whatsapp" />
+              </svg>{" "}
+              WhatsApp us
+            </a>
+            <a href={mailHref()}>
+              <svg>
+                <use href="#i-mail" />
+              </svg>{" "}
+              {business.email}
+            </a>
+            <div>
+              <svg>
+                <use href="#i-clock" />
+              </svg>{" "}
+              {hoursText()}
+            </div>
+          </div>
+        </div>
+
+        <!-- This form opens WhatsApp with the details filled in, so no server is needed. -->
+        <form id="quote-form" data-whatsapp={whatsappNumber()} data-business={business.tradingName}>
+          <div class="row">
+            <label>
+              Name
+              <input name="name" required autocomplete="name" />
+            </label>
+            <label>
+              Phone
+              <input name="phone" type="tel" required autocomplete="tel" />
+            </label>
+          </div>
+          <div class="row">
+            <label>
+              Suburb
+              <input name="suburb" required />
+            </label>
+            <label>
+              Service
+              <select name="service">
+                <option>Oven deep clean</option>
+                <option>Dishwasher service</option>
+                <option>Washing machine care</option>
+                <option>Fridge &amp; freezer care</option>
+                <option>Extractor hood degrease</option>
+                <option>Tumble dryer safety clean</option>
+                <option>Annual care plan</option>
+                <option>Several appliances</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Appliance brand(s) and anything else we should know<textarea name="notes"></textarea>
+          </label>
+          <label class="consent">
+            <input type="checkbox" required /> I agree that {business.tradingName} may use these
+            details to contact me about my quote.
+          </label>
+          <button
+            class="btn btn-primary"
+            type="submit"
+            style="justify-content:center;background:var(--accent);color:#3b2500"
+          >
+            Send via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Turn the quote form into a pre-filled WhatsApp message (no server needed).
+  const form = document.getElementById("quote-form") as HTMLFormElement | null;
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const number = form.dataset.whatsapp ?? "";
+    const name = form.dataset.business ?? "";
+    const msg =
+      `Hi ${name}, I'd like a quote.\n\n` +
+      `Name: ${f.get("name")}\nPhone: ${f.get("phone")}\nSuburb: ${f.get("suburb")}\n` +
+      `Service: ${f.get("service")}\nNotes: ${f.get("notes") || "-"}`;
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(msg)}`, "_blank");
+  });
+</script>

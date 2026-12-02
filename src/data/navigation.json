@@ -3,13 +3,13 @@
   "main": [
     {
       "label": "Services",
-      "href": "/#services",
+      "href": "/appliance-care/#services",
       "enabled": true,
       "dropdown": "services"
     },
     {
       "label": "Care plans",
-      "href": "/#plans",
+      "href": "/appliance-care/#plans",
       "enabled": true
     },
     {
@@ -34,17 +34,17 @@
     },
     {
       "label": "Why us",
-      "href": "/#why",
+      "href": "/appliance-care/#why",
       "enabled": true
     },
     {
       "label": "FAQ",
-      "href": "/#faq",
+      "href": "/appliance-care/#faq",
       "enabled": true
     },
     {
       "label": "Contact",
-      "href": "/#contact",
+      "href": "/appliance-care/#contact",
       "enabled": true
     }
   ],

@@ -9,9 +9,9 @@ export interface BookingContext {
 const BOOKING_PAGE_READY = false;
 const BOOKING_PATH = "/book/";
 
-/** Where Book buttons point: the booking page once it exists, otherwise the homepage quote form. */
+/** Where Book buttons point: the booking page once it exists, otherwise the appliance-care page quote form. */
 export function bookHref(ctx: BookingContext = {}): string {
-  if (!BOOKING_PAGE_READY) return "/#contact";
+  if (!BOOKING_PAGE_READY) return "/appliance-care/#contact";
   const params = new URLSearchParams();
   if (ctx.appliance) params.set("appliance", ctx.appliance);
   if (ctx.suburb) params.set("suburb", ctx.suburb);

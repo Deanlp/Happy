@@ -2,23 +2,23 @@
 
 Captured 2 Dec 2026. The Astro homepage (`src/pages/index.astro`) now rebuilds the live WordPress homepage.
 
-| Source | Local | Files |
-| --- | --- | --- |
-| `https://happyappliances.co.za/` | `/` | `src/pages/index.astro`, `src/components/sites/happyappliances/*`, `public/sites/happyappliances/*` |
+| Source                           | Local | Files                                                                                               |
+| -------------------------------- | ----- | --------------------------------------------------------------------------------------------------- |
+| `https://happyappliances.co.za/` | `/`   | `src/pages/index.astro`, `src/components/sites/happyappliances/*`, `public/sites/happyappliances/*` |
 
 Other routes (`/areas-we-serve/`, `/faq/`, `/styleguide/`, 404) still use `src/layouts/Layout.astro` and are unchanged.
 
 ## Tokens (from Elementor kit)
 
-| Token | Value |
-| --- | --- |
-| primary (headings, footer) | `#0F1214` |
-| secondary (links, eyebrows) | `#264B96` |
-| text | `#4E5356` |
-| green (CTA, accents) | `#0E9B02` |
-| pale panel | `#EEF3F9` |
-| footer text | `#B1B6B9` |
-| Font | Roboto 300/400/500/700 |
+| Token                       | Value                  |
+| --------------------------- | ---------------------- |
+| primary (headings, footer)  | `#0F1214`              |
+| secondary (links, eyebrows) | `#264B96`              |
+| text                        | `#4E5356`              |
+| green (CTA, accents)        | `#0E9B02`              |
+| pale panel                  | `#EEF3F9`              |
+| footer text                 | `#B1B6B9`              |
+| Font                        | Roboto 300/400/500/700 |
 
 ## Behaviour reproduced
 
