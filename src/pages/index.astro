@@ -1,576 +1,421 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Photo from "../components/Photo.astro";
-import ContactCTAs from "../components/ContactCTAs.astro";
-import {
-  business,
-  isPlaceholder,
-  hoursText,
-  yearsInBusiness,
-  mailHref,
-  telHref,
-  whatsappHref,
-  whatsappNumber,
-} from "../lib/business";
+// Homepage rebuilt from the WordPress/Elementor homepage at https://happyappliances.co.za/
+// (captured 2 Dec 2026). Research notes: docs/research/happyappliances/.
+import SiteLayout from "../components/sites/happyappliances/SiteLayout.astro";
+import Icon from "../components/sites/happyappliances/Icon.astro";
+import { ASSET, SOURCE, brandLogos } from "../components/sites/happyappliances/site";
+import { business } from "../lib/business";
 
-// Numbers come from src/data/business.json. A number that hasn't been supplied yet is left out.
-const stats = [
-  { value: yearsInBusiness(), label: "Years' experience" },
-  { value: "6", label: "Appliance types" },
-  { value: `${business.guaranteeMonths} mo`, label: "Guarantee on parts and labour" },
-].filter((st) => !isPlaceholder(st.value));
+const heroImages = ["hero-1", "hero-2", "hero-3", "hero-4"];
 
-const title = `${business.tradingName} | Cleaning & Maintenance in Cape Town`;
-const description =
-  "Professional appliance cleaning and maintenance in Cape Town. Oven deep cleans, dishwasher and washing machine services, fridge care and annual maintenance plans by trained technicians.";
+const heroList = [
+  "Washing Machines & Tumble Dryers",
+  "Fridges & Freezers",
+  "Stoves & Ovens",
+  "Microwaves",
+  "Dishwashers",
+  "Other Household Appliances",
+];
+
+// Three-slide feature slider. Desktop shows the photo on the right of a pale panel;
+// tablet and mobile show a photo behind the text (`bg`).
+const slides = [
+  {
+    sub: "We Promise",
+    title: "Top Quality Service Delivery",
+    text: "We are committed to delivering top-quality service that exceeds customer expectations. With a focus on reliability, efficiency, and professionalism, our expert team ensures every repair or installation is carried out with precision and care.",
+    img: "slide-promise.jpg",
+    bg: "slide-promise.jpg",
+  },
+  {
+    sub: "We Repair all types of appliances",
+    title: "Household Appliance Repairs",
+    text: `At ${business.tradingName}, we specialize in repairing all types of household appliances with precision and expertise. Whether it’s refrigerators, washing machines, ovens, or small household gadgets, our skilled technicians are equipped to handle it all.`,
+    img: "slide-repairs.jpg",
+    bg: "slide-repairs-mobile-bg.webp",
+  },
+  {
+    sub: "Give Us A Call Today",
+    title: "Timely Service Delivery",
+    text: `At ${business.tradingName}, we understand the importance of timely service delivery. That’s why we prioritize prompt responses and efficient repairs to minimize disruptions to your daily routine. Our skilled technicians arrive on time, equipped with the tools and expertise to handle the job swiftly and professionally.`,
+    img: "slide-timely.jpg",
+    bg: "slide-timely.jpg",
+  },
+];
+
+const services = [
+  {
+    label: "Washing Machine & Tumble Dryer Repairs",
+    img: "svc-washing.webp",
+    icon: "washing.png",
+    anim: "slideInLeft",
+  },
+  {
+    label: "Fridges & Freezer Repairs",
+    img: "svc-fridge.webp",
+    icon: "fridge.png",
+    anim: "bounce",
+  },
+  {
+    label: "Stove & Ovens Repairs",
+    img: "svc-stove.webp",
+    icon: "stove.png",
+    anim: "slideInRight",
+  },
+  {
+    label: "Dishwasher Repairs",
+    img: "svc-dishwasher.webp",
+    icon: "dishwasher.png",
+    anim: "slideInLeft",
+  },
+  { label: "Microwave Repairs", img: "svc-microwave.webp", icon: "microwave.png", anim: "bounce" },
+];
+
+const reasons = [
+  { label: "Qualified Experts", icon: "qualified.png" },
+  { label: "Timely Service Delivery", icon: "timely.png" },
+  { label: "Quality Parts Guarantee", icon: "quality.png" },
+  { label: "Affordable Prices", icon: "affordable.png" },
+];
+
+const steps = [
+  {
+    icon: "support2" as const,
+    text: "Give us a call or request a quote on our website and an expert technician will assess your needs telephonically.",
+  },
+  {
+    icon: "hover" as const,
+    text: "If need be, a technician will be sent to your Premises to evaluate the appliance in need of repairs.",
+  },
+  {
+    icon: "support" as const,
+    text: "A skilled technician will expertly repair the appliance at your premises unless a workshop repair is necessary.",
+  },
+  {
+    icon: "star-o" as const,
+    text: "Once your repair is complete, you can evaluate and rate our service.",
+  },
+];
+
+const title = business.tradingName;
+const description = `${business.tradingName} repairs washing machines, tumble dryers, fridges, freezers, stoves, ovens, microwaves and dishwashers in and around ${business.address.city}.`;
 ---
 
-<Layout title={title} description={description}>
-  <!-- ============ HERO ============ -->
-  <section class="hero hero-photo">
-    <div class="hero-media">
-      <Photo slot="hero" loading="eager" sizes="100vw" decorative />
+<SiteLayout title={title} description={description}>
+  <!-- Hero: background slideshow with Ken Burns zoom -->
+  <section class="ha-hero" aria-labelledby="ha-hero-title">
+    <div class="ha-hero__slides" aria-hidden="true">
+      {heroImages.map((name, i) => (
+        <div
+          class:list={["ha-hero__slide", { "is-active": i === 0 }]}
+          style={`background-image:url(${ASSET}/img/${name}.webp)`}
+        />
+      ))}
     </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <span class="eyebrow">Cape Town appliance care</span>
-      <h1>
-        Appliances that run like new, <em>for longer.</em>
+    <div class="ha-hero__overlay" aria-hidden="true"></div>
+    <div class="ha-hero__inner">
+      <p class="ha-hero__kicker">Top Quality Repairs In &amp; Around {business.address.city}</p>
+      <h1 id="ha-hero-title" class="ha-hero__title">
+        <span class="ha-hero__line1" data-anim="fadeInUp" data-anim-delay="120">
+          We Repair All Types Of
+        </span>
+        <span class="ha-hero__line2" data-anim="fadeInUp" data-anim-delay="120">
+          Household Appliances
+        </span>
       </h1>
-      <p class="lead">
-        Professional deep cleaning and preventative maintenance for your oven, dishwasher, washing
-        machine, fridge and more, done in your home by trained appliance technicians.
-      </p>
-      <ContactCTAs variant="hero" pageType="home" position="hero" />
-      <div class="trust-row">
-        <span>
-          <svg aria-hidden="true">
-            <use href="#i-shield"></use>
-          </svg>
-          Trained repair technicians
-        </span>
-        <span>
-          <svg aria-hidden="true">
-            <use href="#i-clock"></use>
-          </svg>
-          On-time, booked slots
-        </span>
-        <span>
-          <svg aria-hidden="true">
-            <use href="#i-leaf"></use>
-          </svg>
-          Careful, non-abrasive cleaning
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Numbers come from src/data/business.json (foundedYear, guaranteeMonths). -->
-  {stats.length >= 2 && (
-    <div class="stat-strip">
-      <div class="wrap stat-strip-inner">
-        {stats.map((st) => (
-          <div class="stat">
-            <strong>{st.value}</strong>
-            <small>{st.label}</small>
-          </div>
+      <ul class="ha-checklist">
+        {heroList.map((item) => (
+          <li>
+            <span class="ha-checklist__icon">
+              <Icon name="check" size={14} />
+            </span>
+            <span>{item}</span>
+          </li>
         ))}
-      </div>
-    </div>
-  )}
-
-  <!-- ============ SERVICES ============ -->
-  <section id="services">
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">What we do</span>
-        <h2>Cleaning and maintenance, done properly</h2>
-        <p class="lead">
-          We're appliance technicians, not general cleaners. Every visit includes a health check, so
-          small problems get caught before they turn into expensive repairs.
-        </p>
-      </div>
-
-      <div class="services-grid">
-        <article class="service reveal">
-          <div class="icon">
-            <svg>
-              <use href="#i-oven" />
-            </svg>
-          </div>
-          <h3>Oven deep clean</h3>
-          <p>
-            Racks, glass, door seal and cavity cleaned back to bright, without harsh chemicals that
-            damage enamel.
-          </p>
-          <ul>
-            <li>Door glass removed and cleaned between panes</li>
-            <li>Fan and element check</li>
-            <li>Seal and hinge inspection</li>
-          </ul>
-          <div class="price">
-            Oven &amp; hob <span><!-- EDIT -->Quote on request</span>
-          </div>
-        </article>
-
-        <article class="service reveal">
-          <div class="icon">
-            <svg>
-              <use href="#i-dish" />
-            </svg>
-          </div>
-          <h3>Dishwasher service</h3>
-          <p>
-            Food residue, clogged filters and blocked spray arms are the usual causes of poor
-            results. We clear the filter and sump, descale where needed and check the spray arms.
-          </p>
-          <ul>
-            <li>Filter, sump and spray-arm clean</li>
-            <li>Descale and odour treatment</li>
-            <li>Hose and leak check</li>
-          </ul>
-          <div class="price">
-            Per machine <span>Quote on request</span>
-          </div>
-        </article>
-
-        <article class="service reveal">
-          <div class="icon">
-            <svg>
-              <use href="#i-washer" />
-            </svg>
-          </div>
-          <h3>Washing machine care</h3>
-          <p>Removes the mould, detergent build-up and smells hiding in the drum, seal and pump.</p>
-          <ul>
-            <li>Door seal and drawer deep clean</li>
-            <li>Drum hygiene cycle</li>
-            <li>Pump filter and inlet hose check</li>
-          </ul>
-          <div class="price">
-            Per machine <span>Quote on request</span>
-          </div>
-        </article>
-
-        <article class="service reveal">
-          <div class="icon">
-            <svg>
-              <use href="#i-fridge" />
-            </svg>
-          </div>
-          <h3>Fridge &amp; freezer care</h3>
-          <p>
-            Clean condenser coils and good seals mean lower electricity bills and food that stays
-            fresh.
-          </p>
-          <ul>
-            <li>Condenser coil and vent clean</li>
-            <li>Door seal test</li>
-            <li>Drain-hole clearing and temperature check</li>
-          </ul>
-          <div class="price">
-            Per unit <span>Quote on request</span>
-          </div>
-        </article>
-
-        <article class="service reveal">
-          <div class="icon">
-            <svg>
-              <use href="#i-hood" />
-            </svg>
-          </div>
-          <h3>Extractor hood degrease</h3>
-          <p>
-            Grease-clogged filters cut suction and are a fire risk. We degrease the canopy and
-            filters.
-          </p>
-          <ul>
-            <li>Metal filters degreased</li>
-            <li>Carbon filter replacement</li>
-            <li>Fan and light check</li>
-          </ul>
-          <div class="price">
-            Per hood <span>Quote on request</span>
-          </div>
-        </article>
-
-        <article class="service reveal">
-          <div class="icon">
-            <svg>
-              <use href="#i-dryer" />
-            </svg>
-          </div>
-          <h3>Tumble dryer safety clean</h3>
-          <p>
-            Lint build-up is one of the leading causes of dryer fires. We clear it and check the
-            airflow.
-          </p>
-          <ul>
-            <li>Lint trap and housing clean</li>
-            <li>Vent hose and condenser clear</li>
-            <li>Heat and sensor check</li>
-          </ul>
-          <div class="price">
-            Per dryer <span>Quote on request</span>
-          </div>
-        </article>
-      </div>
+      </ul>
+      <a class="ha-btn ha-btn--green ha-hero__btn" href={SOURCE.services}>
+        Our Services
+      </a>
     </div>
   </section>
 
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="soft">
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">How it works</span>
-        <h2>Four simple steps</h2>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <h3>Tell us what you need</h3>
-          <p>Send a WhatsApp or fill in the form with your appliances and suburb.</p>
-        </div>
-        <div class="step reveal">
-          <h3>Get a fixed quote</h3>
-          <p>You get a clear price upfront. No surprises on the day.</p>
-        </div>
-        <div class="step reveal">
-          <h3>We come to you</h3>
-          <p>A technician arrives in your booked slot with everything they need.</p>
-        </div>
-        <div class="step reveal">
-          <h3>Get a health report</h3>
-          <p>You get a short report on each appliance's condition and anything to watch.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LIVING BANDS ============ -->
-  <section class="band">
-    <div class="wrap band-grid">
-      <div class="band-photo">
-        <Photo slot="living-morning" sizes="(min-width: 900px) 50vw, 100vw" decorative />
-      </div>
-      <div class="band-copy">
-        <span class="eyebrow">Made for real kitchens</span>
-        <h2>The kitchen works. You stop thinking about it.</h2>
-        <p>
-          Good appliances disappear into the day: coffee on time, dinner on the table, a fridge that
-          just keeps things cold. When one stops, everything around it slows down. We repair and
-          look after the appliances at the centre of your home, so you can get back to using them.
-        </p>
-        <a class="link-arrow" href="#services">
-          See what we do
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CARE PLANS ============ -->
-  <section id="plans">
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Annual care plans</span>
-        <h2>Set it and forget it</h2>
-        <p class="lead">
-          We remind you when a visit is due and book it in. Plan members get priority repair
-          bookings.
-        </p>
-      </div>
-      <!-- EDIT: set your own plan names, prices and inclusions -->
-      <div class="plans">
-        <div class="plan reveal">
-          <h3>Essentials</h3>
-          <p>For smaller homes and flats.</p>
-          <div class="amount">
-            Price on request <small>per year</small>
-          </div>
-          <ul>
-            <li>1 visit per year</li>
-            <li>Up to 2 appliances</li>
-            <li>Health report</li>
-            <li>10% off repairs</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost">
-            Choose Essentials
-          </a>
-        </div>
-        <div class="plan featured reveal">
-          <span class="tag">Most popular</span>
-          <h3>Family Home</h3>
-          <p>The full kitchen and laundry, covered.</p>
-          <div class="amount">
-            Price on request <small>per year</small>
-          </div>
-          <ul>
-            <li>2 visits per year</li>
-            <li>Up to 5 appliances</li>
-            <li>Health report and reminders</li>
-            <li>15% off repairs</li>
-            <li>Priority booking</li>
-          </ul>
-          <a href="#contact" class="btn btn-primary">
-            Choose Family Home
-          </a>
-        </div>
-        <div class="plan reveal">
-          <h3>Landlord &amp; Airbnb</h3>
-          <p>For rentals and holiday lets.</p>
-          <div class="amount">
-            Price on request <small>per year</small>
-          </div>
-          <ul>
-            <li>Visits between guests or tenants</li>
-            <li>Multiple properties</li>
-            <li>Photo report for your records</li>
-            <li>Priority repair callouts</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost">
-            Get a quote
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WHY US ============ -->
-  <section id="why" class="soft">
-    <div class="wrap why-grid">
-      <div>
-        <span class="eyebrow">Why {business.tradingName}</span>
-        <h2>Cleaned by people who actually repair appliances</h2>
-        <div class="why-list">
-          <div class="why-item reveal">
-            <div class="icon">
-              <svg>
-                <use href="#i-tool" />
-              </svg>
-            </div>
-            <div>
-              <h3>Repair-trained technicians</h3>
-              <p>
-                We know how your appliance is built inside, so nothing gets damaged and problems get
-                spotted early.
-              </p>
-            </div>
-          </div>
-          <div class="why-item reveal">
-            <div class="icon">
-              <svg>
-                <use href="#i-shield" />
-              </svg>
-            </div>
-            <div>
-              <h3>Guaranteed workmanship</h3>
-              <p>
-                Every repair carries a guarantee on parts and labour of at least 3 months under the
-                Consumer Protection Act, or longer where we say so in writing. If something's not
-                right, we come back.
-              </p>
-            </div>
-          </div>
-          <div class="why-item reveal">
-            <div class="icon">
-              <svg>
-                <use href="#i-leaf" />
-              </svg>
-            </div>
-            <div>
-              <h3>Gentle on your appliances</h3>
-              <p>
-                We avoid abrasive cleaners that can scratch enamel and damage seals, and we check
-                your appliance's manual before we use any product on it.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICE AREAS ============ -->
-  <section class="band band-reverse">
-    <div class="wrap band-grid">
-      <div class="band-copy">
-        <span class="eyebrow">Where we work</span>
-        <h2>Close to home, wherever home is</h2>
-        <p>
-          We concentrate on the Atlantic Seaboard, Constantia and its neighbours, and the Southern
-          Suburbs, so a technician is rarely far away.
-        </p>
-        <ul class="area-regions">
-          <li>
-            <a href="/areas-we-serve/#atlantic-seaboard">Atlantic Seaboard</a>
-            <span>Sea Point, Green Point, Camps Bay, Clifton, Hout Bay</span>
-          </li>
-          <li>
-            <a href="/areas-we-serve/#constantia">Constantia &amp; surrounds</a>
-            <span>Constantia, Bishopscourt, Meadowridge</span>
-          </li>
-          <li>
-            <a href="/areas-we-serve/#southern-suburbs">Southern Suburbs</a>
-            <span>Claremont, Newlands, Rondebosch, Wynberg, Plumstead</span>
-          </li>
-        </ul>
-        <a class="link-arrow" href="/areas-we-serve/">
-          All areas we serve
-        </a>
-      </div>
-      <div class="band-photo">
-        <Photo slot="living-family" sizes="(min-width: 900px) 50vw, 100vw" decorative />
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section id="faq" class="soft">
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Questions</span>
-        <h2>Frequently asked</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>How often should my appliances be serviced?</summary>
-          <p>
-            Most households do well with a yearly service. Dishwashers and washing machines that are
-            used every day benefit from a visit every six months, especially with heavy detergent
-            use or borehole water.
-          </p>
-        </details>
-        <details>
-          <summary>How long does a visit take?</summary>
-          <p>
-            An oven deep clean takes around 2 to 3 hours. Dishwasher, washing machine and fridge
-            services take about an hour each.
-          </p>
-        </details>
-        <details>
-          <summary>Do you work on all brands?</summary>
-          <p>
-            Yes. We clean and maintain all major brands. If we find a fault during a service, we'll
-            quote for the repair before doing anything.
-          </p>
-        </details>
-        <details>
-          <summary>Do I need to be home?</summary>
-          <p>
-            Someone needs to let us in. You don't need to stay for the whole visit, and we'll send
-            you the health report when we're done.
-          </p>
-        </details>
-        <details>
-          <summary>How do I pay?</summary>
-          <p>By EFT or card on completion. Care plans can be paid annually upfront.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact-box">
-        <div>
-          <span class="eyebrow" style="color:var(--accent)">
-            Book a service
-          </span>
-          <h2>Get a free, no-obligation quote</h2>
-          <p class="lead">
-            Tell us which appliances you'd like serviced and we'll reply within one working day.
-          </p>
-          <div class="contact-details">
-            <a href={telHref()}>
-              <svg>
-                <use href="#i-phone" />
-              </svg>{" "}
-              {business.phone.display}
+  <!-- Feature slider (autoplay, fade) -->
+  <section class="ha-slider" aria-roledescription="carousel" aria-label="Why Happy Appliances">
+    <ul class="ha-slider__track">
+      {slides.map((s, i) => (
+        <li
+          class:list={["ha-slide", { "is-active": i === 0 }]}
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${slides.length}`}
+          aria-hidden={i === 0 ? undefined : "true"}
+        >
+          <div class="ha-slide__bg" style={`background-image:url(${ASSET}/img/${s.bg})`} />
+          <div class="ha-slide__overlay" />
+          <img
+            class="ha-slide__img"
+            src={`${ASSET}/img/${s.img}`}
+            width="947"
+            height="771"
+            alt=""
+            loading={i === 0 ? "eager" : "lazy"}
+          />
+          <div class="ha-slide__caption">
+            <p class="ha-slide__sub">{s.sub}</p>
+            <h2 class="ha-slide__title">{s.title}</h2>
+            <p class="ha-slide__text">{s.text}</p>
+            <a class="ha-slide__btn" href={SOURCE.contact} tabindex={i === 0 ? undefined : -1}>
+              Get In Touch
             </a>
-            <a href={whatsappHref()} target="_blank" rel="noopener">
-              <svg>
-                <use href="#i-whatsapp" />
-              </svg>{" "}
-              WhatsApp us
-            </a>
-            <a href={mailHref()}>
-              <svg>
-                <use href="#i-mail" />
-              </svg>{" "}
-              {business.email}
-            </a>
-            <div>
-              <svg>
-                <use href="#i-clock" />
-              </svg>{" "}
-              {hoursText()}
-            </div>
           </div>
-        </div>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-        <!-- This form opens WhatsApp with the details filled in, so no server is needed. -->
-        <form id="quote-form" data-whatsapp={whatsappNumber()} data-business={business.tradingName}>
-          <div class="row">
-            <label>
-              Name
-              <input name="name" required autocomplete="name" />
-            </label>
-            <label>
-              Phone
-              <input name="phone" type="tel" required autocomplete="tel" />
-            </label>
-          </div>
-          <div class="row">
-            <label>
-              Suburb
-              <input name="suburb" required />
-            </label>
-            <label>
-              Service
-              <select name="service">
-                <option>Oven deep clean</option>
-                <option>Dishwasher service</option>
-                <option>Washing machine care</option>
-                <option>Fridge &amp; freezer care</option>
-                <option>Extractor hood degrease</option>
-                <option>Tumble dryer safety clean</option>
-                <option>Annual care plan</option>
-                <option>Several appliances</option>
-              </select>
-            </label>
-          </div>
-          <label>
-            Appliance brand(s) and anything else we should know<textarea name="notes"></textarea>
-          </label>
-          <label class="consent">
-            <input type="checkbox" required /> I agree that {business.tradingName} may use these
-            details to contact me about my quote.
-          </label>
-          <button
-            class="btn btn-primary"
-            type="submit"
-            style="justify-content:center;background:var(--accent);color:#3b2500"
-          >
-            Send via WhatsApp
-          </button>
-        </form>
-      </div>
+  <!-- Mission -->
+  <section class="ha-section ha-mission">
+    <div class="ha-container">
+      <p class="ha-eyebrow" data-anim="fadeInUp" data-anim-delay="50">
+        Our Mission
+      </p>
+      <h2 class="ha-h2" data-anim="fadeInUp" data-anim-delay="100">
+        Top Quality Service Delivery
+      </h2>
+      <p class="ha-lead ha-lead--light" data-anim="fadeInUp" data-anim-delay="160">
+        At {business.tradingName}, it is our mission to provide top quality repair services for all
+        types of household appliances, and have them good as new at an affordable rate. Our team is
+        highly skilled and we’re equipped to service all areas in {business.address.city}
+      </p>
+      <a class="ha-learn" href={SOURCE.about}>
+        <img
+          src={`${ASSET}/icons/plug.png`}
+          width="65"
+          height="65"
+          alt=""
+          data-anim="fadeInUp"
+          data-anim-delay="200"
+        />
+        <span data-anim="fadeInUp" data-anim-delay="200">
+          Learn More <span class="ha-green">About Us</span>
+        </span>
+      </a>
     </div>
   </section>
-</Layout>
+
+  <!-- Fixed-background kitchen photo -->
+  <div
+    class="ha-parallax"
+    style={`background-image:url(${ASSET}/img/kitchen.webp)`}
+    aria-hidden="true"
+  ></div>
+
+  <!-- Services -->
+  <section class="ha-section ha-services-intro">
+    <div class="ha-container">
+      <p class="ha-eyebrow" data-anim="fadeInUp" data-anim-delay="50">
+        What We Do
+      </p>
+      <h2 class="ha-h2" data-anim="fadeInUp" data-anim-delay="100">
+        Services we offer
+      </h2>
+      <p class="ha-lead">
+        You’ll be happy to know that we offer reliable repairs on appliances such as washing
+        machines, refrigerators, oven, stoves, and lots more.
+      </p>
+    </div>
+  </section>
+  <section class="ha-services" aria-label="Repair services">
+    <ul class="ha-services__grid">
+      {services.map((s) => (
+        <li class="ha-svc" data-anim={s.anim}>
+          <a href={SOURCE.services}>
+            <span class="ha-svc__media">
+              <img src={`${ASSET}/img/${s.img}`} width="360" height="230" alt="" loading="lazy" />
+              <span class="ha-svc__icon">
+                <img
+                  src={`${ASSET}/icons/${s.icon}`}
+                  width="40"
+                  height="40"
+                  alt=""
+                  loading="lazy"
+                />
+              </span>
+            </span>
+            <span class="ha-svc__label">{s.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Reasons -->
+  <section
+    class="ha-section ha-reasons"
+    style={`background-image:url(${ASSET}/img/section-texture.webp)`}
+  >
+    <div class="ha-reasons__overlay" aria-hidden="true"></div>
+    <div class="ha-container ha-reasons__inner">
+      <p class="ha-eyebrow ha-eyebrow--light">Why You Should Choose Us</p>
+      <h2 class="ha-h2 ha-h2--light">Reasons to choose {business.tradingName}</h2>
+      <ul class="ha-reasons__grid">
+        {reasons.map((r) => (
+          <li class="ha-reason" data-anim="tada">
+            <img src={`${ASSET}/icons/${r.icon}`} width="65" height="65" alt="" loading="lazy" />
+            <h3>{r.label}</h3>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="ha-section ha-how">
+    <div class="ha-container">
+      <p class="ha-eyebrow" data-anim="fadeInUp" data-anim-delay="50">
+        How Does It Work?
+      </p>
+      <h2 class="ha-h2" data-anim="fadeInUp" data-anim-delay="100">
+        We'll fix your appliances in a jiffy
+      </h2>
+      <ol class="ha-how__grid">
+        {steps.map((s, i) => (
+          <li class="ha-step" data-anim="fadeInUp" data-anim-delay={String(i * 90)}>
+            <span class="ha-step__circle">
+              <Icon name={s.icon} size={70} />
+            </span>
+            <span class="ha-step__num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Brands carousel -->
+  <section class="ha-section ha-brands" aria-labelledby="ha-brands-title">
+    <p class="ha-eyebrow" data-anim="fadeInUp" data-anim-delay="50">
+      Brands We Repair Every Day
+    </p>
+    <h2 id="ha-brands-title" class="ha-h2" data-anim="fadeInUp" data-anim-delay="100">
+      We repair all major brands
+    </h2>
+    <div class="ha-brands__viewport">
+      <ul class="ha-brands__track">
+        {brandLogos.map((b) => (
+          <li class="ha-brands__slide">
+            <img
+              src={`${ASSET}/brands/${b.file}`}
+              width={b.w}
+              height={b.h}
+              alt={b.alt}
+              loading="lazy"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Call to action -->
+  <section
+    class="ha-section ha-cta"
+    style={`background-image:url(${ASSET}/img/cta-banner.webp)`}
+    aria-labelledby="ha-cta-title"
+  >
+    <div class="ha-cta__overlay" aria-hidden="true"></div>
+    <div class="ha-container ha-cta__inner">
+      <h2 id="ha-cta-title" class="ha-cta__title">
+        Did one of your applances stop working? Need an expert to repair it? Get in touch today.
+      </h2>
+      <a class="ha-btn ha-btn--white" href={SOURCE.quote}>
+        Request a Quote
+      </a>
+    </div>
+  </section>
+</SiteLayout>
 
 <script>
-  // Turn the quote form into a pre-filled WhatsApp message (no server needed).
-  const form = document.getElementById("quote-form") as HTMLFormElement | null;
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const f = new FormData(form);
-    const number = form.dataset.whatsapp ?? "";
-    const name = form.dataset.business ?? "";
-    const msg =
-      `Hi ${name}, I'd like a quote.\n\n` +
-      `Name: ${f.get("name")}\nPhone: ${f.get("phone")}\nSuburb: ${f.get("suburb")}\n` +
-      `Service: ${f.get("service")}\nNotes: ${f.get("notes") || "-"}`;
-    window.open(`https://wa.me/${number}?text=${encodeURIComponent(msg)}`, "_blank");
-  });
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Hero background slideshow: 3 s per image, 0.5 s cross-fade, Ken Burns zoom-in on the active image.
+  const heroSlides = Array.from(document.querySelectorAll<HTMLElement>(".ha-hero__slide"));
+  if (heroSlides.length > 1 && !reduce) {
+    let current = 0;
+    requestAnimationFrame(() => heroSlides[0]?.classList.add("is-zoom"));
+    window.setInterval(() => {
+      const prev = heroSlides[current];
+      current = (current + 1) % heroSlides.length;
+      const next = heroSlides[current];
+      next?.classList.add("is-active", "is-zoom");
+      prev?.classList.remove("is-active");
+      window.setTimeout(() => prev?.classList.remove("is-zoom"), 600);
+    }, 3000);
+  }
+
+  // Feature slider: autoplay every 3 s, fade, captions drop in from the top.
+  const slides = Array.from(document.querySelectorAll<HTMLElement>(".ha-slide"));
+  if (slides.length > 1 && !reduce) {
+    let current = 0;
+    const show = (index: number) => {
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle("is-active", active);
+        if (active) slide.removeAttribute("aria-hidden");
+        else slide.setAttribute("aria-hidden", "true");
+        slide.querySelectorAll("a").forEach((a) => (a.tabIndex = active ? 0 : -1));
+      });
+    };
+    let timer = window.setInterval(() => show((current = (current + 1) % slides.length)), 3000);
+    // Hold the slide while someone is reading or tabbing through it.
+    const slider = document.querySelector<HTMLElement>(".ha-slider");
+    slider?.addEventListener("focusin", () => window.clearInterval(timer));
+    slider?.addEventListener("focusout", () => {
+      window.clearInterval(timer);
+      timer = window.setInterval(() => show((current = (current + 1) % slides.length)), 3000);
+    });
+  }
+
+  // Brand logos: infinite carousel, one logo every 0.6 s (0.1 s pause + 0.5 s slide), pauses on hover.
+  const viewport = document.querySelector<HTMLElement>(".ha-brands__viewport");
+  const track = document.querySelector<HTMLElement>(".ha-brands__track");
+  if (viewport && track && !reduce) {
+    const originals = Array.from(track.children) as HTMLElement[];
+    // Clone the set so the strip never runs out while it slides.
+    for (let r = 0; r < 2; r++) {
+      originals.forEach((li) => {
+        const copy = li.cloneNode(true) as HTMLElement;
+        copy.setAttribute("aria-hidden", "true");
+        track.appendChild(copy);
+      });
+    }
+    let index = 0;
+    let paused = false;
+    viewport.addEventListener("mouseenter", () => (paused = true));
+    viewport.addEventListener("mouseleave", () => (paused = false));
+    const step = () => {
+      const first = track.children[0] as HTMLElement | undefined;
+      if (!first) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const width = first.getBoundingClientRect().width + gap;
+      if (!paused) {
+        index += 1;
+        track.style.transition = "transform 500ms ease";
+        track.style.transform = `translateX(${-index * width}px)`;
+      }
+      window.setTimeout(step, 600);
+    };
+    track.addEventListener("transitionend", () => {
+      if (index >= originals.length) {
+        index -= originals.length;
+        const first = track.children[0] as HTMLElement;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const width = first.getBoundingClientRect().width + gap;
+        track.style.transition = "none";
+        track.style.transform = `translateX(${-index * width}px)`;
+      }
+    });
+    window.setTimeout(step, 600);
+  }
 </script>
