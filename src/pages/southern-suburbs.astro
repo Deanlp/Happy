@@ -1,0 +1,100 @@
+---
+import "../styles/landing.css";
+import Layout from "../layouts/Layout.astro";
+import ContactCTAs from "../components/ContactCTAs.astro";
+import FAQ from "../components/FAQ.astro";
+import { getCollection } from "astro:content";
+import { business } from "../lib/business";
+import { getFaqs } from "../lib/faqs";
+import { getSuburbs, suburbPath } from "../lib/areas";
+
+const NAMES = [
+  "Claremont",
+  "Newlands",
+  "Rondebosch",
+  "Wynberg",
+  "Plumstead",
+  "Constantia",
+  "Bishopscourt",
+  "Meadowridge",
+];
+const all = await getSuburbs();
+const suburbs = NAMES.map((n) => all.find((s) => s.data.name === n)).filter((s) => s !== undefined);
+const appliances = (await getCollection("appliances", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const faqs = (await getFaqs({ topic: "booking" })).concat(
+  (await getFaqs({ topic: "pricing" })).filter((f) => f.id === "quote-first"),
+);
+---
+
+<Layout
+  title={`Appliance repairs in the Southern Suburbs | ${business.tradingName}`}
+  description="Appliance repairs across Claremont, Newlands, Rondebosch, Wynberg, Plumstead, Constantia, Bishopscourt and Meadowridge. Book by phone or WhatsApp."
+>
+  <section class="lp-hero">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="lp-crumbs">
+        <a href="/">Home</a> / Southern Suburbs
+      </nav>
+      <span class="eyebrow">Cape Town</span>
+      <h1>Appliance repairs across the Southern Suburbs</h1>
+      <p class="lead">
+        From Newlands and Claremont to Wynberg, Plumstead and Constantia. Tell us your suburb and
+        the appliance, and we will confirm a visit.
+      </p>
+      <ContactCTAs variant="hero" pageType="region" position="region-hero" />
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2 class="lp-h2">Your suburb</h2>
+      <ul class="lp-cards">
+        {suburbs.map((s) => (
+          <li>
+            <a href={suburbPath(s)}>
+              <strong>{s.data.name}</strong>
+              <span>{s.data.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="lp-h2">What we repair</h2>
+      <ul class="lp-cards">
+        {appliances.map((a) => (
+          <li>
+            <a href={`/services/${a.id}/`}>
+              <strong>{a.data.applianceName}</strong>
+              <span>{a.data.commonFaults[0]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {faqs.length > 0 && (
+    <section class="soft">
+      <div class="wrap">
+        <h2 class="lp-h2">Before you book</h2>
+        <FAQ entries={faqs} />
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap center">
+      <h2 class="lp-h2">Book a visit</h2>
+      <p class="lead">Send us your suburb, the appliance, the brand and what it is doing.</p>
+      <div class="lp-center-ctas">
+        <ContactCTAs variant="inline" pageType="region" position="region-footer" />
+      </div>
+    </div>
+  </section>
+</Layout>

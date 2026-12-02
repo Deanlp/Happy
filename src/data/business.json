@@ -35,9 +35,9 @@
     }
   ],
   "callOutFee": {
-    "amountZar": "{{CALL_OUT_FEE_ZAR}}",
-    "includesVat": "{{CALL_OUT_FEE_INCLUDES_VAT true|false}}",
-    "deductedFromRepair": "{{CALL_OUT_FEE_DEDUCTED true|false}}"
+    "amountZar": 700,
+    "includesVat": false,
+    "deductedFromRepair": false
   },
   "guaranteeMonths": "{{GUARANTEE_MONTHS}}",
   "foundedYear": "{{FOUNDED_YEAR}}",

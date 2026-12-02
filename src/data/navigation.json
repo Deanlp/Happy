@@ -20,7 +20,7 @@
     {
       "label": "Pricing",
       "href": "/pricing/",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "Areas",
@@ -72,7 +72,7 @@
     {
       "label": "Pricing",
       "href": "/pricing/",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "Areas we serve",
