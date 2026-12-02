@@ -1,0 +1,119 @@
+---
+/**
+ * The kit's booking-form recipe. system.js checks the fields on submit; when they pass, the script
+ * below opens WhatsApp with the details filled in. Without scripts the form falls back to email.
+ */
+import { business, whatsappNumber } from "../../lib/business";
+
+interface Props {
+  /** The submit button: not the main action's words, which the phone bar carries. */
+  button: string;
+  /** Label of the select: what the visit is for. */
+  topic: "appliance" | "service";
+  options: string[];
+  /** First line of the WhatsApp message. */
+  intro: string;
+}
+
+const { button, topic, options, intro } = Astro.props;
+const label = topic === "appliance" ? "Appliance" : "Service";
+---
+
+<form
+  class="form"
+  action={`mailto:${business.email}`}
+  method="post"
+  enctype="text/plain"
+  data-endpoint=""
+  data-wa={whatsappNumber()}
+  data-intro={intro}
+  novalidate
+>
+  <div class="field">
+    <label for="f-name">Name</label>
+    <input
+      id="f-name"
+      name="name"
+      type="text"
+      autocomplete="name"
+      required
+      aria-describedby="f-name-err"
+    />
+    <p class="field__error" id="f-name-err" hidden>
+      Write your name.
+    </p>
+  </div>
+  <div class="field">
+    <label for="f-phone">Phone</label>
+    <input
+      id="f-phone"
+      name="phone"
+      type="tel"
+      autocomplete="tel"
+      inputmode="tel"
+      required
+      aria-describedby="f-phone-err"
+    />
+    <p class="field__error" id="f-phone-err" hidden>
+      Write a number we can call you on.
+    </p>
+  </div>
+  <div class="field">
+    <label for="f-suburb">Suburb</label>
+    <input
+      id="f-suburb"
+      name="suburb"
+      type="text"
+      autocomplete="address-level3"
+      required
+      aria-describedby="f-suburb-err"
+    />
+    <p class="field__error" id="f-suburb-err" hidden>
+      Write your suburb, so we know we can get to you.
+    </p>
+  </div>
+  <div class="field">
+    <label for="f-topic">{label}</label>
+    <select id="f-topic" name={topic} required aria-describedby="f-topic-err">
+      <option value="">Choose one</option>
+      {options.map((o) => (
+        <option>{o}</option>
+      ))}
+    </select>
+    <p class="field__error" id="f-topic-err" hidden>
+      Choose one from the list.
+    </p>
+  </div>
+  <div class="field field--full">
+    <label for="f-note">What's wrong, and the brand</label>
+    <textarea id="f-note" name="note" rows="3"></textarea>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn--primary" type="submit">
+      {button}
+    </button>
+  </div>
+  <p class="form__status" role="status" data-form-status></p>
+  <p class="t-small muted">We confirm a time with you in working hours.</p>
+</form>
+
+<script type="module" is:inline>
+  // system.js shows the errors; this only sends a form whose fields all pass.
+  document.querySelectorAll("form.form[data-wa]").forEach((form) => {
+    form.addEventListener("submit", (e) => {
+      if (!form.checkValidity()) return;
+      e.preventDefault();
+      const lines = [form.dataset.intro];
+      for (const el of form.elements) {
+        if (!el.name || !el.value.trim()) continue;
+        const name = form.querySelector(`label[for="${el.id}"]`)?.textContent ?? el.name;
+        lines.push(`${name}: ${el.value.trim()}`);
+      }
+      window.open(
+        `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`,
+        "_blank",
+        "noopener",
+      );
+    });
+  });
+</script>

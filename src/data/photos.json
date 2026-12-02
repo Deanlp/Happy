@@ -23,5 +23,61 @@
     "credit": "",
     "licence": "",
     "source": ""
+  },
+  "evening-island": {
+    "file": "evening-island",
+    "alt": "Friends talking round a kitchen island in the evening",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "Supplied by the client (Dec 2026). Appear AI-generated: confirm commercial rights before launch."
+  },
+  "hob-cooking": {
+    "file": "hob-cooking",
+    "alt": "A couple cooking at a gas hob",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "Supplied by the client (Dec 2026). Appear AI-generated: confirm commercial rights before launch."
+  },
+  "school-morning": {
+    "file": "school-morning",
+    "alt": "A mother packing lunchboxes by the fridge",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "Supplied by the client (Dec 2026). Appear AI-generated: confirm commercial rights before launch."
+  },
+  "family-dinner": {
+    "file": "family-dinner",
+    "alt": "A family laughing over dinner",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "Supplied by the client (Dec 2026). Appear AI-generated: confirm commercial rights before launch."
+  },
+  "ha-hero-1": {
+    "file": "ha-hero-1",
+    "alt": "A kitchen with stove, microwave and fridge",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "From the client's current website (happyappliances.co.za/wp-content/uploads). Licence of origin not recorded: confirm."
+  },
+  "ha-hero-3": {
+    "file": "ha-hero-3",
+    "alt": "A kitchen with stove, microwave and fridge",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "From the client's current website (happyappliances.co.za/wp-content/uploads). Licence of origin not recorded: confirm."
+  },
+  "ha-kitchen": {
+    "file": "ha-kitchen",
+    "alt": "A kitchen with stove, microwave and fridge",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "From the client's current website (happyappliances.co.za/wp-content/uploads). Licence of origin not recorded: confirm."
   }
 }

@@ -1,440 +1,350 @@
 ---
-// Homepage rebuilt from the WordPress/Elementor homepage at https://happyappliances.co.za/
-// (captured 2 Dec 2026). Research notes: docs/research/happyappliances/.
-import SiteLayout from "../components/sites/happyappliances/SiteLayout.astro";
-import Icon from "../components/sites/happyappliances/Icon.astro";
-import { ASSET, CARE, SOURCE, brandLogos } from "../components/sites/happyappliances/site";
-import { business } from "../lib/business";
+// Homepage, redesigned with the taste kit (public/assets/). Shell: src/components/taste/TasteLayout.astro.
+// Plan: service | hero photo, #repairs, statement (word-highlight), #how (photo-chapters), #care,
+// #faq, #book, footer close-type. Facts come from src/data/business.json.
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import TImg from "../components/taste/TImg.astro";
+import BookingForm from "../components/taste/BookingForm.astro";
+import { CARE } from "../components/sites/happyappliances/site";
+import { business, callOutFeeText, whatsappHref, zar } from "../lib/business";
 
-const heroImages = ["hero-1", "hero-2", "hero-3", "hero-4"];
+const fee = callOutFeeText();
+const care = business.carePricing.services;
+const ACTION = "Book a repair";
 
-const heroList = [
-  "Washing Machines & Tumble Dryers",
-  "Fridges & Freezers",
-  "Stoves & Ovens",
-  "Microwaves",
-  "Dishwashers",
-  "Other Household Appliances",
+const appliances = [
+  { name: "Washing machines", note: "Drain, spin, leak and mid-cycle faults" },
+  { name: "Tumble dryers", note: "Heating, drum and timer faults" },
+  { name: "Fridges and freezers", note: "Not cooling, frost build-up, leaks and door seals" },
+  { name: "Stoves, ovens and hobs", note: "Gas and electric" },
+  { name: "Microwaves", note: "Sparking, heating and door faults" },
+  { name: "Dishwashers", note: "Not draining, leaking or not cleaning" },
 ];
 
-// Three-slide feature slider. Desktop shows the photo on the right of a pale panel;
-// tablet and mobile show a photo behind the text (`bg`).
-const slides = [
-  {
-    sub: "We Promise",
-    title: "Top Quality Service Delivery",
-    text: "We are committed to delivering top-quality service that exceeds customer expectations. With a focus on reliability, efficiency, and professionalism, our expert team ensures every repair or installation is carried out with precision and care.",
-    img: "slide-promise.jpg",
-    bg: "slide-promise.jpg",
-  },
-  {
-    sub: "We Repair all types of appliances",
-    title: "Household Appliance Repairs",
-    text: `At ${business.tradingName}, we specialize in repairing all types of household appliances with precision and expertise. Whether it’s refrigerators, washing machines, ovens, or small household gadgets, our skilled technicians are equipped to handle it all.`,
-    img: "slide-repairs.jpg",
-    bg: "slide-repairs-mobile-bg.webp",
-  },
-  {
-    sub: "Give Us A Call Today",
-    title: "Timely Service Delivery",
-    text: `At ${business.tradingName}, we understand the importance of timely service delivery. That’s why we prioritize prompt responses and efficient repairs to minimize disruptions to your daily routine. Our skilled technicians arrive on time, equipped with the tools and expertise to handle the job swiftly and professionally.`,
-    img: "slide-timely.jpg",
-    bg: "slide-timely.jpg",
-  },
+const careRows = [
+  { name: "Oven deep clean", price: care.oven },
+  { name: "Dishwasher service", price: care.dishwasher },
+  { name: "Washing machine care", price: care.washer },
+  { name: "Fridge and freezer care", price: care.fridge },
+  { name: "Extractor hood degrease", price: care.hood },
+  { name: "Tumble dryer safety clean", price: care.dryer },
 ];
+const careFrom = Math.min(...careRows.map((r) => r.price.fromZar));
 
-const services = [
+const faqs = [
   {
-    label: "Washing Machine & Tumble Dryer Repairs",
-    img: "svc-washing.webp",
-    icon: "washing.png",
-    anim: "slideInLeft",
+    q: "How do I book a repair?",
+    a: "Use the form on this page, call us or send a WhatsApp. Tell us the appliance, the brand and your suburb, and we'll confirm a time with you.",
   },
   {
-    label: "Fridges & Freezer Repairs",
-    img: "svc-fridge.webp",
-    icon: "fridge.png",
-    anim: "bounce",
+    q: "What is the call-out fee?",
+    a: fee
+      ? `The call-out fee is ${fee}. We diagnose the fault at your home and quote before we do any repair work.`
+      : "We tell you the call-out fee before you book, so there are no surprises on the day.",
   },
   {
-    label: "Stove & Ovens Repairs",
-    img: "svc-stove.webp",
-    icon: "stove.png",
-    anim: "slideInRight",
+    q: "Which areas of Cape Town do you serve?",
+    a: `We serve greater ${business.address.city}. Send us your suburb when you book and we'll confirm we can get to you.`,
   },
   {
-    label: "Dishwasher Repairs",
-    img: "svc-dishwasher.webp",
-    icon: "dishwasher.png",
-    anim: "slideInLeft",
-  },
-  { label: "Microwave Repairs", img: "svc-microwave.webp", icon: "microwave.png", anim: "bounce" },
-];
-
-const reasons = [
-  { label: "Qualified Experts", icon: "qualified.png" },
-  { label: "Timely Service Delivery", icon: "timely.png" },
-  { label: "Quality Parts Guarantee", icon: "quality.png" },
-  { label: "Affordable Prices", icon: "affordable.png" },
-];
-
-const steps = [
-  {
-    icon: "support2" as const,
-    text: "Give us a call or request a quote on our website and an expert technician will assess your needs telephonically.",
-  },
-  {
-    icon: "hover" as const,
-    text: "If need be, a technician will be sent to your Premises to evaluate the appliance in need of repairs.",
-  },
-  {
-    icon: "support" as const,
-    text: "A skilled technician will expertly repair the appliance at your premises unless a workshop repair is necessary.",
-  },
-  {
-    icon: "star-o" as const,
-    text: "Once your repair is complete, you can evaluate and rate our service.",
+    q: "What does the repair guarantee cover?",
+    a: "It covers the work we did and the parts we fitted, for at least 3 months as the Consumer Protection Act requires. It doesn't cover a different fault, or damage caused afterwards by misuse, a power surge or a flood.",
   },
 ];
 
-const title = business.tradingName;
-const description = `${business.tradingName} repairs washing machines, tumble dryers, fridges, freezers, stoves, ovens, microwaves and dishwashers in and around ${business.address.city}.`;
+const title = `Appliance repairs in ${business.address.city} | ${business.tradingName}`;
+const description = `${business.tradingName} repairs washing machines, tumble dryers, fridges, stoves, ovens, microwaves and dishwashers in homes across ${business.address.city}.${fee ? ` Call-out ${fee}.` : ""}`;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: business.tradingName,
+  legalName: business.legalName,
+  telephone: business.phone.e164,
+  email: business.email,
+  areaServed: { "@type": "City", name: business.address.city },
+  openingHoursSpecification: business.hours.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.days.startsWith("Mon")
+      ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+      : ["Saturday"],
+    opens: h.opens,
+    closes: h.closes,
+  })),
+};
 ---
 
-<SiteLayout title={title} description={description}>
-  <!-- Hero: background slideshow with Ken Burns zoom -->
-  <section class="ha-hero" aria-labelledby="ha-hero-title">
-    <div class="ha-hero__slides" aria-hidden="true">
-      {heroImages.map((name, i) => (
-        <div
-          class:list={["ha-hero__slide", { "is-active": i === 0 }]}
-          style={`background-image:url(${ASSET}/img/${name}.webp)`}
-        />
-      ))}
-    </div>
-    <div class="ha-hero__overlay" aria-hidden="true"></div>
-    <div class="ha-hero__inner">
-      <p class="ha-hero__kicker">Top Quality Repairs In &amp; Around {business.address.city}</p>
-      <h1 id="ha-hero-title" class="ha-hero__title">
-        <span class="ha-hero__line1" data-anim="fadeInUp" data-anim-delay="120">
-          We Repair All Types Of
-        </span>
-        <span class="ha-hero__line2" data-anim="fadeInUp" data-anim-delay="120">
-          Household Appliances
-        </span>
-      </h1>
-      <ul class="ha-checklist">
-        {heroList.map((item) => (
-          <li>
-            <span class="ha-checklist__icon">
-              <Icon name="check" size={14} />
-            </span>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-      <a class="ha-btn ha-btn--green ha-hero__btn" href={SOURCE.services}>
-        Our Services
-      </a>
-    </div>
-  </section>
-
-  <!-- Feature slider (autoplay, fade) -->
-  <section class="ha-slider" aria-roledescription="carousel" aria-label="Why Happy Appliances">
-    <ul class="ha-slider__track">
-      {slides.map((s, i) => (
-        <li
-          class:list={["ha-slide", { "is-active": i === 0 }]}
-          aria-roledescription="slide"
-          aria-label={`${i + 1} of ${slides.length}`}
-          aria-hidden={i === 0 ? undefined : "true"}
-        >
-          <div class="ha-slide__bg" style={`background-image:url(${ASSET}/img/${s.bg})`} />
-          <div class="ha-slide__overlay" />
-          <img
-            class="ha-slide__img"
-            src={`${ASSET}/img/${s.img}`}
-            width="947"
-            height="771"
-            alt=""
-            loading={i === 0 ? "eager" : "lazy"}
-          />
-          <div class="ha-slide__caption">
-            <p class="ha-slide__sub">{s.sub}</p>
-            <h2 class="ha-slide__title">{s.title}</h2>
-            <p class="ha-slide__text">{s.text}</p>
-            <a class="ha-slide__btn" href={SOURCE.contact} tabindex={i === 0 ? undefined : -1}>
-              Get In Touch
+<TasteLayout
+  title={title}
+  description={description}
+  action={ACTION}
+  actionHref="#book"
+  moments={["photo-chapters", "word-highlight"]}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <TImg
+      name="evening-island"
+      class="hero__bg"
+      alt="Friends talking round a kitchen island in the evening, wall ovens behind them"
+      subject="people"
+      style="--ly-pos: 50% 50%; --ly-pos-phone: 62% 50%"
+      sizes="(max-width: 639px) 190vw, 100vw"
+      eager
+    />
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="hero__text">
+          <h1 id="hero-h">Appliance repairs in {business.address.city}</h1>
+          <p class="hero__lead">
+            We repair washing machines, dryers, fridges, stoves, ovens, microwaves and dishwashers
+            in your home.
+            {fee && ` The call-out is ${fee}, and you get a quote before any repair work.`}
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#book">
+              {ACTION}
+            </a>
+            <a class="btn btn--secondary" href="#repairs">
+              See the appliances
             </a>
           </div>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <!-- Mission -->
-  <section class="ha-section ha-mission">
-    <div class="ha-container">
-      <p class="ha-eyebrow" data-anim="fadeInUp" data-anim-delay="50">
-        Our Mission
-      </p>
-      <h2 class="ha-h2" data-anim="fadeInUp" data-anim-delay="100">
-        Top Quality Service Delivery
-      </h2>
-      <p class="ha-lead ha-lead--light" data-anim="fadeInUp" data-anim-delay="160">
-        At {business.tradingName}, it is our mission to provide top quality repair services for all
-        types of household appliances, and have them good as new at an affordable rate. Our team is
-        highly skilled and we’re equipped to service all areas in {business.address.city}
-      </p>
-      <a class="ha-learn" href={SOURCE.about}>
-        <img
-          src={`${ASSET}/icons/plug.png`}
-          width="65"
-          height="65"
-          alt=""
-          data-anim="fadeInUp"
-          data-anim-delay="200"
-        />
-        <span data-anim="fadeInUp" data-anim-delay="200">
-          Learn More <span class="ha-green">About Us</span>
-        </span>
-      </a>
+        </div>
+        <dl class="hero__facts">
+          {fee && (
+            <div>
+              <dt>Call-out</dt>
+              <dd>{fee}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Weekdays</dt>
+            <dd>
+              {business.hours[0]?.opens} to {business.hours[0]?.closes}
+            </dd>
+          </div>
+          <div>
+            <dt>Saturdays</dt>
+            <dd>
+              {business.hours[1]?.opens} to {business.hours[1]?.closes}
+            </dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>{business.phone.display}</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <!-- Fixed-background kitchen photo -->
-  <div
-    class="ha-parallax"
-    style={`background-image:url(${ASSET}/img/kitchen.webp)`}
-    aria-hidden="true"
-  ></div>
-
-  <!-- Services -->
-  <section id="services" class="ha-section ha-services-intro">
-    <div class="ha-container">
-      <p class="ha-eyebrow" data-anim="fadeInUp" data-anim-delay="50">
-        What We Do
-      </p>
-      <h2 class="ha-h2" data-anim="fadeInUp" data-anim-delay="100">
-        Services we offer
-      </h2>
-      <p class="ha-lead">
-        You’ll be happy to know that we offer reliable repairs on appliances such as washing
-        machines, refrigerators, oven, stoves, and lots more.
-      </p>
-    </div>
-  </section>
-  <section class="ha-services" aria-label="Repair services">
-    <ul class="ha-services__grid">
-      {services.map((s) => (
-        <li class="ha-svc" data-anim={s.anim}>
-          <a href={SOURCE.services}>
-            <span class="ha-svc__media">
-              <img src={`${ASSET}/img/${s.img}`} width="360" height="230" alt="" loading="lazy" />
-              <span class="ha-svc__icon">
-                <img
-                  src={`${ASSET}/icons/${s.icon}`}
-                  width="40"
-                  height="40"
-                  alt=""
-                  loading="lazy"
-                />
+  <section class="section t2 g2m" id="repairs" aria-labelledby="repairs-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="repairs-h">The appliances we repair</h2>
+          <p>Repaired where they stand. Something else? Ask us.</p>
+        </div>
+        <ul class="rows">
+          {appliances.map((a) => (
+            <li>
+              <span class="rows__name">
+                {a.name}
+                <small>{a.note}</small>
               </span>
-            </span>
-            <span class="ha-svc__label">{s.label}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <!-- Reasons -->
-  <section
-    class="ha-section ha-reasons"
-    style={`background-image:url(${ASSET}/img/section-texture.webp)`}
-  >
-    <div class="ha-reasons__overlay" aria-hidden="true"></div>
-    <div class="ha-container ha-reasons__inner">
-      <p class="ha-eyebrow ha-eyebrow--light">Why You Should Choose Us</p>
-      <h2 class="ha-h2 ha-h2--light">Reasons to choose {business.tradingName}</h2>
-      <ul class="ha-reasons__grid">
-        {reasons.map((r) => (
-          <li class="ha-reason" data-anim="tada">
-            <img src={`${ASSET}/icons/${r.icon}`} width="65" height="65" alt="" loading="lazy" />
-            <h3>{r.label}</h3>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .9">
+        <TImg
+          name="hob-cooking"
+          alt="A couple cooking at a gas hob, a fridge and washing machine behind them"
+          subject="people"
+          sizes="(min-width: 1024px) 90vw, (max-width: 639px) 180vw, 100vw"
+        />
+      </figure>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="ha-section ha-how">
-    <div class="ha-container">
-      <p class="ha-eyebrow" data-anim="fadeInUp" data-anim-delay="50">
-        How Does It Work?
+  <section
+    class="section statement"
+    id="promise"
+    data-moment="word-highlight"
+    aria-label="Repairs at home"
+  >
+    <div class="wrap">
+      <p class="t-label">Repairs at home</p>
+      <p class="mo-wh__text">
+        Your appliance is repaired where it stands, in your kitchen or laundry. It goes to the
+        workshop only when the repair needs it, and we tell you <strong>before</strong> it leaves.
       </p>
-      <h2 class="ha-h2" data-anim="fadeInUp" data-anim-delay="100">
-        We'll fix your appliances in a jiffy
-      </h2>
-      <ol class="ha-how__grid">
-        {steps.map((s, i) => (
-          <li class="ha-step" data-anim="fadeInUp" data-anim-delay={String(i * 90)}>
-            <span class="ha-step__circle">
-              <Icon name={s.icon} size={70} />
-            </span>
-            <span class="ha-step__num" aria-hidden="true">
-              {i + 1}
-            </span>
-            <p>{s.text}</p>
-          </li>
-        ))}
+    </div>
+  </section>
+
+  <section class="section" id="how" data-moment="photo-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head">
+        <h2 id="how-h">How a repair works</h2>
+        <p>Three steps from your call to an appliance that works again.</p>
+      </div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic">
+            <TImg
+              name="school-morning"
+              alt="A mother packing lunchboxes by the fridge while her daughter eats breakfast"
+              subject="people"
+              sizes="(max-width: 639px) 260vw, 100vw"
+            />
+          </figure>
+          <h3>Call or WhatsApp us</h3>
+          <p>
+            Tell us the appliance, the brand and the fault. A technician talks it through with you
+            on the phone first.
+          </p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic">
+            <TImg
+              name="ha-kitchen"
+              alt="A white kitchen with a gas stove, a microwave above it and a double-door fridge"
+              subject="kitchen"
+              sizes="(max-width: 639px) 260vw, 100vw"
+            />
+          </figure>
+          <h3>A technician visits</h3>
+          <p>
+            If it needs a look, a technician comes to your home{fee && ` for the ${fee} call-out`},
+            finds the fault and quotes before any repair work.
+          </p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic">
+            <TImg
+              name="family-dinner"
+              alt="A family laughing over dinner at the kitchen table"
+              subject="people"
+              sizes="(max-width: 639px) 260vw, 100vw"
+            />
+          </figure>
+          <h3>The repair, done at home</h3>
+          <p>
+            Most repairs are done at your home. When it's finished, you check it works and tell us
+            how we did.
+          </p>
+        </li>
       </ol>
     </div>
   </section>
 
-  <!-- Additional service: appliance care -->
-  <section class="ha-care-promo" aria-labelledby="ha-care-promo-title">
-    <div class="ha-container ha-care-promo__inner">
-      <div>
-        <p class="ha-eyebrow ha-eyebrow--light">Also from {business.tradingName}</p>
-        <h2 id="ha-care-promo-title" class="ha-care-promo__title">
-          Appliance care: deep cleaning and annual maintenance plans
-        </h2>
-        <p class="ha-care-promo__text">
-          Oven deep cleans, dishwasher, washing machine, fridge, extractor hood and tumble dryer
-          services, done in your home by repair-trained technicians.
+  <section class="section t2 g2m" id="care" aria-labelledby="care-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="care-h">Appliance care from {zar(careFrom)}</h2>
+        </div>
+        <ul class="rows">
+          {careRows.map((r) => (
+            <li>
+              <span class="rows__name">
+                {r.name}
+                <small>About {r.price.time}</small>
+              </span>
+              <span class="rows__value">from {zar(r.price.fromZar)}</span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a class="btn btn--secondary" href={CARE}>
+            See appliance care
+          </a>
         </p>
       </div>
-      <a class="ha-btn ha-btn--white" href={CARE}>
-        Explore Appliance Care
-      </a>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .9">
+        <TImg
+          name="ha-hero-3"
+          alt="A clean kitchen with an electric stove, an extractor hood and a stainless fridge"
+          subject="kitchen"
+          sizes="(min-width: 1024px) 90vw, (max-width: 639px) 180vw, 100vw"
+        />
+      </figure>
     </div>
   </section>
 
-  <!-- Brands carousel -->
-  <section class="ha-section ha-brands" aria-labelledby="ha-brands-title">
-    <p class="ha-eyebrow" data-anim="fadeInUp" data-anim-delay="50">
-      Brands We Repair Every Day
-    </p>
-    <h2 id="ha-brands-title" class="ha-h2" data-anim="fadeInUp" data-anim-delay="100">
-      We repair all major brands
-    </h2>
-    <div class="ha-brands__viewport">
-      <ul class="ha-brands__track">
-        {brandLogos.map((b) => (
-          <li class="ha-brands__slide">
-            <img
-              src={`${ASSET}/brands/${b.file}`}
-              width={b.w}
-              height={b.h}
-              alt={b.alt}
-              loading="lazy"
-            />
-          </li>
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="faq-h">Repair questions</h2>
+        <p>Something else? Call {business.phone.display}.</p>
+      </div>
+      <div class="faq span-6 start-7">
+        {faqs.map((f) => (
+          <div class="faq__item">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   </section>
 
-  <!-- Call to action -->
-  <section
-    class="ha-section ha-cta"
-    style={`background-image:url(${ASSET}/img/cta-banner.webp)`}
-    aria-labelledby="ha-cta-title"
-  >
-    <div class="ha-cta__overlay" aria-hidden="true"></div>
-    <div class="ha-container ha-cta__inner">
-      <h2 id="ha-cta-title" class="ha-cta__title">
-        Did one of your applances stop working? Need an expert to repair it? Get in touch today.
-      </h2>
-      <a class="ha-btn ha-btn--white" href={SOURCE.quote}>
-        Request a Quote
-      </a>
+  <section class="section g2m" id="book" aria-labelledby="book-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="book-h">{ACTION}</h2>
+          <p>
+            Send the form and it opens WhatsApp with your details filled in. We confirm a time with
+            you.
+          </p>
+        </div>
+        <dl class="contact-list">
+          <dt>Phone</dt>
+          <dd>
+            <a class="link" href={`tel:${business.phone.e164}`}>
+              {business.phone.display}
+            </a>
+          </dd>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a class="link wa-link" href={whatsappHref()} rel="noopener">
+              <img
+                class="ic ic-24"
+                src="/assets/icons/whatsapp.svg"
+                alt=""
+                width="24"
+                height="24"
+                data-source="supplier"
+                data-subject="icon"
+              />
+              {business.whatsapp.display}
+            </a>
+          </dd>
+          <dt>Email</dt>
+          <dd>
+            <a class="link" href={`mailto:${business.email}`}>
+              {business.email}
+            </a>
+          </dd>
+          {business.hours.map((h) => (
+            <>
+              <dt>{h.days}</dt>
+              <dd>
+                {h.opens} to {h.closes}
+              </dd>
+            </>
+          ))}
+        </dl>
+      </div>
+      <div class="span-6 start-7">
+        <BookingForm
+          button="Send the booking"
+          topic="appliance"
+          options={[...appliances.map((a) => a.name)]}
+          intro="Hi, I'd like to book a repair."
+        />
+      </div>
     </div>
   </section>
-</SiteLayout>
-
-<script>
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Hero background slideshow: 3 s per image, 0.5 s cross-fade, Ken Burns zoom-in on the active image.
-  const heroSlides = Array.from(document.querySelectorAll<HTMLElement>(".ha-hero__slide"));
-  if (heroSlides.length > 1 && !reduce) {
-    let current = 0;
-    requestAnimationFrame(() => heroSlides[0]?.classList.add("is-zoom"));
-    window.setInterval(() => {
-      const prev = heroSlides[current];
-      current = (current + 1) % heroSlides.length;
-      const next = heroSlides[current];
-      next?.classList.add("is-active", "is-zoom");
-      prev?.classList.remove("is-active");
-      window.setTimeout(() => prev?.classList.remove("is-zoom"), 600);
-    }, 3000);
-  }
-
-  // Feature slider: autoplay every 3 s, fade, captions drop in from the top.
-  const slides = Array.from(document.querySelectorAll<HTMLElement>(".ha-slide"));
-  if (slides.length > 1 && !reduce) {
-    let current = 0;
-    const show = (index: number) => {
-      slides.forEach((slide, i) => {
-        const active = i === index;
-        slide.classList.toggle("is-active", active);
-        if (active) slide.removeAttribute("aria-hidden");
-        else slide.setAttribute("aria-hidden", "true");
-        slide.querySelectorAll("a").forEach((a) => (a.tabIndex = active ? 0 : -1));
-      });
-    };
-    let timer = window.setInterval(() => show((current = (current + 1) % slides.length)), 3000);
-    // Hold the slide while someone is reading or tabbing through it.
-    const slider = document.querySelector<HTMLElement>(".ha-slider");
-    slider?.addEventListener("focusin", () => window.clearInterval(timer));
-    slider?.addEventListener("focusout", () => {
-      window.clearInterval(timer);
-      timer = window.setInterval(() => show((current = (current + 1) % slides.length)), 3000);
-    });
-  }
-
-  // Brand logos: infinite carousel, one logo every 0.6 s (0.1 s pause + 0.5 s slide), pauses on hover.
-  const viewport = document.querySelector<HTMLElement>(".ha-brands__viewport");
-  const track = document.querySelector<HTMLElement>(".ha-brands__track");
-  if (viewport && track && !reduce) {
-    const originals = Array.from(track.children) as HTMLElement[];
-    // Clone the set so the strip never runs out while it slides.
-    for (let r = 0; r < 2; r++) {
-      originals.forEach((li) => {
-        const copy = li.cloneNode(true) as HTMLElement;
-        copy.setAttribute("aria-hidden", "true");
-        track.appendChild(copy);
-      });
-    }
-    let index = 0;
-    let paused = false;
-    viewport.addEventListener("mouseenter", () => (paused = true));
-    viewport.addEventListener("mouseleave", () => (paused = false));
-    const step = () => {
-      const first = track.children[0] as HTMLElement | undefined;
-      if (!first) return;
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      const width = first.getBoundingClientRect().width + gap;
-      if (!paused) {
-        index += 1;
-        track.style.transition = "transform 500ms ease";
-        track.style.transform = `translateX(${-index * width}px)`;
-      }
-      window.setTimeout(step, 600);
-    };
-    track.addEventListener("transitionend", () => {
-      if (index >= originals.length) {
-        index -= originals.length;
-        const first = track.children[0] as HTMLElement;
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-        const width = first.getBoundingClientRect().width + gap;
-        track.style.transition = "none";
-        track.style.transform = `translateX(${-index * width}px)`;
-      }
-    });
-    window.setTimeout(step, 600);
-  }
-</script>
+</TasteLayout>

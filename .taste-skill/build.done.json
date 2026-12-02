@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "dir": "/home/user/Happy",
+ "kind": "service",
+ "start": "2026-12-02T16:51:26.574Z",
+ "by": "start.mjs",
+ "url": null,
+ "root": "dist",
+ "category": "appliance repairs",
+ "primary": "Book a repair"
+}
