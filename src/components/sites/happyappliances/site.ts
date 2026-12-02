@@ -15,11 +15,15 @@ export const SOURCE = {
   quote: `${ORIGIN}/request-a-quote/`,
 };
 
+export const CARE = "/appliance-care/";
+
+/** Main menu. The current page is worked out in SiteLayout from the URL. */
 export const nav = [
-  { label: "Home", href: "/", current: true },
-  { label: "About Us", href: SOURCE.about, current: false },
-  { label: "Repair Services", href: SOURCE.services, current: false },
-  { label: "Contact Us", href: SOURCE.contact, current: false },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: SOURCE.about },
+  { label: "Repair Services", href: SOURCE.services },
+  { label: "Appliance Care", href: CARE },
+  { label: "Contact Us", href: SOURCE.contact },
 ];
 
 export const footerServices = [

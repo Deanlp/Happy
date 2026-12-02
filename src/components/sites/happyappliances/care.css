@@ -1,0 +1,583 @@
+/* Appliance Care page (/appliance-care/). Builds on site.css: same tokens, type scale,
+   buttons and breakpoints (tablet <= 1024px, mobile <= 767px). */
+
+.ha-care-left {
+  text-align: left;
+}
+.ha-care-narrow {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.ha-care-light {
+  color: var(--ha-white);
+}
+
+/* Hero: one static photo, same scrim and type as the homepage hero */
+.ha-care-hero {
+  height: auto;
+  min-height: 602px;
+  padding: 70px 0;
+}
+.ha-care-hero .ha-hero__inner {
+  padding: 0 15px;
+}
+.ha-care-hero .ha-hero__line2 {
+  margin-left: 0;
+}
+.ha-care-hero__lead {
+  max-width: 620px;
+  margin: 18px 0 16px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 32px;
+}
+.ha-care-hero .ha-checklist li {
+  color: var(--ha-white);
+}
+.ha-care-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+.ha-care-hero__ctas .ha-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 30px;
+}
+
+/* Stats */
+.ha-care-stats {
+  background: var(--ha-green);
+  color: var(--ha-white);
+  padding: 26px 0;
+}
+.ha-care-stats__grid {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  text-align: center;
+}
+.ha-care-stats strong {
+  display: block;
+  font-size: 36px;
+  line-height: 1.1;
+}
+.ha-care-stats span {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Services */
+.ha-care-services {
+  padding: 77px 0 90px;
+  background: var(--ha-pale);
+}
+.ha-care-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 55px;
+}
+.ha-care-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ha-white);
+  padding: 35px 30px 30px;
+}
+.ha-care-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--ha-pale);
+}
+.ha-care-card h3 {
+  margin-top: 22px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ha-secondary);
+}
+.ha-care-card > p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 28px;
+}
+.ha-care-ticks {
+  margin-top: 16px;
+}
+.ha-care-ticks li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 26px;
+}
+.ha-care-ticks .ha-icon {
+  color: var(--ha-green);
+  transform: translateY(1px);
+}
+.ha-care-card__price {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 2px solid var(--ha-pale);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ha-care-ticks + .ha-care-card__price {
+  margin-top: 22px;
+}
+.ha-care-card__price strong {
+  color: var(--ha-green);
+  font-weight: 700;
+}
+
+/* How it works: homepage step circles plus a title */
+.ha-care-step__title {
+  margin-top: 42px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ha-secondary);
+}
+.ha .ha-step .ha-care-step__text {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+/* Living band: photo + copy */
+.ha-care-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--ha-pale);
+}
+.ha-care-split__media {
+  min-height: 480px;
+  background-size: cover;
+  background-position: 50% 50%;
+}
+.ha-care-split__copy {
+  align-self: center;
+  max-width: 600px;
+  padding: 70px 60px;
+}
+.ha-care-split__text {
+  margin: 20px 0 28px;
+  font-size: 18px;
+  line-height: 32px;
+}
+
+/* Care plans: green band, white cards */
+.ha-care-plans {
+  padding: 77px 0 90px;
+  background: var(--ha-green);
+}
+.ha-care-plans__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: stretch;
+  margin-top: 55px;
+}
+.ha-care-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--ha-white);
+  padding: 40px 30px 30px;
+}
+.ha-care-plan.is-featured {
+  box-shadow: inset 0 0 0 3px var(--ha-secondary);
+}
+.ha-care-plan__tag {
+  position: absolute;
+  top: -16px;
+  left: 30px;
+  padding: 4px 14px;
+  border-radius: 10px 10px 10px 0;
+  background: var(--ha-secondary);
+  color: var(--ha-white);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+.ha-care-plan h3 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ha-primary);
+}
+.ha-care-plan__blurb {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 26px;
+}
+.ha-care-plan__price {
+  margin-top: 18px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--ha-pale);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ha-secondary);
+}
+.ha-care-plan__price small {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ha-text);
+}
+.ha-care-plan .ha-care-ticks {
+  margin-bottom: 28px;
+}
+.ha-care-plan .ha-btn {
+  margin-top: auto;
+  text-align: center;
+}
+
+/* Why us */
+.ha-care-why {
+  padding: 77px 0 90px;
+}
+.ha-care-why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 55px;
+}
+.ha-care-why__item {
+  background: var(--ha-pale);
+  padding: 35px 30px;
+  text-align: center;
+}
+.ha-care-why__item img {
+  margin: 0 auto;
+}
+.ha-care-why__item h3 {
+  margin-top: 21px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ha-secondary);
+}
+.ha-care-why__item p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+/* Areas */
+.ha-care-areas {
+  padding: 77px 0 90px;
+  background: var(--ha-pale);
+}
+.ha-care-areas__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.ha-care-areas__list {
+  display: grid;
+  gap: 16px;
+}
+.ha-care-areas__list li {
+  background: var(--ha-white);
+  padding: 22px 26px;
+  border-left: 4px solid var(--ha-green);
+}
+.ha-care-areas__list a {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ha-secondary);
+}
+.ha-care-areas__list a:hover {
+  color: var(--ha-green);
+}
+.ha-care-areas__list span {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* FAQ */
+.ha-care-faq {
+  padding: 77px 0 90px;
+}
+.ha-care-faq__list {
+  max-width: 820px;
+  margin: 45px auto 0;
+}
+.ha-care-faq details {
+  border-bottom: 2px solid var(--ha-pale);
+}
+.ha-care-faq summary {
+  position: relative;
+  padding: 20px 50px 20px 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ha-primary);
+  cursor: pointer;
+  list-style: none;
+}
+.ha-care-faq summary::-webkit-details-marker {
+  display: none;
+}
+.ha-care-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 50%;
+  background: var(--ha-green);
+  color: var(--ha-white);
+  font-size: 22px;
+  line-height: 32px;
+  text-align: center;
+}
+.ha-care-faq details[open] summary::after {
+  content: "\2212";
+  background: var(--ha-secondary);
+}
+.ha-care-faq summary:hover {
+  color: var(--ha-green);
+}
+.ha-care-faq details p {
+  padding: 0 50px 22px 0;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+/* Contact: dark band, white form card */
+.ha-care-contact {
+  padding: 80px 0;
+  background: var(--ha-primary);
+  color: var(--ha-white);
+}
+.ha-care-contact__inner {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 60px;
+  align-items: start;
+}
+.ha-care-contact__lead {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 32px;
+}
+.ha-care-contact__details {
+  margin-top: 28px;
+  display: grid;
+  gap: 12px;
+}
+.ha-care-contact__details li,
+.ha-care-contact__details a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+.ha-care-contact__details .ha-icon {
+  color: var(--ha-green);
+}
+.ha-care-contact__details a:hover span {
+  color: var(--ha-green);
+}
+.ha-care-form {
+  display: grid;
+  gap: 18px;
+  background: var(--ha-white);
+  color: var(--ha-text);
+  padding: 35px 30px;
+}
+.ha-care-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.ha-care-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ha-primary);
+}
+.ha-care-form input:not([type="checkbox"]),
+.ha-care-form select,
+.ha-care-form textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--ha-muted);
+  border-radius: 0;
+  background: var(--ha-white);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--ha-primary);
+}
+.ha-care-form input:focus,
+.ha-care-form select:focus,
+.ha-care-form textarea:focus {
+  outline: 2px solid var(--ha-secondary);
+  outline-offset: 0;
+  border-color: var(--ha-secondary);
+}
+.ha-care-form textarea {
+  resize: vertical;
+}
+.ha .ha-care-form__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  color: var(--ha-text);
+}
+.ha-care-form__consent input {
+  margin-top: 3px;
+  accent-color: var(--ha-green);
+}
+.ha-care-form button {
+  justify-self: start;
+  padding: 12px 34px;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .ha-care-grid,
+  .ha-care-plans__grid,
+  .ha-care-why__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ha-care-plans__grid {
+    row-gap: 46px;
+  }
+  .ha-care-split,
+  .ha-care-areas__inner,
+  .ha-care-contact__inner {
+    grid-template-columns: 1fr;
+  }
+  .ha-care-split__media {
+    min-height: 320px;
+  }
+  .ha-care-split__copy {
+    max-width: none;
+    padding: 50px 15px 60px;
+  }
+  .ha-care-areas__inner,
+  .ha-care-contact__inner {
+    gap: 40px;
+    padding: 0 15px;
+  }
+  .ha-care-services .ha-container,
+  .ha-care-plans .ha-container,
+  .ha-care-why .ha-container,
+  .ha-care-faq .ha-container {
+    padding: 0 15px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .ha-care-hero {
+    min-height: 0;
+    padding: 50px 0;
+  }
+  .ha-care-hero .ha-hero__line2 {
+    text-align: center;
+  }
+  .ha-care-hero__lead {
+    font-size: 16px;
+    line-height: 28px;
+    text-align: center;
+  }
+  .ha-care-hero .ha-checklist {
+    display: table;
+    margin: 0 auto;
+  }
+  .ha-care-hero__ctas {
+    justify-content: center;
+  }
+  .ha-care-stats__grid {
+    gap: 24px;
+  }
+  .ha-care-stats strong {
+    font-size: 28px;
+  }
+  .ha-care-stats span {
+    font-size: 11px;
+  }
+  .ha-care-services,
+  .ha-care-plans,
+  .ha-care-why,
+  .ha-care-areas,
+  .ha-care-faq {
+    padding: 50px 0 60px;
+  }
+  .ha-care-grid,
+  .ha-care-plans__grid,
+  .ha-care-why__grid {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+  }
+  .ha-care-card,
+  .ha-care-plan {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+  .ha-care-step__title {
+    margin-top: 30px;
+  }
+  .ha-care-left {
+    text-align: center;
+  }
+  .ha-care-split__copy {
+    text-align: center;
+  }
+  .ha-care-areas__inner > div:first-child {
+    text-align: center;
+  }
+  .ha-care-split__text {
+    font-size: 16px;
+    line-height: 28px;
+  }
+  .ha-care-faq summary {
+    font-size: 16px;
+  }
+  .ha-care-contact {
+    padding: 55px 0;
+  }
+  .ha-care-form {
+    padding: 25px 18px;
+  }
+  .ha-care-form__row {
+    grid-template-columns: 1fr;
+  }
+  .ha-care-form button {
+    justify-self: stretch;
+  }
+}

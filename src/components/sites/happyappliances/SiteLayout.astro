@@ -5,14 +5,18 @@
 import "./site.css";
 import Icon from "./Icon.astro";
 import { business, mailHref, telHref, whatsappHref } from "../../../lib/business";
-import { ASSET, SOURCE, nav, footerServices, hoursShort, calloutNote } from "./site";
+import { ASSET, CARE, SOURCE, nav, footerServices, hoursShort, calloutNote } from "./site";
 
 interface Props {
   title: string;
   description: string;
+  /** Where the "Request A Quote" buttons point. Defaults to the quote page on the current site. */
+  quoteHref?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, quoteHref = SOURCE.quote } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const menu = nav.map((item) => ({ ...item, current: item.href === path }));
 const year = new Date().getFullYear();
 ---
 
@@ -76,7 +80,7 @@ const year = new Date().getFullYear();
         </a>
         <nav class="ha-nav" aria-label="Main">
           <ul>
-            {nav.map((item) => (
+            {menu.map((item) => (
               <li>
                 <a href={item.href} aria-current={item.current ? "page" : undefined}>
                   {item.label}
@@ -95,7 +99,7 @@ const year = new Date().getFullYear();
           <Icon name="bars" size={24} />
         </button>
         <div class="ha-navrow__cta">
-          <a class="ha-btn ha-btn--green" href={SOURCE.quote}>
+          <a class="ha-btn ha-btn--green" href={quoteHref}>
             Request A Quote
           </a>
         </div>
@@ -109,7 +113,7 @@ const year = new Date().getFullYear();
         </a>
       </div>
       <ul class="ha-panel__menu">
-        {nav.map((item) => (
+        {menu.map((item) => (
           <li>
             <a
               href={item.href}
@@ -163,6 +167,9 @@ const year = new Date().getFullYear();
                 <a href={SOURCE.quote}>{s}</a>
               </li>
             ))}
+            <li>
+              <a href={CARE}>Appliance Care</a>
+            </li>
           </ul>
         </div>
         <div class="ha-footer__col ha-footer__col--contact">
@@ -183,7 +190,7 @@ const year = new Date().getFullYear();
           </ul>
         </div>
         <div class="ha-footer__col ha-footer__col--cta">
-          <a class="ha-btn ha-btn--green" href={SOURCE.quote}>
+          <a class="ha-btn ha-btn--green" href={quoteHref}>
             Request A Quote
           </a>
         </div>

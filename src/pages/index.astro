@@ -3,7 +3,7 @@
 // (captured 2 Dec 2026). Research notes: docs/research/happyappliances/.
 import SiteLayout from "../components/sites/happyappliances/SiteLayout.astro";
 import Icon from "../components/sites/happyappliances/Icon.astro";
-import { ASSET, SOURCE, brandLogos } from "../components/sites/happyappliances/site";
+import { ASSET, CARE, SOURCE, brandLogos } from "../components/sites/happyappliances/site";
 import { business } from "../lib/business";
 
 const heroImages = ["hero-1", "hero-2", "hero-3", "hero-4"];
@@ -290,6 +290,25 @@ const description = `${business.tradingName} repairs washing machines, tumble dr
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <!-- Additional service: appliance care -->
+  <section class="ha-care-promo" aria-labelledby="ha-care-promo-title">
+    <div class="ha-container ha-care-promo__inner">
+      <div>
+        <p class="ha-eyebrow ha-eyebrow--light">Also from {business.tradingName}</p>
+        <h2 id="ha-care-promo-title" class="ha-care-promo__title">
+          Appliance care: deep cleaning and annual maintenance plans
+        </h2>
+        <p class="ha-care-promo__text">
+          Oven deep cleans, dishwasher, washing machine, fridge, extractor hood and tumble dryer
+          services, done in your home by repair-trained technicians.
+        </p>
+      </div>
+      <a class="ha-btn ha-btn--white" href={CARE}>
+        Explore Appliance Care
+      </a>
     </div>
   </section>
 

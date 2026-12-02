@@ -1072,10 +1072,68 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ha [data-anim].is-in {
+    animation: none;
+  }
   .ha-hero__slide,
   .ha-slide,
   .ha-slide__caption > *,
   .ha-panel {
     transition: none !important;
+  }
+}
+
+/* ---------- Appliance Care promo (homepage) ---------- */
+.ha-care-promo {
+  padding: 60px 0;
+  background: var(--ha-secondary);
+  color: var(--ha-white);
+}
+.ha-care-promo__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+.ha-care-promo .ha-eyebrow {
+  text-align: left;
+}
+.ha-care-promo__title {
+  max-width: 700px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.ha-care-promo__text {
+  max-width: 700px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 28px;
+}
+.ha-care-promo .ha-btn {
+  flex: none;
+  padding: 10px 30px;
+}
+.ha-care-promo .ha-btn--white:hover,
+.ha-care-promo .ha-btn--white:focus-visible {
+  background: var(--ha-green);
+}
+@media (max-width: 1024px) {
+  .ha-care-promo__inner {
+    padding: 0 15px;
+  }
+}
+@media (max-width: 767px) {
+  .ha-care-promo__inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+  }
+  .ha-care-promo .ha-eyebrow {
+    text-align: center;
+  }
+  .ha-care-promo__title {
+    font-size: 24px;
   }
 }
