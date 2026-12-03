@@ -218,7 +218,11 @@ const description = `Oven deep cleans, dishwasher, washing machine, fridge, hood
           )}
           <div>
             <dt>WhatsApp</dt>
-            <dd>{business.whatsapp.display}</dd>
+            <dd>
+              <a class="link" href={whatsappHref()} rel="noopener">
+                Message us
+              </a>
+            </dd>
           </div>
         </dl>
       </div>
@@ -377,7 +381,13 @@ const description = `Oven deep cleans, dishwasher, washing machine, fridge, hood
     <div class="wrap grid grid--top">
       <div class="span-5 section-head">
         <h2 id="faq-h">Appliance care questions</h2>
-        <p>Something else? WhatsApp {business.whatsapp.display}.</p>
+        <p>
+          Something else?{" "}
+          <a class="link" href={whatsappHref()} rel="noopener">
+            Send us a WhatsApp
+          </a>
+          .
+        </p>
       </div>
       <div class="faq span-6 start-7">
         {faqs.map((f) => (
@@ -419,7 +429,7 @@ const description = `Oven deep cleans, dishwasher, washing machine, fridge, hood
                 data-source="supplier"
                 data-subject="icon"
               />
-              {business.whatsapp.display}
+              Message us on WhatsApp
             </a>
           </dd>
           <dt>Email</dt>
