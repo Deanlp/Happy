@@ -27,11 +27,6 @@
       "days": "Mon to Fri",
       "opens": "08:00",
       "closes": "17:00"
-    },
-    {
-      "days": "Sat",
-      "opens": "08:00",
-      "closes": "12:00"
     }
   ],
   "callOutFee": {
