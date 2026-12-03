@@ -6,7 +6,7 @@ import TasteLayout from "../components/taste/TasteLayout.astro";
 import TImg from "../components/taste/TImg.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
 import { CARE } from "../components/sites/happyappliances/site";
-import { business, callOutFeeText, whatsappHref, zar } from "../lib/business";
+import { business, callOutFeeText, carePriceText, whatsappHref, zar } from "../lib/business";
 
 const fee = callOutFeeText();
 const care = business.carePricing.services;
@@ -25,9 +25,8 @@ const careRows = [
   { name: "Oven deep clean", price: care.oven },
   { name: "Dishwasher service", price: care.dishwasher },
   { name: "Washing machine care", price: care.washer },
-  { name: "Fridge and freezer care", price: care.fridge },
   { name: "Extractor hood degrease", price: care.hood },
-  { name: "Tumble dryer safety clean", price: care.dryer },
+  { name: "Tumble dryer clean and defluff", price: care.dryer },
 ];
 const careFrom = Math.min(...careRows.map((r) => r.price.fromZar));
 
@@ -65,9 +64,7 @@ const schema = {
   areaServed: { "@type": "City", name: business.address.city },
   openingHoursSpecification: business.hours.map((h) => ({
     "@type": "OpeningHoursSpecification",
-    dayOfWeek: h.days.startsWith("Mon")
-      ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-      : ["Saturday"],
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: h.opens,
     closes: h.closes,
   })),
@@ -122,12 +119,6 @@ const schema = {
             <dt>Weekdays</dt>
             <dd>
               {business.hours[0]?.opens} to {business.hours[0]?.closes}
-            </dd>
-          </div>
-          <div>
-            <dt>Saturdays</dt>
-            <dd>
-              {business.hours[1]?.opens} to {business.hours[1]?.closes}
             </dd>
           </div>
           <div>
@@ -252,7 +243,7 @@ const schema = {
                 {r.name}
                 <small>About {r.price.time}</small>
               </span>
-              <span class="rows__value">from {zar(r.price.fromZar)}</span>
+              <span class="rows__value">{carePriceText(r.price)}</span>
             </li>
           ))}
         </ul>

@@ -51,15 +51,14 @@ export interface CareServicePrice {
   fromZar: number;
   time: string;
   note: string;
+  /** A set price rather than a starting price. */
+  fixed?: boolean;
   extra?: { label: string; minZar: number; maxZar: number };
 }
 
 export interface CarePricing {
-  services: Record<
-    "oven" | "dishwasher" | "washer" | "fridge" | "hood" | "dryer",
-    CareServicePrice
-  >;
-  plans: Record<"essentials" | "family" | "landlord", { fromZar: number; note?: string }>;
+  services: Record<"oven" | "dishwasher" | "washer" | "hood" | "dryer", CareServicePrice>;
+  plans: Record<"essentials" | "family" | "landlord", { fromZar?: number; note?: string }>;
   notes: string[];
 }
 
@@ -68,6 +67,11 @@ export const business: Business = data;
 /** Rand amount in house style: "R 850", "R 1,250". */
 export function zar(amount: number): string {
   return `R ${amount.toLocaleString("en-US")}`;
+}
+
+/** "R 1,690" for a set price, "from R 890" for a starting price. */
+export function carePriceText(price: CareServicePrice): string {
+  return price.fixed ? zar(price.fromZar) : `from ${zar(price.fromZar)}`;
 }
 
 /** The call-out fee, e.g. "R 700". Empty while the fee is a placeholder. */
@@ -100,7 +104,7 @@ export function mailHref(): string {
   return `mailto:${business.email}`;
 }
 
-/** "Mon to Fri 08:00 to 17:00, Sat 08:00 to 12:00" */
+/** "Mon to Fri 08:00 to 17:00" */
 export function hoursText(): string {
   return business.hours.map((h) => `${h.days} ${h.opens} to ${h.closes}`).join(", ");
 }
