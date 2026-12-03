@@ -34,19 +34,19 @@
   },
   "ha-hero-3": {
     "file": "ha-hero-3",
-    "alt": "A kitchen with stove, microwave and fridge",
+    "alt": "A gas hob and built-in oven under an extractor hood in late afternoon light",
     "focal": "50% 50%",
-    "credit": "Happy Appliances",
-    "licence": "Client-supplied",
-    "source": "From the client's current website (happyappliances.co.za/wp-content/uploads). Licence of origin not recorded: confirm."
+    "credit": "AI-generated, supplied by the owner",
+    "licence": "Owner-supplied AI image; confirm the generating tool permits commercial use",
+    "source": "AI-generated image supplied by the owner (Dec 2026)."
   },
   "ha-kitchen": {
     "file": "ha-kitchen",
-    "alt": "A kitchen with stove, microwave and fridge",
+    "alt": "A sunlit family kitchen with a gas range, a wall microwave and a double-door fridge",
     "focal": "50% 50%",
-    "credit": "Happy Appliances",
-    "licence": "Client-supplied",
-    "source": "From the client's current website (happyappliances.co.za/wp-content/uploads). Licence of origin not recorded: confirm."
+    "credit": "AI-generated, supplied by the owner",
+    "licence": "Owner-supplied AI image; confirm the generating tool permits commercial use",
+    "source": "AI-generated image supplied by the owner (Dec 2026). Brand marks on the fridge and microwave were retouched out."
   },
   "hero-family-kitchen": {
     "file": "hero-family-kitchen",
