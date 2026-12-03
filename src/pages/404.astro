@@ -1,34 +1,58 @@
 ---
-import Layout from "../layouts/Layout.astro";
+// 404, on the same shell as the homepage and /appliance-care/.
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import TImg from "../components/taste/TImg.astro";
+import { CARE } from "../components/sites/happyappliances/site";
 import { business, telHref, whatsappHref } from "../lib/business";
+
+const ACTION = "Book a repair";
+const sizes = "(max-width: 639px) 190vw, 100vw";
 ---
 
-<Layout
+<TasteLayout
   title={`Page not found | ${business.tradingName}`}
-  description="We couldn't find that page. Use the links below to find a service, see where we work or get in touch."
+  description="We couldn't find that page. Book a repair, see appliance care or get in touch."
+  action={ACTION}
+  actionHref="/#book"
+  moments={[]}
+  hero={{ name: "ha-kitchen", sizes }}
 >
-  <section>
-    <div class="wrap center">
-      <span class="eyebrow">Error 404</span>
-      <h1>That page isn't here</h1>
-      <p class="lead">
-        The link may be old or mistyped. Here is where most people are looking for:
-      </p>
-      <div class="hero-ctas" style="justify-content: center">
-        <a href="/appliance-care/#services" class="btn btn-primary">
-          Our services
-        </a>
-        <a href="/appliance-care/#contact" class="btn btn-ghost">
-          Get a free quote
-        </a>
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <TImg
+      name="ha-kitchen"
+      class="hero__bg"
+      alt="A white kitchen with a gas stove, a microwave above it and a double-door fridge"
+      subject="kitchen"
+      style="--ly-pos: 50% 50%; --ly-pos-phone: 40% 50%"
+      sizes={sizes}
+      eager
+    />
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="hero__text">
+          <h1 id="hero-h">This page isn't here</h1>
+          <p class="hero__lead">
+            The link may be old or mistyped. Call{" "}
+            <a class="link" href={telHref()}>
+              {business.phone.display}
+            </a>{" "}
+            or{" "}
+            <a class="link" href={whatsappHref()} rel="noopener">
+              send us a WhatsApp
+            </a>
+            , or start again below.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/#book">
+              {ACTION}
+            </a>
+            <a class="btn btn--secondary" href={CARE}>
+              See appliance care
+            </a>
+          </div>
+        </div>
       </div>
-      <p>
-        Need help now? <a href={telHref()}>Call {business.phone.display}</a> or
-        <a href={whatsappHref()} target="_blank" rel="noopener">
-          message us on WhatsApp
-        </a>
-        .
-      </p>
     </div>
   </section>
-</Layout>
+</TasteLayout>

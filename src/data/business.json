@@ -44,27 +44,27 @@
     "services": {
       "oven": {
         "fromZar": 850,
-        "time": "1.5 – 2 hours",
+        "time": "1.5 to 2 hours",
         "note": "Double ovens, built-in ovens or heavily burnt-on grime may be higher."
       },
       "dishwasher": {
         "fromZar": 600,
-        "time": "45 – 75 minutes",
+        "time": "45 to 75 minutes",
         "note": "Covers filter, sump, spray arms and descaling."
       },
       "washer": {
         "fromZar": 550,
-        "time": "40 – 70 minutes",
+        "time": "40 to 70 minutes",
         "note": "Covers door seal, drum, pump filter and checks. Excessive mould may incur a surcharge."
       },
       "fridge": {
         "fromZar": 650,
-        "time": "45 – 90 minutes",
+        "time": "45 to 90 minutes",
         "note": "Access to condenser coils can vary (e.g. integrated units)."
       },
       "hood": {
         "fromZar": 400,
-        "time": "30 – 70 minutes",
+        "time": "30 to 70 minutes",
         "note": "Carbon filter replacement is not included.",
         "extra": {
           "label": "Carbon filter replacement",
@@ -74,7 +74,7 @@
       },
       "dryer": {
         "fromZar": 400,
-        "time": "30 – 60 minutes",
+        "time": "30 to 60 minutes",
         "note": "Covers lint trap, housing, condenser and vent. Long vent runs may incur a surcharge."
       }
     },
@@ -92,7 +92,7 @@
     },
     "notes": [
       "Parts are excluded from the prices above (e.g. carbon filters, door seals, hoses, pumps) and will be quoted on-site before fitting.",
-      "Surcharges may apply for excessive grime (R 100 – R 200), hard-to-access areas (including certain Hout Bay properties or difficult access), long tumble dryer vent runs, or after-hours callouts.",
+      "Surcharges may apply for excessive grime (R 100 to R 200), hard-to-access areas (including certain Hout Bay properties or difficult access), long tumble dryer vent runs, or after-hours callouts.",
       "Prices shown are starting prices and may vary depending on the condition, brand, model or accessibility of your appliance."
     ]
   },

@@ -4,11 +4,12 @@
  * public/assets/ (system.css, system.js, motion, layout, moments). Kit files load as plain files.
  *
  * Deal (taste-skill, plan line 2): kind service; hero photo; nav-mega; footer-dark; close-type;
- * rhythm space; buttons solid; mark: the client's logo. Palette from the logo's green on a cool
- * white, one face (Hanken Grotesk). Moments: photo-chapters, word-highlight.
+ * rhythm space; buttons solid; mark: the client's logo. Palette from the logo's green on a warm
+ * off-white, one face (Hanken Grotesk). Moments: photo-chapters, word-highlight.
  */
-import { business, mailHref, telHref, whatsappHref, hoursText } from "../../lib/business";
+import { business, mailHref, telHref, whatsappHref, hoursText, zar } from "../../lib/business";
 import { CARE } from "../sites/happyappliances/site";
+import { sources } from "./images";
 
 interface Props {
   title: string;
@@ -21,6 +22,8 @@ interface Props {
   moments: string[];
   /** Share image (absolute path on this site). */
   ogImage?: string;
+  /** The hero photo, preloaded so it starts downloading before the stylesheets finish. */
+  hero?: { name: string; sizes: string };
 }
 
 const {
@@ -30,7 +33,13 @@ const {
   actionHref,
   moments,
   ogImage = "/og-default.png",
+  hero,
 } = Astro.props;
+const heroImg = hero ? await sources(hero.name) : undefined;
+const menuImg = await sources("ha-hero-3");
+const careFrom = zar(
+  Math.min(...Object.values(business.carePricing.services).map((s) => s.fromZar)),
+);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogUrl = new URL(ogImage, Astro.site);
 const path = Astro.url.pathname;
@@ -63,11 +72,22 @@ const year = new Date().getFullYear();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {heroImg && hero && (
+      <link
+        rel="preload"
+        as="image"
+        href={heroImg.src}
+        imagesrcset={heroImg.srcset}
+        imagesizes={hero.sizes}
+        fetchpriority="high"
+      />
+    )}
     <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/hanken-grotesk-latin.woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="/assets/system.css" />
     <link rel="stylesheet" href="/assets/ui/cards.css" />
@@ -75,6 +95,65 @@ const year = new Date().getFullYear();
     <link rel="stylesheet" href="/assets/layout/layout.css" />
     <link rel="stylesheet" href="/assets/icons/icon.css" />
     <style is:inline>
+      /* Hanken Grotesk (SIL Open Font Licence), self-hosted: latin subset, weights 400 to 700 */
+      @font-face {
+        font-family: "Hanken Grotesk";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+      }
+      /* a soft cross-fade between the site's own pages instead of a hard cut */
+      @view-transition {
+        navigation: auto;
+      }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 220ms;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+      /* the main button darkens on hover, never pales */
+      html .btn.btn--primary:hover,
+      html .btn.btn--primary:focus-visible,
+      html:not([data-motion="off"]) .btn.btn--primary:hover {
+        background: #075c01;
+        border-color: #075c01;
+        color: #fff;
+      }
+      /* the mega menu opens solid from its first frame: it slides, it never fades over the hero */
+      .nav__menu {
+        opacity: 1;
+      }
+      @media (min-width: 1024px) {
+        .nav__links .nav__link {
+          padding-block: 10px;
+        }
+      }
+      .card .card__time {
+        margin-bottom: var(--s-2);
+      }
+      .nav__logo img {
+        transition: transform 200ms ease;
+      }
+      .nav__logo:hover img {
+        transform: scale(1.04);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nav__logo:hover img {
+          transform: none;
+        }
+      }
+      /* the statement sits in the middle of its screen, not against one edge */
+      main > .section.statement > .wrap {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100%;
+      }
       :root {
         --p-bg: #f8f6f1;
         --p-surface: #efebe3;
@@ -217,8 +296,22 @@ const year = new Date().getFullYear();
                   </a>
                 </div>
                 <a class="menu-card span-3 start-10" href={CARE}>
+                  <div class="panel">
+                    <img
+                      class="frame__img"
+                      src={menuImg.src}
+                      srcset={menuImg.srcset}
+                      sizes="320px"
+                      width={menuImg.width}
+                      height={menuImg.height}
+                      alt="A clean kitchen with a stove, extractor hood and fridge"
+                      loading="lazy"
+                      data-source="client"
+                      data-subject="kitchen"
+                    />
+                  </div>
                   <span class="t-card">Appliance care</span>
-                  <span class="t-small muted">Deep cleans and yearly plans, from R 400.</span>
+                  <span class="t-small muted">Deep cleans and yearly plans, from {careFrom}.</span>
                 </a>
               </div>
             </div>

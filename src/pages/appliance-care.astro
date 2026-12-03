@@ -170,6 +170,7 @@ const description = `Oven deep cleans, dishwasher, washing machine, fridge, hood
   description={description}
   action={ACTION}
   actionHref="#book"
+  hero={{ name: "ha-hero-1", sizes: "(max-width: 639px) 190vw, 100vw" }}
   moments={["word-highlight"]}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -238,7 +239,7 @@ const description = `Oven deep cleans, dishwasher, washing machine, fridge, hood
               <span class="muted">from</span>
               <span class="t-stat">{zar(s.price.fromZar)}</span>
             </p>
-            <p class="t-small muted">About {s.price.time}</p>
+            <p class="t-small muted card__time">About {s.price.time}</p>
             <ul class="checks">
               {s.items.map((i) => (
                 <li>{i}</li>
@@ -271,7 +272,7 @@ const description = `Oven deep cleans, dishwasher, washing machine, fridge, hood
               <span class="muted">from</span>
               <span class="t-stat">{zar(s.price.fromZar)}</span>
             </p>
-            <p class="t-small muted">About {s.price.time}</p>
+            <p class="t-small muted card__time">About {s.price.time}</p>
             <ul class="checks">
               {s.items.map((i) => (
                 <li>{i}</li>
@@ -298,7 +299,7 @@ const description = `Oven deep cleans, dishwasher, washing machine, fridge, hood
   >
     <div class="wrap">
       <p class="t-label">Why service an appliance</p>
-      <p class="mo-wh__text">
+      <p class="mo-wh__text" role="group">
         Clean coils and good seals keep a fridge cold on less power, clear filters keep a dishwasher
         washing, and a dryer without lint is <strong>safer</strong> to run.
       </p>
@@ -393,7 +394,7 @@ const description = `Oven deep cleans, dishwasher, washing machine, fridge, hood
     <div class="wrap grid grid--top">
       <div class="span-5 stack-6">
         <div class="section-head">
-          <h2 id="book-h">{ACTION}</h2>
+          <h2 id="book-h">Service booking</h2>
           <p>
             Send the form and it opens WhatsApp with your details filled in. We send a fixed quote
             and confirm a time.

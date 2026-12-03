@@ -4,8 +4,7 @@
  * (.hero__bg, .pl-photo img, .mo-ph__pic img), so this never wraps it in <picture>.
  * `name` is a file in src/assets/lifestyle/ that is recorded in src/data/photos.json.
  */
-import { getImage } from "astro:assets";
-import type { ImageMetadata } from "astro";
+import { sources } from "./images";
 
 interface Props {
   name: string;
@@ -18,27 +17,16 @@ interface Props {
 }
 
 const { name, alt, subject, class: className, sizes = "100vw", eager = false, style } = Astro.props;
-const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/lifestyle/*.webp", {
-  eager: true,
-});
-const src = files[`/src/assets/lifestyle/${name}.webp`]?.default;
-if (!src) throw new Error(`No photo src/assets/lifestyle/${name}.webp`);
-const widths = [480, 800, 1200, 1600].filter((w) => w < src.width).concat(src.width);
-const images = await Promise.all(
-  widths.map((width) => getImage({ src, width, format: "webp", quality: 78 })),
-);
-const srcset = images.map((img, i) => `${img.src} ${widths[i]}w`).join(", ");
-const main = images.at(-1) ?? images[0];
-if (!main) throw new Error(`No sizes for ${name}`);
+const img = await sources(name);
 ---
 
 <img
   class={className}
-  src={main.src}
-  srcset={srcset}
+  src={img.src}
+  srcset={img.srcset}
   sizes={sizes}
-  width={src.width}
-  height={src.height}
+  width={img.width}
+  height={img.height}
   alt={alt}
   loading={eager ? "eager" : "lazy"}
   decoding={eager ? "sync" : "async"}
