@@ -43,7 +43,7 @@
     "$comment": "Appliance Care prices from the owner (Dec 2026). Starting prices in rand; shown as \"From R …\".",
     "services": {
       "oven": {
-        "fromZar": 850,
+        "fromZar": 1690,
         "time": "1.5 to 2 hours",
         "note": "Double ovens, built-in ovens or heavily burnt-on grime may be higher."
       },
@@ -63,7 +63,7 @@
         "note": "Access to condenser coils can vary (e.g. integrated units)."
       },
       "hood": {
-        "fromZar": 400,
+        "fromZar": 850,
         "time": "30 to 70 minutes",
         "note": "Carbon filter replacement is not included.",
         "extra": {
@@ -73,7 +73,7 @@
         }
       },
       "dryer": {
-        "fromZar": 400,
+        "fromZar": 650,
         "time": "30 to 60 minutes",
         "note": "Covers lint trap, housing, condenser and vent. Long vent runs may incur a surcharge."
       }
