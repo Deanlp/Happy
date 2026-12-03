@@ -7,3 +7,6 @@ research_notes/
 reports/
 public/assets/
 .taste-skill/
+
+# Generated jury score cards
+.jury/
