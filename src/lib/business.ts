@@ -55,10 +55,7 @@ export interface CareServicePrice {
 }
 
 export interface CarePricing {
-  services: Record<
-    "oven" | "dishwasher" | "washer" | "fridge" | "hood" | "dryer",
-    CareServicePrice
-  >;
+  services: Record<"oven" | "dishwasher" | "washer" | "hood" | "dryer", CareServicePrice>;
   plans: Record<"essentials" | "family" | "landlord", { fromZar: number; note?: string }>;
   notes: string[];
 }
