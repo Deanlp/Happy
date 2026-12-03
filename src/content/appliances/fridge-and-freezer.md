@@ -9,6 +9,7 @@ commonFaults:
   - "Unusual noises from the compressor"
   - "Water leaking inside or underneath"
   - "Door seal failure"
+heroImage: "fridge-stocked"
 faqTags:
   - fridge
 relatedSuburbs:

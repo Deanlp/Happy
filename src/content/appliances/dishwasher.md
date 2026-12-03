@@ -9,6 +9,7 @@ commonFaults:
   - "Leaking from the door or base"
   - "Won't start, or won't complete a cycle"
   - "Unusual noises during a cycle"
+heroImage: "dishwasher-clean"
 faqTags:
   - dishwasher
 relatedSuburbs:

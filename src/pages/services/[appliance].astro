@@ -3,6 +3,8 @@ import "../../styles/landing.css";
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import ContactCTAs from "../../components/ContactCTAs.astro";
+import TImg from "../../components/taste/TImg.astro";
+import photos from "../../data/photos.json";
 import FAQ from "../../components/FAQ.astro";
 import { business, isPlaceholder } from "../../lib/business";
 import { getFaqs } from "../../lib/faqs";
@@ -28,6 +30,8 @@ const faqs = [...own, ...general];
 const fee = Number(business.callOutFee.amountZar);
 const feeKnown = Number.isFinite(fee) && fee > 0 && !isPlaceholder(business.callOutFee.amountZar);
 const deducted = business.callOutFee.deductedFromRepair === true;
+type PhotoSlot = Exclude<keyof typeof photos, "$comment">;
+const photo = d.heroImage && d.heroImage in photos ? photos[d.heroImage as PhotoSlot] : undefined;
 const smegKnown = !isPlaceholder(business.smeg.authLabel);
 ---
 
@@ -65,7 +69,17 @@ const smegKnown = !isPlaceholder(business.smeg.authLabel);
           </>
         )}
       </div>
-      <aside>
+      <aside class="lp-aside">
+        {photo && (
+          <figure class="lp-photo">
+            <TImg
+              name={photo.file}
+              alt={photo.alt}
+              subject="kitchen"
+              sizes="(min-width: 861px) 40vw, 100vw"
+            />
+          </figure>
+        )}
         {feeKnown && (
           <div class="lp-card">
             <h2>Call-out fee</h2>

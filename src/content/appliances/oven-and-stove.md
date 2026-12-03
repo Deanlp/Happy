@@ -9,6 +9,7 @@ commonFaults:
   - "Faulty thermostat or temperature control"
   - "Door seal or hinge problems"
   - "Digital control panel faults"
+heroImage: "oven-sunday-lunch"
 faqTags:
   - oven
 relatedSuburbs:
