@@ -81,6 +81,7 @@ const schema = {
   actionHref="#book"
   hero={{ name: "hero-family-kitchen", sizes: "(max-width: 639px) 190vw, 100vw" }}
   moments={["photo-chapters", "word-highlight"]}
+  close={false}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
   <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
@@ -139,7 +140,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="section t2 g2m" id="repairs" aria-labelledby="repairs-h">
+  <section class="section t2" id="repairs" aria-labelledby="repairs-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
@@ -239,7 +240,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="section t2 g2m" id="care" aria-labelledby="care-h">
+  <section class="section t2" id="care" aria-labelledby="care-h">
     <div class="wrap grid grid--top">
       <div class="span-5">
         <div class="section-head">
@@ -290,7 +291,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="section g2m" id="book" aria-labelledby="book-h">
+  <section class="section" id="book" aria-labelledby="book-h">
     <div class="wrap grid grid--top">
       <div class="span-5 stack-6">
         <div class="section-head">
@@ -349,3 +350,20 @@ const schema = {
     </div>
   </section>
 </TasteLayout>
+
+<style is:global>
+  /* Phones: these sections take the height of their content instead of two full screens,
+     so there is no empty band around the photo. Desktop keeps one section per screen. */
+  @media (max-width: 639px) {
+    main > #repairs,
+    main > #care,
+    main > #book {
+      height: auto;
+    }
+    main > #repairs > .wrap,
+    main > #care > .wrap,
+    main > #book > .wrap {
+      row-gap: var(--s-6);
+    }
+  }
+</style>
