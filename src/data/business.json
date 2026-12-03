@@ -27,17 +27,18 @@
       "days": "Mon to Fri",
       "opens": "08:00",
       "closes": "17:00"
-    },
-    {
-      "days": "Sat",
-      "opens": "08:00",
-      "closes": "12:00"
     }
   ],
   "callOutFee": {
     "amountZar": "{{CALL_OUT_FEE_ZAR}}",
     "includesVat": "{{CALL_OUT_FEE_INCLUDES_VAT true|false}}",
     "deductedFromRepair": "{{CALL_OUT_FEE_DEDUCTED true|false}}"
+  },
+  "servicePrices": {
+    "$comment": "Supplied by the owner on 3 Dec 2026. Amounts in rand. VAT treatment not yet confirmed.",
+    "ovenDeepClean": 1690,
+    "tumbleDryerClean": 1090,
+    "otherServicesFrom": 890
   },
   "guaranteeMonths": "{{GUARANTEE_MONTHS}}",
   "foundedYear": "{{FOUNDED_YEAR}}",

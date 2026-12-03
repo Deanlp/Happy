@@ -5,6 +5,7 @@ import ContactCTAs from "../components/ContactCTAs.astro";
 import {
   business,
   isPlaceholder,
+  formatZar,
   hoursText,
   yearsInBusiness,
   mailHref,
@@ -16,13 +17,16 @@ import {
 // Numbers come from src/data/business.json. A number that hasn't been supplied yet is left out.
 const stats = [
   { value: yearsInBusiness(), label: "Years' experience" },
-  { value: "6", label: "Appliance types" },
+  { value: "5", label: "Appliance types" },
   { value: `${business.guaranteeMonths} mo`, label: "Guarantee on parts and labour" },
 ].filter((st) => !isPlaceholder(st.value));
 
+const prices = business.servicePrices;
+const fromPrice = `From ${formatZar(prices.otherServicesFrom)}`;
+
 const title = `${business.tradingName} | Cleaning & Maintenance in Cape Town`;
 const description =
-  "Professional appliance cleaning and maintenance in Cape Town. Oven deep cleans, dishwasher and washing machine services, fridge care and annual maintenance plans by trained technicians.";
+  "Professional appliance cleaning and maintenance in Cape Town. Oven deep cleans, dishwasher and washing machine services, tumble dryer defluffs and annual maintenance plans by trained technicians.";
 ---
 
 <Layout title={title} description={description}>
@@ -39,7 +43,7 @@ const description =
       </h1>
       <p class="lead">
         Professional deep cleaning and preventative maintenance for your oven, dishwasher, washing
-        machine, fridge and more, done in your home by trained appliance technicians.
+        machine, tumble dryer and more, done in your home by trained appliance technicians.
       </p>
       <ContactCTAs variant="hero" pageType="home" position="hero" />
       <div class="trust-row">
@@ -87,7 +91,8 @@ const description =
         <h2>Cleaning and maintenance, done properly</h2>
         <p class="lead">
           We're appliance technicians, not general cleaners. Every visit includes a health check, so
-          small problems get caught before they turn into expensive repairs.
+          small problems get caught before they turn into expensive repairs. This is a premium,
+          technician-led service, and our prices reflect that.
         </p>
       </div>
 
@@ -109,7 +114,7 @@ const description =
             <li>Seal and hinge inspection</li>
           </ul>
           <div class="price">
-            Oven &amp; hob <span><!-- EDIT -->Quote on request</span>
+            Per oven <span>{formatZar(prices.ovenDeepClean)}</span>
           </div>
         </article>
 
@@ -130,7 +135,7 @@ const description =
             <li>Hose and leak check</li>
           </ul>
           <div class="price">
-            Per machine <span>Quote on request</span>
+            Per machine <span>{fromPrice}</span>
           </div>
         </article>
 
@@ -148,28 +153,7 @@ const description =
             <li>Pump filter and inlet hose check</li>
           </ul>
           <div class="price">
-            Per machine <span>Quote on request</span>
-          </div>
-        </article>
-
-        <article class="service reveal">
-          <div class="icon">
-            <svg>
-              <use href="#i-fridge" />
-            </svg>
-          </div>
-          <h3>Fridge &amp; freezer care</h3>
-          <p>
-            Clean condenser coils and good seals mean lower electricity bills and food that stays
-            fresh.
-          </p>
-          <ul>
-            <li>Condenser coil and vent clean</li>
-            <li>Door seal test</li>
-            <li>Drain-hole clearing and temperature check</li>
-          </ul>
-          <div class="price">
-            Per unit <span>Quote on request</span>
+            Per machine <span>{fromPrice}</span>
           </div>
         </article>
 
@@ -190,7 +174,7 @@ const description =
             <li>Fan and light check</li>
           </ul>
           <div class="price">
-            Per hood <span>Quote on request</span>
+            Per hood <span>{fromPrice}</span>
           </div>
         </article>
 
@@ -200,18 +184,18 @@ const description =
               <use href="#i-dryer" />
             </svg>
           </div>
-          <h3>Tumble dryer safety clean</h3>
+          <h3>Tumble dryer clean and defluff</h3>
           <p>
             Lint build-up is one of the leading causes of dryer fires. We clear it and check the
             airflow.
           </p>
           <ul>
-            <li>Lint trap and housing clean</li>
+            <li>Full defluff of the lint trap and housing</li>
             <li>Vent hose and condenser clear</li>
             <li>Heat and sensor check</li>
           </ul>
           <div class="price">
-            Per dryer <span>Quote on request</span>
+            Per dryer, including defluff <span>{formatZar(prices.tumbleDryerClean)}</span>
           </div>
         </article>
       </div>
@@ -442,8 +426,8 @@ const description =
         <details>
           <summary>How long does a visit take?</summary>
           <p>
-            An oven deep clean takes around 2 to 3 hours. Dishwasher, washing machine and fridge
-            services take about an hour each.
+            An oven deep clean takes around 2 to 3 hours. Dishwasher, washing machine and tumble
+            dryer services take about an hour each.
           </p>
         </details>
         <details>
@@ -531,9 +515,8 @@ const description =
                 <option>Oven deep clean</option>
                 <option>Dishwasher service</option>
                 <option>Washing machine care</option>
-                <option>Fridge &amp; freezer care</option>
                 <option>Extractor hood degrease</option>
-                <option>Tumble dryer safety clean</option>
+                <option>Tumble dryer clean and defluff</option>
                 <option>Annual care plan</option>
                 <option>Several appliances</option>
               </select>

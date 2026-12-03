@@ -36,6 +36,11 @@ export interface Business {
     includesVat: string | boolean;
     deductedFromRepair: string | boolean;
   };
+  servicePrices: {
+    ovenDeepClean: number;
+    tumbleDryerClean: number;
+    otherServicesFrom: number;
+  };
   guaranteeMonths: string | number;
   foundedYear: string | number;
   technicianCount: string | number;
@@ -72,7 +77,7 @@ export function mailHref(): string {
   return `mailto:${business.email}`;
 }
 
-/** "Mon to Fri 08:00 to 17:00, Sat 08:00 to 12:00" */
+/** "Mon to Fri 08:00 to 17:00" */
 export function hoursText(): string {
   return business.hours.map((h) => `${h.days} ${h.opens} to ${h.closes}`).join(", ");
 }
@@ -89,4 +94,10 @@ export function yearsInBusiness(now: Date = new Date()): string {
     return String(business.foundedYear);
   }
   return `${now.getFullYear() - year}+`;
+}
+
+/** Rand amount in house style, e.g. 1690 -> "R 1 690". */
+export function formatZar(amount: number): string {
+  const digits = String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+  return `R\u00a0${digits}`;
 }
