@@ -15,12 +15,28 @@ const care = business.carePricing.services;
 const ACTION = "Book a repair";
 
 const appliances = [
-  { name: "Washing machines", note: "Drain, spin, leak and mid-cycle faults" },
-  { name: "Tumble dryers", note: "Heating, drum and timer faults" },
-  { name: "Fridges and freezers", note: "Not cooling, frost build-up, leaks and door seals" },
-  { name: "Stoves, ovens and hobs", note: "Gas and electric" },
-  { name: "Microwaves", note: "Sparking, heating and door faults" },
-  { name: "Dishwashers", note: "Not draining, leaking or not cleaning" },
+  {
+    name: "Washing machines",
+    href: "/services/washing-machine-and-tumble-dryer/",
+    note: "Drain, spin, leak and mid-cycle faults",
+  },
+  {
+    name: "Tumble dryers",
+    href: "/services/washing-machine-and-tumble-dryer/",
+    note: "Heating, drum and timer faults",
+  },
+  {
+    name: "Fridges and freezers",
+    href: "/services/fridge-and-freezer/",
+    note: "Not cooling, frost build-up, leaks and door seals",
+  },
+  { name: "Stoves, ovens and hobs", href: "/services/oven-and-stove/", note: "Gas and electric" },
+  { name: "Microwaves", href: "/services/microwave/", note: "Sparking, heating and door faults" },
+  {
+    name: "Dishwashers",
+    href: "/services/dishwasher/",
+    note: "Not draining, leaking or not cleaning",
+  },
 ];
 
 const careRows = [
@@ -157,9 +173,12 @@ const schema = {
         <ul class="rows">
           {appliances.map((a) => (
             <li>
-              <span class="rows__name">
+              <a class="rows__name rows__link" href={a.href}>
                 {a.name}
                 <small>{a.note}</small>
+              </a>
+              <span class="rows__value rows__arrow" aria-hidden="true">
+                &rarr;
               </span>
             </li>
           ))}
@@ -443,6 +462,35 @@ const schema = {
 </TasteLayout>
 
 <style is:global>
+  /* Each appliance row links to its service page; the whole row is the click target. */
+  #repairs .rows > li {
+    position: relative;
+  }
+  #repairs .rows__link {
+    display: grid;
+    color: inherit;
+    text-decoration: none;
+  }
+  #repairs .rows__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  #repairs .rows__arrow {
+    color: var(--muted);
+    transition: transform var(--dur) var(--ease);
+  }
+  #repairs .rows > li:hover .rows__link,
+  #repairs .rows > li:hover .rows__arrow {
+    color: var(--action);
+  }
+  #repairs .rows > li:hover .rows__arrow {
+    transform: translateX(3px);
+  }
+  #repairs .rows__link:focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 4px;
+  }
   .smeg-mark {
     display: block;
     width: 120px;
