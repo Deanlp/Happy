@@ -90,10 +90,7 @@
     "email": "{{INFORMATION_OFFICER_EMAIL}}"
   },
   "googleBusinessProfileUrl": "https://share.google/wE0WuScV4FoPMafHT",
-  "plumbing": {
-    "$comment": "Owner, 4 Dec 2026: basic plumbing by a plumber on the team (appliance plumbing, taps and mixers, toilets and cisterns, minor geyser work: thermostats and elements only, no installations or replacements). No blocked drains. Own call-out fee.",
-    "callOutFeeZar": 890
-  },
+  "$plumbingComment": "Owner, 4 Dec 2026: basic plumbing by a plumber on the team (appliance plumbing, taps and mixers, toilets and cisterns, minor geyser work: thermostats and elements only, no installations or replacements). No blocked drains. Same call-out fee as appliance repairs (callOutFee).",
   "surgeReport": {
     "$comment": "Owner to confirm the business offers insurance surge reports (issue #51). Rename src/pages/_surge-damage-reports.astro to publish.",
     "feeZar": "{{SURGE_REPORT_FEE_ZAR}}",

@@ -1,15 +1,16 @@
 ---
 /**
  * Basic plumbing, kept apart from the appliance repairs (owner, 4 Dec 2026). Lists only the work the
- * owner confirmed in business.json's plumbing comment. No geyser installations or replacements, and
+ * owner confirmed in business.json's $plumbingComment. No geyser installations or replacements, and
  * no blocked drains.
  */
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
-import { business, hoursText, telHref, whatsappHref, zar } from "../lib/business";
+import { business, callOutFeeText, hoursText, telHref, whatsappHref } from "../lib/business";
 
-const fee = zar(business.plumbing.callOutFeeZar);
+// Plumbing uses the same call-out fee as appliance repairs (owner, 4 Dec 2026).
+const fee = callOutFeeText();
 const jobs = [
   {
     title: "Appliance plumbing",
@@ -35,7 +36,7 @@ const options = [...jobs.map((j) => j.title), "Something else"];
 const faqs = [
   {
     q: "What does the plumbing call-out cost?",
-    a: `The plumbing call-out fee is ${fee}. It covers the visit and finding the problem. We quote before any work starts.`,
+    a: `The call-out fee is ${fee}, the same as for appliance repairs. It covers the visit and finding the problem. We quote before any work starts.`,
   },
   {
     q: "Do you install or replace geysers?",
