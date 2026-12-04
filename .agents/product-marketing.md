@@ -110,12 +110,12 @@ Sources: `research_notes/Appliance repair marketing action plan/cape_town_market
 
 ## Objections
 
-| Objection                              | Response (only using facts on file)                                                                                                         |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| "Gumtree guy charges R150 to come out" | You know our call-out fee before you book and the repair price before we start, and the repair is guaranteed in writing.                    |
-| "Is it even worth fixing?"             | We'll tell you plainly if the repair is a large share of a new one or it keeps failing.                                                     |
-| "It's under SMEG warranty"             | Warranty claims go through the manufacturer or retailer; we'll explain how. Out-of-warranty work is our own repair under our own guarantee. |
-| "Why pay for a service if it works?"   | Every visit includes a health check, so small problems get caught before they turn into expensive repairs.                                  |
+| Objection                              | Response (only using facts on file)                                                                                              |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| "Gumtree guy charges R150 to come out" | You know our call-out fee before you book and the repair price before we start, and the repair is guaranteed in writing.         |
+| "Is it even worth fixing?"             | We'll tell you plainly if the repair is a large share of a new one or it keeps failing.                                          |
+| "It's under SMEG warranty"             | We log the claim with SMEG on your behalf and manage the repair. Out-of-warranty work is our own repair under our own guarantee. |
+| "Why pay for a service if it works?"   | Every visit includes a health check, so small problems get caught before they turn into expensive repairs.                       |
 
 **Anti-persona:** someone with a cheap small appliance, or who chooses purely on the lowest call-out fee.
 
