@@ -1,7 +1,7 @@
 ---
 /**
  * Basic plumbing, kept apart from the appliance repairs (owner, 4 Dec 2026). Lists only the work the
- * owner confirmed in business.json's $plumbingComment. No geyser installations or replacements, and
+ * owner confirmed in business.json's $plumbingComment. No geyser work of any kind, and
  * no blocked drains.
  */
 import TasteLayout from "../components/taste/TasteLayout.astro";
@@ -27,10 +27,6 @@ const jobs = [
     title: "Toilets and cisterns",
     items: ["Running or leaking cisterns", "Flush mechanisms", "Toilet seats"],
   },
-  {
-    title: "Geyser thermostats and elements",
-    items: ["A geyser that isn't heating: thermostat or element replaced"],
-  },
 ];
 const options = [...jobs.map((j) => j.title), "Something else"];
 const faqs = [
@@ -39,8 +35,8 @@ const faqs = [
     a: `The call-out fee is ${fee}, the same as for appliance repairs. It covers the visit and finding the problem. We quote before any work starts.`,
   },
   {
-    q: "Do you install or replace geysers?",
-    a: "No. We replace geyser thermostats and elements only. A burst or leaking geyser, or a new installation, needs a plumber who can issue a Certificate of Compliance, and your insurer will usually want to appoint one.",
+    q: "Do you work on geysers?",
+    a: "No, we don't do any geyser work. A burst, leaking or cold geyser needs a plumber who can issue a Certificate of Compliance, and your insurer will usually want to appoint one.",
   },
   {
     q: "Do you clear blocked drains?",
@@ -48,7 +44,7 @@ const faqs = [
   },
   {
     q: "Water is leaking right now. What should I do?",
-    a: "Close the isolating valve under the tap, toilet or appliance, or the main stopcock if you can't find one. For a geyser, switch it off at the distribution board first, then close its cold-water supply valve. Then call or WhatsApp us.",
+    a: "Close the isolating valve under the tap, toilet or appliance, or the main stopcock if you can't find one. Then call or WhatsApp us.",
   },
 ];
 const schema = [
@@ -78,7 +74,7 @@ const schema = [
 
 <TasteLayout
   title={`Plumbing: taps, toilets and appliance hoses | ${business.tradingName}`}
-  description={`Basic plumbing in ${business.address.city} homes: dripping taps, running toilets, washing machine and dishwasher hoses, and geyser thermostats and elements. Call-out ${fee}.`}
+  description={`Basic plumbing in ${business.address.city} homes: dripping taps, running toilets, and washing machine and dishwasher hoses. Call-out ${fee}.`}
   action="Book a plumber"
   actionHref="#book"
   moments={[]}
@@ -122,7 +118,7 @@ const schema = [
       </div>
       <div class="grid">
         {jobs.map((j) => (
-          <article class="card span-3">
+          <article class="card span-4">
             <h3>{j.title}</h3>
             <ul class="checks">
               {j.items.map((i) => (
@@ -144,8 +140,8 @@ const schema = [
       <ul class="rows span-6 start-7">
         <li>
           <span class="rows__name">
-            Geyser installations and replacements
-            <small>Including burst geysers and Certificates of Compliance</small>
+            Geysers
+            <small>Installations, replacements, burst geysers, thermostats and elements</small>
           </span>
         </li>
         <li>
