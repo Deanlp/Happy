@@ -12,14 +12,20 @@ const appliances = defineCollection({
     title: z.string().max(60),
     description: z.string().max(155),
     applianceName: z.string(),
+    /** The page's H1. Defaults to the title without the business name. */
+    heading: z.string().optional(),
+    /** "repair" pages show the warranty and repair process; "care" pages show what a visit includes. */
+    kind: z.enum(["repair", "care"]).default("repair"),
     /** Plain-language summary that opens the page (who, what, where, cost) — see #54. */
     summary: z.string(),
     smegProductLines: z.array(z.string()).default([]),
+    /** Repair pages: faults we fix. Care pages: what a visit includes. */
     commonFaults: z.array(z.string()).default([]),
     /** Only codes supplied by the owner or SMEG service documentation. Never invented. */
     faultCodes: z.array(z.object({ code: z.string(), meaning: z.string() })).default([]),
     heroImage: z.string().optional(),
     faqTags: z.array(z.string()).default([]),
+    /** Suburb file names (ids) from src/content/suburbs. */
     relatedSuburbs: z.array(z.string()).default([]),
     order: z.number().default(100),
     draft: z.boolean().default(false),

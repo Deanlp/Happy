@@ -15,7 +15,7 @@
     {
       "label": "SMEG authorised",
       "href": "/smeg-authorised-service-agent/",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "Pricing",
@@ -67,7 +67,7 @@
     {
       "label": "Guarantee",
       "href": "/guarantee/",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "Pricing",

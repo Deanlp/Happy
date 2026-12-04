@@ -1,0 +1,139 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactCTAs from "../components/ContactCTAs.astro";
+import FAQ from "../components/FAQ.astro";
+import { business, isPlaceholder } from "../lib/business";
+import { getFaqs } from "../lib/faqs";
+
+// A longer standard period is shown only once the owner supplies it in business.json.
+const months = Number(business.guaranteeMonths);
+const longer = !isPlaceholder(business.guaranteeMonths) && Number.isFinite(months) && months > 3;
+const faqs = await getFaqs({ topic: "warranty" });
+const title = `Repair Guarantee & Warranties | ${business.tradingName}`;
+const description =
+  "What our repair guarantee covers, how to claim, and how it fits with SMEG's manufacturer warranty and your rights under the Consumer Protection Act.";
+---
+
+<Layout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href="/">Home</a> / Guarantee
+      </nav>
+      <span class="eyebrow">Guarantee and warranty</span>
+      <h1>Our repair guarantee</h1>
+      <p class="lead">
+        Every repair carries a guarantee on parts and labour of at least 3 months under the Consumer
+        Protection Act, or longer where we say so in writing.
+        {longer && ` Our standard guarantee is ${months} months, and your invoice states it.`}
+      </p>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap page-grid">
+      <div class="prose">
+        <h2>What it covers</h2>
+        <p>
+          The parts we fitted and the work we did on that repair. If the same fault comes back
+          within the guarantee period, contact us and we will come back and put it right.
+        </p>
+
+        <h2>What it doesn't cover</h2>
+        <ul>
+          <li>A different fault, unrelated to the repair we did.</li>
+          <li>Damage caused by misuse of the appliance.</li>
+        </ul>
+        <p>
+          If we think a new problem falls outside the guarantee, we will explain why before any work
+          is done, and quote for it separately.
+        </p>
+
+        <h2>How to claim</h2>
+        <p>
+          Call or WhatsApp us with your invoice number and tell us what the appliance is doing. We
+          will arrange a visit. Please don't let anyone else work on the appliance first, because we
+          need to see the repair we did.
+        </p>
+      </div>
+      <aside>
+        <div class="side-card">
+          <h2>Have these ready</h2>
+          <ul>
+            <li>Your invoice or invoice number</li>
+            <li>The appliance's model and serial number</li>
+            <li>What the fault looks or sounds like</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="page-h2">Three kinds of cover, explained</h2>
+      <div class="table-scroll">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">SMEG manufacturer's warranty</th>
+              <th scope="col">Our repair guarantee</th>
+              <th scope="col">Your Consumer Protection Act rights</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Who gives it</th>
+              <td>SMEG, when you buy a new SMEG appliance</td>
+              <td>{business.tradingName}, on each repair we do</td>
+              <td>The law, automatically</td>
+            </tr>
+            <tr>
+              <th scope="row">What it covers</th>
+              <td>Faults SMEG accepts under its warranty terms, while the warranty runs</td>
+              <td>The parts we fitted and our labour on that repair</td>
+              <td>
+                At least 3 months on repair parts and labour, and your other rights as a consumer
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">How to use it</th>
+              <td>
+                Contact us: as a {business.smeg.authLabel}, we log the claim with SMEG for you and
+                manage the repair
+              </td>
+              <td>Contact us with your invoice number</td>
+              <td>Applies whatever any warranty or guarantee says</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="page-note">
+        Nothing on this page limits your rights under the Consumer Protection Act. Out-of-warranty
+        repairs are our own work under our own guarantee, not SMEG warranty work. More on SMEG
+        warranty claims on our{" "}
+        <a href="/smeg-authorised-service-agent/">SMEG authorised agent page</a>.
+      </p>
+    </div>
+  </section>
+
+  {faqs.length > 0 && (
+    <section class="soft">
+      <div class="wrap">
+        <h2 class="page-h2">Questions about guarantees and warranties</h2>
+        <FAQ entries={faqs} />
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap center">
+      <h2 class="page-h2">Something not right after a repair?</h2>
+      <p class="lead">Get in touch and we'll arrange a visit.</p>
+      <div class="center-ctas">
+        <ContactCTAs variant="inline" pageType="guarantee" position="guarantee-footer" />
+      </div>
+    </div>
+  </section>
+</Layout>

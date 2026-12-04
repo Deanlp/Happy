@@ -36,31 +36,37 @@ const repairs = [
   {
     icon: "i-oven",
     name: "Ovens, stoves and hobs",
+    href: "/services/oven-stove-hob-repair/",
     signs: "Not heating, uneven cooking, fan or element faults, door or seal problems",
   },
   {
     icon: "i-fridge",
     name: "Fridges and freezers",
+    href: "/services/fridge-freezer-repair/",
     signs: "Not cooling, icing up, leaking water, unusual noises",
   },
   {
     icon: "i-dish",
     name: "Dishwashers",
+    href: "/services/dishwasher-repair/",
     signs: "Not draining, dishes coming out dirty, leaking, error lights",
   },
   {
     icon: "i-washer",
     name: "Washing machines",
+    href: "/services/washing-machine-tumble-dryer-repair/",
     signs: "Won't spin or drain, leaking, door won't open",
   },
   {
     icon: "i-dryer",
     name: "Tumble dryers",
+    href: "/services/washing-machine-tumble-dryer-repair/",
     signs: "Not heating, drum not turning, taking too long to dry",
   },
   {
     icon: "i-hood",
     name: "Extractor hoods",
+    href: "/services/oven-stove-hob-repair/",
     signs: "Weak suction, fan or light not working",
   },
 ];
@@ -254,11 +260,15 @@ const description = `${smegApproved ? `${business.smeg.authLabel}. ` : ""}Applia
           {business.tradingName} is an independent company authorised by Smeg South Africa to
           service and repair SMEG appliances, here in Cape Town.
         </p>
-        <p class="lead">
-          Tell us your SMEG model and serial number when you get in touch. If your appliance is
-          still under SMEG's warranty, we'll tell you how the claim works. Repairs outside that
-          warranty are our own work, covered by our own guarantee.
-        </p>
+        <ul class="smeg-points" role="list">
+          <li>Authorised by Smeg South Africa</li>
+          <li>Warranty claims logged with SMEG for you</li>
+          <li>We manage the repair from start to finish</li>
+          <li>Out-of-warranty repairs under our own guarantee</li>
+        </ul>
+        <a class="link-arrow" href="/smeg-authorised-service-agent/">
+          How SMEG warranty repairs work
+        </a>
       </div>
     </section>
   )}
@@ -283,7 +293,9 @@ const description = `${smegApproved ? `${business.smeg.authLabel}. ` : ""}Applia
               </svg>
             </div>
             <div>
-              <h3>{r.name}</h3>
+              <h3>
+                <a href={r.href}>{r.name}</a>
+              </h3>
               <p>{r.signs}</p>
             </div>
           </li>
@@ -358,6 +370,14 @@ const description = `${smegApproved ? `${business.smeg.authLabel}. ` : ""}Applia
           </article>
         ))}
       </div>
+      <p class="center care-links">
+        <a class="link-arrow" href="/services/appliance-deep-cleaning/">
+          Deep cleaning in detail
+        </a>
+        <a class="link-arrow" href="/services/preventative-maintenance/">
+          Preventative maintenance
+        </a>
+      </p>
     </div>
   </section>
 
@@ -760,6 +780,37 @@ const description = `${smegApproved ? `${business.smeg.authLabel}. ` : ""}Applia
     width: 144px;
     height: auto;
     margin: 0 auto 28px;
+  }
+  .smeg-points {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    max-width: 960px;
+    margin: 28px auto 28px;
+    padding: 0;
+    list-style: none;
+  }
+  .smeg-points li {
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+  }
+  @media (max-width: 860px) {
+    .smeg-points {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .repair h3 a {
+    color: inherit;
+  }
+  .care-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 32px;
+    margin-top: 32px;
   }
   .faq-more {
     margin-top: 24px;

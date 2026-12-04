@@ -12,7 +12,7 @@ tags:
 
 # Product Marketing Context
 
-**Document version:** v3
+**Document version:** v4
 **Last updated:** 2026-12-04
 
 Every marketing skill and every page on the site reads this first. Facts (fees, years, guarantee period, SMEG wording) still come only from `src/data/business.json`. This file sets the story those facts sit in.
@@ -176,6 +176,7 @@ With the SMEG wording live the score is about 9/10. To reach 10/10: add real Goo
 
 ## Changelog
 
+- v4 (2026-12-04) — In-warranty SMEG repairs confirmed: we log the ticket with SMEG for the customer and manage the repair. Added SMEG agent page, guarantee page and six service pages.
 - v3 (2026-12-04) — SMEG logo (from smeg.com, see `brand/smeg/`) added to the SMEG section; "SMEG & Appliance Repairs" in the homepage title; SMEG FAQ published.
 - v2 (2026-12-04) — SMEG wording approved (issue #2): "SMEG Authorised Service Agent" and logo use. SMEG block and trust badge now live on the homepage.
 

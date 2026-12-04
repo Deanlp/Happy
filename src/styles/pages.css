@@ -1,0 +1,155 @@
+/* Shared layout for inner pages: SMEG agent, guarantee and service pages. */
+.page-hero {
+  padding-block: 56px 40px;
+}
+.page-hero .lead {
+  max-width: 62ch;
+}
+.page-hero .smeg-logo {
+  display: block;
+  width: 128px;
+  height: auto;
+  margin-bottom: 20px;
+}
+.crumbs {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.crumbs a {
+  color: var(--muted);
+}
+.page-h2 {
+  font-size: var(--text-2xl);
+  margin: 0 0 24px;
+}
+.narrow {
+  max-width: 760px;
+}
+.points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+.point {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 22px 24px;
+}
+.point h3 {
+  font-size: var(--text-lg);
+  margin: 0 0 8px;
+}
+.point p {
+  margin: 0;
+  color: var(--muted);
+}
+.page-steps {
+  list-style: none;
+  counter-reset: pstep;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.page-steps li {
+  counter-increment: pstep;
+}
+.page-steps li::before {
+  content: counter(pstep);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.page-steps h3 {
+  font-size: var(--text-lg);
+  margin: 0 0 6px;
+}
+.page-steps p {
+  margin: 0;
+  color: var(--muted);
+}
+.page-note {
+  margin-top: 28px;
+  max-width: 70ch;
+  color: var(--muted);
+}
+.center-ctas {
+  display: flex;
+  justify-content: center;
+}
+.prose {
+  max-width: 68ch;
+}
+.prose h2 {
+  font-size: var(--text-xl);
+  margin: 36px 0 12px;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.prose ul {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.side-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 22px 24px;
+}
+.side-card + .side-card {
+  margin-top: 16px;
+}
+.side-card h2 {
+  font-size: var(--text-lg);
+  margin: 0 0 10px;
+}
+.side-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+.compare th,
+.compare td {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.compare thead th {
+  background: var(--soft);
+}
+.table-scroll {
+  overflow-x: auto;
+}
+@media (max-width: 860px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}

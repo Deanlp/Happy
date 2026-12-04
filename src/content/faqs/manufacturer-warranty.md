@@ -4,4 +4,4 @@ topic: warranty
 order: 3
 ---
 
-Check your proof of purchase first, because warranty claims normally go through the manufacturer or the shop that sold it. When you book, tell us the appliance is within its warranty and have your proof of purchase and serial number ready.
+For a SMEG appliance, contact us: we log the warranty claim with SMEG on your behalf and manage the repair. For other brands, warranty claims normally go through the manufacturer or the shop that sold it. Either way, have your proof of purchase and serial number ready.
