@@ -4,6 +4,7 @@ import Photo from "../components/Photo.astro";
 import ContactCTAs from "../components/ContactCTAs.astro";
 import FAQ from "../components/FAQ.astro";
 import { getFaqs } from "../lib/faqs";
+import smegLogo from "../assets/brand/smeg-logo.svg?url";
 import {
   business,
   isPlaceholder,
@@ -115,6 +116,7 @@ const care = [
 
 // Homepage FAQs: the questions people ask before they book. The full list is on /faq/.
 const FAQ_IDS = [
+  "smeg-authorised",
   "call-out-fee",
   "quote-first",
   "repair-or-replace",
@@ -125,9 +127,10 @@ const FAQ_IDS = [
 const faqs = (await getFaqs()).filter((e) => FAQ_IDS.includes(e.id));
 faqs.sort((a, b) => FAQ_IDS.indexOf(a.id) - FAQ_IDS.indexOf(b.id));
 
-const title = `Appliance Repairs & Servicing in Cape Town | ${business.tradingName}`;
-const description =
-  "Appliance repairs in Cape Town for ovens, hobs, fridges, dishwashers, washing machines and tumble dryers, plus deep cleaning, servicing and annual care plans. We quote before any work starts.";
+const title = smegApproved
+  ? `SMEG & Appliance Repairs in Cape Town | ${business.tradingName}`
+  : `Appliance Repairs & Servicing in Cape Town | ${business.tradingName}`;
+const description = `${smegApproved ? `${business.smeg.authLabel}. ` : ""}Appliance repairs in Cape Town for ovens, hobs, fridges, dishwashers, washing machines and tumble dryers, plus deep cleaning, servicing and care plans. We quote before any work starts.`;
 ---
 
 <Layout title={title} description={description}>
@@ -242,6 +245,9 @@ const description =
   {smegApproved && (
     <section class="soft" id="smeg">
       <div class="wrap center">
+        {business.smeg.logoApproved && (
+          <img class="smeg-logo" src={smegLogo} alt="SMEG" width="144" height="29" />
+        )}
         <span class="eyebrow">SMEG owners</span>
         <h2>{business.smeg.authLabel}</h2>
         <p class="lead">
@@ -748,6 +754,12 @@ const description =
   }
   .steps-3 {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .smeg-logo {
+    display: block;
+    width: 144px;
+    height: auto;
+    margin: 0 auto 28px;
   }
   .faq-more {
     margin-top: 24px;
