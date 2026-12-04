@@ -19,7 +19,7 @@ Every marketing skill and every page on the site reads this first. Facts (fees, 
 
 ## The positioning problem this fixes
 
-Up to v1 the homepage sold a cleaning company. The title said "Cleaning & Maintenance", the hero promised "deep cleaning and preventative maintenance", and repairs appeared only as an aside. The registered business is an appliance *repairer*, people search for repairs when something breaks, and the SMEG authorisation (the strongest asset) is a repair credential. The cleaning offer is real, but it is the second step, not the front door.
+Up to v1 the homepage sold a cleaning company. The title said "Cleaning & Maintenance", the hero promised "deep cleaning and preventative maintenance", and repairs appeared only as an aside. The registered business is an appliance _repairer_, people search for repairs when something breaks, and the SMEG authorisation (the strongest asset) is a repair credential. The cleaning offer is real, but it is the second step, not the front door.
 
 **Decision:** the site is ordered as a ladder. Repairs are the front door, deep cleaning and servicing keep a repaired appliance running, and care plans make that upkeep automatic. Every page follows that order.
 
@@ -39,22 +39,24 @@ Up to v1 the homepage sold a cleaning company. The title said "Cleaning & Mainte
 
 ### Offer ladder
 
-| Step | Offer | Customer state | Trigger | Main search / channel | Role for the business |
-|------|-------|----------------|---------|----------------------|----------------------|
-| 1 | Repairs | "Something has stopped working" | Breakdown, today | Google Search, GBP, WhatsApp referrals | Acquisition, highest intent |
-| 2 | Deep cleaning and servicing | "It works, but it's due some care" | Smell, poor results, before holidays, after a repair | Meta click-to-WhatsApp, repair visits | Fills quiet weeks, builds trust |
-| 3 | Annual care plans | "I'd rather not think about it" | After a repair or service | Sold on site and at the visit | Recurring revenue, retention |
-| (Credential) | SMEG authorisation | "I own a SMEG and want someone who knows it" | Breakdown of a SMEG appliance | "SMEG repair" searches | Differentiator; shown only once issue #2 approves the wording |
+| Step         | Offer                       | Customer state                               | Trigger                                              | Main search / channel                  | Role for the business                                         |
+| ------------ | --------------------------- | -------------------------------------------- | ---------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------- |
+| 1            | Repairs                     | "Something has stopped working"              | Breakdown, today                                     | Google Search, GBP, WhatsApp referrals | Acquisition, highest intent                                   |
+| 2            | Deep cleaning and servicing | "It works, but it's due some care"           | Smell, poor results, before holidays, after a repair | Meta click-to-WhatsApp, repair visits  | Fills quiet weeks, builds trust                               |
+| 3            | Annual care plans           | "I'd rather not think about it"              | After a repair or service                            | Sold on site and at the visit          | Recurring revenue, retention                                  |
+| (Credential) | SMEG authorisation          | "I own a SMEG and want someone who knows it" | Breakdown of a SMEG appliance                        | "SMEG repair" searches                 | Differentiator; shown only once issue #2 approves the wording |
 
 ## Target Audience
 
 **Primary customer:** A homeowner in the Atlantic Seaboard, Constantia or the Southern Suburbs with a mid-to-premium kitchen, whose oven, fridge or washing machine has just stopped working. They are busy, the house runs around that appliance, and they would rather pay a fair price to a firm they can trust than gamble on the cheapest call-out.
 
 **Secondary customers:**
+
 - SMEG owners outside warranty who otherwise face a Johannesburg service number.
 - Landlords and short-term rental hosts who need appliances working between guests or tenants.
 
 **Jobs to be done:**
+
 1. "Get my appliance working again without being ripped off."
 2. "Tell me straight whether it's worth fixing."
 3. "Keep it from breaking again, without me having to remember."
@@ -63,22 +65,22 @@ Up to v1 the homepage sold a cleaning company. The title said "Cleaning & Mainte
 
 **Villain:** The unknown. A stranger in your house, an open-ended bill, and no idea whether the appliance is worth saving.
 
-| Level | Problem | Where it appears on the site |
-|-------|---------|-----------------------------|
-| External | The oven, fridge or washer has stopped working | Hero, "What's stopped working?" |
-| Internal | Anxiety about who to trust and what it will cost | "The fault is rarely the hard part" (Why us) |
-| Philosophical | A good appliance shouldn't be thrown out because nobody local would fix it properly | Use in ads and social; not yet on the site |
+| Level         | Problem                                                                             | Where it appears on the site                 |
+| ------------- | ----------------------------------------------------------------------------------- | -------------------------------------------- |
+| External      | The oven, fridge or washer has stopped working                                      | Hero, "What's stopped working?"              |
+| Internal      | Anxiety about who to trust and what it will cost                                    | "The fault is rarely the hard part" (Why us) |
+| Philosophical | A good appliance shouldn't be thrown out because nobody local would fix it properly | Use in ads and social; not yet on the site   |
 
 **Cost of doing nothing (stakes, keep light):** the house slows down around the broken appliance; a small fault that a service would have caught becomes an expensive repair.
 
 ## Competitive Landscape
 
-| | Happy Appliances | Gumtree / informal repairers | Specialist oven cleaners (Mr Oven, Ovenboys) | Marketplaces (Kandua, Snupit) | Replace it |
-|---|---|---|---|---|---|
-| **Best for** | Owners of good appliances who want it fixed properly and kept running | Lowest upfront call-out | A spotless oven | Getting several quotes fast | Old or cheap appliances |
-| **Approach** | Quote first, repair, then service and plan | Low call-out (R150–R250), price on the day | Cleaning only, published per-oven prices | Lead platform; several pros bid | Buy new |
-| **Trade-off** | Not the cheapest call-out | Unknown business, guarantee hard to enforce | No repairs, no fault-finding | Price-shopping, quality varies | Cost of a new appliance |
-| **They win when** | n/a | Price is all that matters | Customer only wants the oven clean | Customer wants to compare bids | Repair is a large share of new cost |
+|                   | Happy Appliances                                                      | Gumtree / informal repairers                | Specialist oven cleaners (Mr Oven, Ovenboys) | Marketplaces (Kandua, Snupit)   | Replace it                          |
+| ----------------- | --------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------- | ------------------------------- | ----------------------------------- |
+| **Best for**      | Owners of good appliances who want it fixed properly and kept running | Lowest upfront call-out                     | A spotless oven                              | Getting several quotes fast     | Old or cheap appliances             |
+| **Approach**      | Quote first, repair, then service and plan                            | Low call-out (R150–R250), price on the day  | Cleaning only, published per-oven prices     | Lead platform; several pros bid | Buy new                             |
+| **Trade-off**     | Not the cheapest call-out                                             | Unknown business, guarantee hard to enforce | No repairs, no fault-finding                 | Price-shopping, quality varies  | Cost of a new appliance             |
+| **They win when** | n/a                                                                   | Price is all that matters                   | Customer only wants the oven clean           | Customer wants to compare bids  | Repair is a large share of new cost |
 
 Sources: `research_notes/Appliance repair marketing action plan/cape_town_market_context.md`. Never name competitors on the site (ARB comparative-advertising risk). This table is for internal use and ad planning.
 
@@ -108,12 +110,12 @@ Sources: `research_notes/Appliance repair marketing action plan/cape_town_market
 
 ## Objections
 
-| Objection | Response (only using facts on file) |
-|-----------|-------------------------------------|
-| "Gumtree guy charges R150 to come out" | You know our call-out fee before you book and the repair price before we start, and the repair is guaranteed in writing. |
-| "Is it even worth fixing?" | We'll tell you plainly if the repair is a large share of a new one or it keeps failing. |
-| "It's under SMEG warranty" | Warranty claims go through the manufacturer or retailer; we'll explain how. Out-of-warranty work is our own repair under our own guarantee. |
-| "Why pay for a service if it works?" | Every visit includes a health check, so small problems get caught before they turn into expensive repairs. |
+| Objection                              | Response (only using facts on file)                                                                                                         |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Gumtree guy charges R150 to come out" | You know our call-out fee before you book and the repair price before we start, and the repair is guaranteed in writing.                    |
+| "Is it even worth fixing?"             | We'll tell you plainly if the repair is a large share of a new one or it keeps failing.                                                     |
+| "It's under SMEG warranty"             | Warranty claims go through the manufacturer or retailer; we'll explain how. Out-of-warranty work is our own repair under our own guarantee. |
+| "Why pay for a service if it works?"   | Every visit includes a health check, so small problems get caught before they turn into expensive repairs.                                  |
 
 **Anti-persona:** someone with a cheap small appliance, or who chooses purely on the lowest call-out fee.
 
@@ -132,12 +134,12 @@ Sources: `research_notes/Appliance repair marketing action plan/cape_town_market
 
 ## Brand Voice
 
-| Attribute | Means | Doesn't mean | Example line |
-|-----------|-------|--------------|--------------|
-| Plain | Short sentences, the customer's words | Jargon, filler | "What's stopped working?" |
-| Straight | Tells you the cost and whether it's worth it | Hard sell | "If it isn't worth repairing, we'll say so." |
-| Calm | Takes worry off the table | Invented urgency | "Three steps, no surprises." |
-| Domestic | Talks about kitchens and family life | Talking about ourselves | "The kitchen works. You stop thinking about it." |
+| Attribute | Means                                        | Doesn't mean            | Example line                                     |
+| --------- | -------------------------------------------- | ----------------------- | ------------------------------------------------ |
+| Plain     | Short sentences, the customer's words        | Jargon, filler          | "What's stopped working?"                        |
+| Straight  | Tells you the cost and whether it's worth it | Hard sell               | "If it isn't worth repairing, we'll say so."     |
+| Calm      | Takes worry off the table                    | Invented urgency        | "Three steps, no surprises."                     |
+| Domestic  | Talks about kitchens and family life         | Talking about ourselves | "The kitchen works. You stop thinking about it." |
 
 ## Proof Points
 
@@ -151,24 +153,24 @@ Sources: `research_notes/Appliance repair marketing action plan/cape_town_market
 
 ## StoryBrand score (homepage)
 
-| Check | Before (v0 site) | After (this change) |
-|-------|------------------|---------------------|
-| Offer clear in 5 seconds | ❌ read as a cleaning company | ✅ repairs first |
-| Customer is the hero | ⚠️ | ✅ |
-| Internal problem named | ❌ | ✅ |
-| Empathy and authority | ⚠️ authority thin | ⚠️ authority still thin (no reviews, SMEG pending) |
-| 3-step plan | ⚠️ 4 steps, for cleaning only | ✅ 3 steps for repairs, plus agreement points |
-| One obvious CTA | ✅ | ✅ |
-| Success and failure stakes | ⚠️ success only | ✅ both, kept light |
-| One-liner | 1/3 | 2/3 |
-| **Score** | **4/10** | **8/10** |
+| Check                      | Before (v0 site)              | After (this change)                                |
+| -------------------------- | ----------------------------- | -------------------------------------------------- |
+| Offer clear in 5 seconds   | ❌ read as a cleaning company | ✅ repairs first                                   |
+| Customer is the hero       | ⚠️                            | ✅                                                 |
+| Internal problem named     | ❌                            | ✅                                                 |
+| Empathy and authority      | ⚠️ authority thin             | ⚠️ authority still thin (no reviews, SMEG pending) |
+| 3-step plan                | ⚠️ 4 steps, for cleaning only | ✅ 3 steps for repairs, plus agreement points      |
+| One obvious CTA            | ✅                            | ✅                                                 |
+| Success and failure stakes | ⚠️ success only               | ✅ both, kept light                                |
+| One-liner                  | 1/3                           | 2/3                                                |
+| **Score**                  | **4/10**                      | **8/10**                                           |
 
 To reach 10/10: approve the SMEG wording (issue #2), add real Google reviews, and publish the call-out fee.
 
 ## Learnings
 
-| Date | Learning | Evidence | Applies to | Status |
-|------|----------|----------|------------|--------|
+| Date       | Learning                                                   | Evidence                                                                                                                           | Applies to     | Status |
+| ---------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------ |
 | 2026-12-04 | Lead with repairs; cleaning and plans are follow-on offers | Positioning review against StoryBrand and positioning frameworks; legal name, search intent and SMEG credential are all repair-led | Site, GBP, ads | active |
 
 ## Changelog
