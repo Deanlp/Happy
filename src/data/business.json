@@ -44,8 +44,8 @@
   "technicianCount": "{{TECHNICIAN_COUNT}}",
   "smeg": {
     "authorisedSince": "{{SMEG_AUTHORISED_SINCE}}",
-    "authLabel": "{{SMEG_AUTH_LABEL approved wording from issue #2}}",
-    "logoApproved": false
+    "authLabel": "SMEG Authorised Service Agent",
+    "logoApproved": true
   },
   "brandsServiced": [],
   "informationOfficer": {

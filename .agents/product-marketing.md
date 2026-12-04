@@ -12,7 +12,7 @@ tags:
 
 # Product Marketing Context
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-04
 
 Every marketing skill and every page on the site reads this first. Facts (fees, years, guarantee period, SMEG wording) still come only from `src/data/business.json`. This file sets the story those facts sit in.
@@ -39,12 +39,12 @@ Up to v1 the homepage sold a cleaning company. The title said "Cleaning & Mainte
 
 ### Offer ladder
 
-| Step         | Offer                       | Customer state                               | Trigger                                              | Main search / channel                  | Role for the business                                         |
-| ------------ | --------------------------- | -------------------------------------------- | ---------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------- |
-| 1            | Repairs                     | "Something has stopped working"              | Breakdown, today                                     | Google Search, GBP, WhatsApp referrals | Acquisition, highest intent                                   |
-| 2            | Deep cleaning and servicing | "It works, but it's due some care"           | Smell, poor results, before holidays, after a repair | Meta click-to-WhatsApp, repair visits  | Fills quiet weeks, builds trust                               |
-| 3            | Annual care plans           | "I'd rather not think about it"              | After a repair or service                            | Sold on site and at the visit          | Recurring revenue, retention                                  |
-| (Credential) | SMEG authorisation          | "I own a SMEG and want someone who knows it" | Breakdown of a SMEG appliance                        | "SMEG repair" searches                 | Differentiator; shown only once issue #2 approves the wording |
+| Step         | Offer                       | Customer state                               | Trigger                                              | Main search / channel                  | Role for the business                                                        |
+| ------------ | --------------------------- | -------------------------------------------- | ---------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------- |
+| 1            | Repairs                     | "Something has stopped working"              | Breakdown, today                                     | Google Search, GBP, WhatsApp referrals | Acquisition, highest intent                                                  |
+| 2            | Deep cleaning and servicing | "It works, but it's due some care"           | Smell, poor results, before holidays, after a repair | Meta click-to-WhatsApp, repair visits  | Fills quiet weeks, builds trust                                              |
+| 3            | Annual care plans           | "I'd rather not think about it"              | After a repair or service                            | Sold on site and at the visit          | Recurring revenue, retention                                                 |
+| (Credential) | SMEG authorisation          | "I own a SMEG and want someone who knows it" | Breakdown of a SMEG appliance                        | "SMEG repair" searches                 | Differentiator; live as "SMEG Authorised Service Agent" (approved, issue #2) |
 
 ## Target Audience
 
@@ -89,7 +89,7 @@ Sources: `research_notes/Appliance repair marketing action plan/cape_town_market
 1. **Unlike informal repairers**, the call-out fee is confirmed before booking and the repair is quoted before work starts, under a registered company with a written guarantee.
 2. **Unlike oven-cleaning specialists**, the people who clean and service the appliance are repair technicians, so a service is also a check-up.
 3. **Unlike replacing**, they give a straight repair-or-replace answer.
-4. **SMEG (once wording approved):** a local authorised option for SMEG owners in Cape Town.
+4. **SMEG Authorised Service Agent:** a local authorised option for SMEG owners in Cape Town.
 
 ### Positioning statement
 
@@ -103,7 +103,7 @@ Sources: `research_notes/Appliance repair marketing action plan/cape_town_market
 ### Quick positioning test
 
 - **Specific:** ✅ named households, areas and trigger (a breakdown).
-- **Differentiated:** ⚠️ "quote first" alone is copyable. The defensible part is "repair technicians who also do the upkeep" plus the SMEG authorisation. It gets much stronger once issue #2 is resolved.
+- **Differentiated:** ⚠️ "quote first" alone is copyable. The defensible part is "repair technicians who also do the upkeep" plus the SMEG authorisation. Now backed by the approved "SMEG Authorised Service Agent" wording.
 - **Credible:** ✅ every claim is already in the FAQs. ⚠️ No reviews are on the site yet.
 - **Meaningful:** ✅ cost and trust anxiety is the real barrier at a breakdown.
 - **Memorable:** ✅ "Repair it. Look after it. Stop worrying about it."
@@ -144,7 +144,8 @@ Sources: `research_notes/Appliance repair marketing action plan/cape_town_market
 ## Proof Points
 
 **On file now:** CPA guarantee (3 months minimum on parts and labour), quote-first process, call-out fee confirmed before booking.
-**Missing (blocks stronger copy):** SMEG wording (issue #2), call-out fee amount, years trading, Google reviews, brands serviced, care-plan prices and inclusions.
+**On file since v2:** SMEG approval for "SMEG Authorised Service Agent" and the logo (copy of the written approval must sit in the substantiation file).
+**Missing (blocks stronger copy):** SMEG logo files, call-out fee amount, years trading, Google reviews, brands serviced, care-plan prices and inclusions.
 
 ## Goals
 
@@ -165,7 +166,7 @@ Sources: `research_notes/Appliance repair marketing action plan/cape_town_market
 | One-liner                  | 1/3                           | 2/3                                                |
 | **Score**                  | **4/10**                      | **8/10**                                           |
 
-To reach 10/10: approve the SMEG wording (issue #2), add real Google reviews, and publish the call-out fee.
+With the SMEG wording live the score is about 9/10. To reach 10/10: add real Google reviews, and publish the call-out fee.
 
 ## Learnings
 
@@ -174,5 +175,7 @@ To reach 10/10: approve the SMEG wording (issue #2), add real Google reviews, an
 | 2026-12-04 | Lead with repairs; cleaning and plans are follow-on offers | Positioning review against StoryBrand and positioning frameworks; legal name, search intent and SMEG credential are all repair-led | Site, GBP, ads | active |
 
 ## Changelog
+
+- v2 (2026-12-04) — SMEG wording approved (issue #2): "SMEG Authorised Service Agent" and logo use. SMEG block and trust badge now live on the homepage.
 
 - v1 (2026-12-04) — Initial context. Repositioned the site from "appliance cleaning and maintenance" to "repairs first, then upkeep and care plans".
