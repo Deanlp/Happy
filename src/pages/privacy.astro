@@ -1,0 +1,211 @@
+---
+/**
+ * POPIA privacy notice (issue #34): the s18 items, the Information Officer, operators, cross-border
+ * transfers (s72), retention, data-subject rights and the Information Regulator. A draft for the
+ * owner's lawyer to review before launch. Facts come from business.json; any still missing are left
+ * out rather than shown as placeholders.
+ */
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import { business, isPlaceholder, tradingAsLine } from "../lib/business";
+import { CONSENT_VERSION } from "../lib/consent";
+
+const known = (v: unknown) => (isPlaceholder(v) ? "" : String(v ?? ""));
+const officerName = known(business.informationOfficer.name);
+const officerEmail = known(business.informationOfficer.email) || business.email;
+const regNo = known(business.registrationNumber);
+const a = business.address;
+const street = known(a.streetAddress);
+const address = street
+  ? [street, known(a.suburb), a.city, known(a.postalCode)].filter(Boolean).join(", ")
+  : "";
+const updated = new Date(CONSENT_VERSION).toLocaleDateString("en-ZA", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<TasteLayout
+  title={`Privacy notice | ${business.tradingName}`}
+  description={`How ${business.legalName} collects, uses and protects your personal information under the Protection of Personal Information Act (POPIA).`}
+  action="Book a repair"
+  actionHref="/book/"
+  moments={[]}
+  flow
+>
+  <PageHead crumbs={[{ label: "Privacy notice" }]} label="POPIA" title="Privacy notice">
+    <Fragment slot="lead">
+      How we collect, use and protect your personal information, and what you can ask us to do with
+      it. Last updated {updated}.
+    </Fragment>
+  </PageHead>
+
+  <section class="section ground-surface" aria-label="Privacy notice">
+    <div class="wrap">
+      <div class="prose">
+        <h2>Who we are</h2>
+        <p>
+          {tradingAsLine()}
+          {regNo && ` (registration number ${regNo})`}. We are the responsible party for the
+          personal information described here. In this notice, "we" and "us" mean{" "}
+          {business.legalName}.
+        </p>
+        <ul>
+          <li>
+            Email: <a href={`mailto:${business.email}`}>{business.email}</a>
+          </li>
+          <li>Phone: {business.phone.display}</li>
+          {address && <li>Address: {address}</li>}
+        </ul>
+
+        <h2>Our Information Officer</h2>
+        <p>
+          Questions or requests about your personal information go to our Information Officer
+          {officerName && `, ${officerName}`}, at{" "}
+          <a href={`mailto:${officerEmail}`}>{officerEmail}</a>.
+        </p>
+
+        <h2>What we collect</h2>
+        <ul>
+          <li>Your name, phone number, email address and suburb or street address.</li>
+          <li>
+            Details of your appliance and the fault: brand, model, serial number, photos or videos
+            you send us, and what you tell us about it.
+          </li>
+          <li>
+            For a manufacturer's warranty claim: your proof of purchase and the details the
+            manufacturer asks for.
+          </li>
+          <li>
+            Records of the work we do: quotes, job cards, invoices and payments. We don't store card
+            numbers; card payments are handled by the payment provider.
+          </li>
+          <li>Your messages with us by phone, WhatsApp and email.</li>
+          <li>
+            Whether you agreed to receive service reminders and offers, when, and on which channels.
+          </li>
+        </ul>
+        <p>
+          We collect this from you, when you book, message or call us. If someone books on your
+          behalf (a landlord, agent or family member), they give us your details and should tell you
+          so.
+        </p>
+
+        <h2>Why we use it</h2>
+        <ul>
+          <li>
+            To answer your request, arrange a visit, diagnose the fault, quote and do the work.
+          </li>
+          <li>To log and manage a manufacturer's warranty claim when you ask us to.</li>
+          <li>To invoice you, take payment and keep the records the law requires.</li>
+          <li>To honour our repair guarantee and deal with any complaint.</li>
+          <li>
+            To send you service reminders, maintenance tips and offers, only if you ticked the box
+            to agree, and only on the channels you chose.
+          </li>
+        </ul>
+        <p>
+          Using your details to answer your request and do the work you asked for is needed to carry
+          out that agreement with you. If you don't give us the details we need, we may not be able
+          to book the visit or claim under a warranty.
+        </p>
+
+        <h2>Service reminders and offers</h2>
+        <p>
+          We only send these if you agreed, for example by ticking the optional box on our booking
+          form. You can stop them at any time by replying STOP, or by telling us. Every message we
+          send says who it is from and how to stop it. Messages about a booking you made, such as a
+          confirmation or arrival time, are not marketing and don't need this consent.
+        </p>
+
+        <h2>Who we share it with</h2>
+        <ul>
+          <li>
+            <strong>The manufacturer</strong>, for a warranty claim you ask us to make. For a SMEG
+            appliance, that is Smeg South Africa, which uses the information under its own privacy
+            terms.
+          </li>
+          <li>
+            <strong>Service providers who work for us</strong> (operators under POPIA), only to do
+            their job for us: our customer records system (Zoho), website hosting (Cloudflare),
+            email and business tools, WhatsApp (Meta) for messages, and our accountant.
+          </li>
+          <li>
+            <strong>Others where the law requires it</strong>, for example SARS, or a court order.
+          </li>
+        </ul>
+        <p>We don't sell your personal information.</p>
+
+        <h2>Information sent outside South Africa</h2>
+        <p>
+          Some of these service providers store information on servers outside South Africa. We use
+          providers that are bound by agreements or laws that give a level of protection similar to
+          POPIA, as section 72 of POPIA requires.
+        </p>
+
+        <h2>How long we keep it</h2>
+        <p>
+          We keep job, invoice and payment records for as long as tax and company law require, which
+          is at least five years. We keep other details only for as long as we need them for the
+          purposes above, then delete them or make them anonymous. If you withdraw your consent to
+          reminders and offers, we keep a note that you opted out so we don't contact you again.
+        </p>
+
+        <h2>How we protect it</h2>
+        <p>
+          We limit access to the people who need it to do their work, use password-protected
+          systems, and require our service providers to keep your information secure. If we believe
+          your information has been accessed without authority, we will tell you and the Information
+          Regulator as POPIA requires.
+        </p>
+
+        <h2>Your rights</h2>
+        <ul>
+          <li>Ask whether we hold personal information about you, and for a copy of it.</li>
+          <li>Ask us to correct or delete information that is wrong, out of date or not needed.</li>
+          <li>Object to us using your information, including for direct marketing.</li>
+          <li>Withdraw your consent to reminders and offers at any time.</li>
+        </ul>
+        <p>
+          Send your request to our Information Officer at{" "}
+          <a href={`mailto:${officerEmail}`}>{officerEmail}</a>. We may need to confirm who you are
+          before we act on it.
+        </p>
+
+        <h2>Complaints</h2>
+        <p>
+          If you're unhappy with how we handle your information, please tell us first so we can put
+          it right. You also have the right to complain to the Information Regulator:
+        </p>
+        <ul>
+          <li>
+            Website:{" "}
+            <a href="https://inforegulator.org.za/" target="_blank" rel="noopener">
+              inforegulator.org.za
+            </a>{" "}
+            (complaints are lodged through its eService portal)
+          </li>
+          <li>
+            Email:{" "}
+            <a href="mailto:enquiries@inforegulator.org.za">enquiries@inforegulator.org.za</a>
+          </li>
+          <li>Phone: 0800 017 160 (toll-free) or 010 023 5200</li>
+        </ul>
+
+        <h2>Cookies and this website</h2>
+        <p>
+          This website doesn't use advertising or analytics cookies at the moment. If we add them,
+          we will ask for your consent first and update this notice.
+        </p>
+
+        <h2>Changes to this notice</h2>
+        <p>
+          We may update this notice. The date at the top shows when it last changed. The consent
+          wording on our forms carries the same version ({CONSENT_VERSION}), so we know which
+          wording you agreed to.
+        </p>
+      </div>
+    </div>
+  </section>
+</TasteLayout>

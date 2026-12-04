@@ -1,0 +1,72 @@
+---
+/**
+ * Customer referral page (issue #52). NOT PUBLISHED: Astro skips files that start with "_".
+ * Before publishing: a lawyer approves the offer terms (CPA s38, POPIA direct marketing), the owner
+ * sets both rewards in business.json (referral), and leads go to Bigin (#15). Then rename this file
+ * to refer.astro. The reward is kept separate from review requests (Google's review policy).
+ */
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import BookingForm from "../components/taste/BookingForm.astro";
+import { business, isPlaceholder, zar } from "../lib/business";
+
+const amount = (v: string | number) => {
+  const n = Number(v);
+  return !isPlaceholder(v) && Number.isFinite(n) ? zar(n) : "";
+};
+const friend = amount(business.referral.friendRewardZar);
+const referrer = amount(business.referral.referrerRewardZar);
+---
+
+<TasteLayout
+  title={`Refer a friend | ${business.tradingName}`}
+  description={`Know someone with an appliance that needs a repair or a clean? Refer them to ${business.tradingName}.`}
+  action="Refer a friend"
+  actionHref="#refer"
+  moments={[]}
+  close={false}
+  flow
+>
+  <PageHead crumbs={[{ label: "Refer a friend" }]} label="Referrals" title="Refer a friend">
+    <Fragment slot="lead">
+      {friend && referrer
+        ? `Your friend gets ${friend} off their first call-out or clean, and you get ${referrer} credit on your next invoice once their job is done.`
+        : "Know someone whose oven, fridge or washing machine needs attention? Send them our way."}
+    </Fragment>
+  </PageHead>
+
+  <section class="section ground-surface" aria-labelledby="terms-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="terms-h">How it works</h2>
+      </div>
+      <ol class="checks span-6 start-7">
+        <li>Ask your friend first, and only send us their details if they agree.</li>
+        <li>Send us your name and number, and theirs, with the form below.</li>
+        <li>We contact your friend once, about the referral only.</li>
+        <li>The credit applies once your friend's job is done and paid.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="refer" aria-labelledby="refer-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4 section-head">
+        <h2 id="refer-h">Send a referral</h2>
+        <p>
+          Put your own details in the form, and your friend's name and number in the message box.
+        </p>
+      </div>
+      <div class="span-7 start-6">
+        <BookingForm
+          button="Send the referral"
+          topic="service"
+          options={["A repair", "A deep clean or service", "A care plan", "Not sure"]}
+          intro="Hi, I'd like to refer a friend. They have agreed that I can share their details."
+          source="referral"
+          noteLabel="Your friend's name and number"
+        />
+      </div>
+    </div>
+  </section>
+</TasteLayout>

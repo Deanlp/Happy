@@ -1,0 +1,109 @@
+---
+/**
+ * Surge damage report page (issue #51). NOT PUBLISHED: Astro skips files that start with "_".
+ * Before publishing, the owner confirms the business offers these reports and sets the fee and
+ * turnaround in business.json (surgeReport). Then rename this file to surge-damage-reports.astro.
+ * Report contents follow the marketing action plan's "Surge damage report: minimum contents".
+ */
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import BookingForm from "../components/taste/BookingForm.astro";
+import { business, isPlaceholder, zar } from "../lib/business";
+
+const feeValue = Number(business.surgeReport.feeZar);
+const fee =
+  !isPlaceholder(business.surgeReport.feeZar) && Number.isFinite(feeValue) ? zar(feeValue) : "";
+const turnaround = isPlaceholder(business.surgeReport.turnaround)
+  ? ""
+  : business.surgeReport.turnaround;
+const contents = [
+  "Your details, the address, the date of the incident and the date we inspected",
+  "The appliance's make, model and serial number, with a photo of the rating plate",
+  "Photos of the appliance, the damaged parts and any burn or arc marks",
+  "The parts that failed and the results of our tests",
+  "A plain statement: whether the damage is consistent with a power surge, and why, or whether it is wear and tear",
+  "Whether a surge protection device was fitted",
+  "Whether it is worth repairing, with a quote",
+  "The technician's name and our company details",
+];
+---
+
+<TasteLayout
+  title={`Power surge damage reports for insurance | ${business.tradingName}`}
+  description={`Appliance damaged in a power surge? We inspect it and write a report your insurer can assess, in ${business.address.city}.`}
+  action="Book a surge report"
+  actionHref="#book"
+  moments={[]}
+  close={false}
+  flow
+>
+  <PageHead
+    crumbs={[{ label: "Surge damage reports" }]}
+    label="For insurance claims"
+    title="Power surge damage reports"
+    photo={{ name: "ha-hero-1", alt: "A kitchen with stove, microwave and fridge" }}
+  >
+    <Fragment slot="lead">
+      Appliance stopped after a storm or a power cut? We inspect it, test the parts and write a
+      report your insurer can assess. The report states what we found, whatever that means for your
+      claim.
+    </Fragment>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#book">
+        Book a surge report
+      </a>
+    </div>
+  </PageHead>
+
+  <section class="section ground-surface" aria-labelledby="first-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="first-h">Before we visit</h2>
+        <p>Claims fail when the evidence is gone. Please:</p>
+      </div>
+      <ul class="checks span-6 start-7">
+        <li>Keep the appliance, and any parts, until the insurer's assessor has seen them.</li>
+        <li>Don't let anyone else open or repair it first.</li>
+        <li>Note the date and time the power went off or the storm hit.</li>
+        <li>Check with your insurer whether they need a report from a repairer.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="report-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="report-h">What the report covers</h2>
+        <p>
+          {fee && `The report costs ${fee}. `}
+          {turnaround && `You get it ${turnaround}.`}
+        </p>
+      </div>
+      <ul class="checks span-6 start-7">
+        {contents.map((c) => (
+          <li>{c}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="book" aria-labelledby="book-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4 section-head">
+        <h2 id="book-h">Book a surge report</h2>
+        <p>Tell us what stopped working and when. We confirm a time with you.</p>
+      </div>
+      <div class="span-7 start-6">
+        <BookingForm
+          button="Send the booking"
+          topic="service"
+          options={["Surge damage report"]}
+          selected="Surge damage report"
+          intro="Hi, I need a surge damage report for an insurance claim."
+          source="surge-report"
+          noteLabel="Which appliance, and when it happened"
+        />
+      </div>
+    </div>
+  </section>
+</TasteLayout>

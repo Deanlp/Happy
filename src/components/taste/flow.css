@@ -1,0 +1,208 @@
+/*
+ * Content pages on the taste shell (TasteLayout flow): a section is as tall as its content, not a
+ * screen, so long pages (services, guides, legal notices) read top to bottom. The selectors carry
+ * main.flow and :not(.hero) so they outweigh the kit's one-section-per-screen rules in system.css,
+ * whatever order the two stylesheets load in.
+ */
+main.flow {
+  --flow-gap: 96px;
+}
+@media (max-width: 1023px) {
+  main.flow {
+    --flow-gap: 72px;
+  }
+}
+@media (max-width: 639px) {
+  main.flow {
+    --flow-gap: 48px;
+  }
+}
+main.flow > :is(section, .section):not(.hero, .section--hero) {
+  height: auto;
+  min-height: 0;
+  padding: var(--flow-gap) 0;
+}
+main.flow > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container) {
+  height: auto;
+}
+main.flow > .page-head:not(.hero) {
+  padding-top: calc(var(--nav) + var(--flow-gap) * 0.75);
+}
+
+/* the page head: words on the left, a photograph on the right (under them on a phone) */
+.page-head .crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-5);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.page-head .crumbs a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.page-head .crumbs a:hover {
+  color: var(--ink);
+}
+.page-head__text {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+.page-head__text .t-lead {
+  max-width: 56ch;
+}
+.page-head__photo {
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--surface);
+}
+.page-head__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 1023px) {
+  .page-head .page-head__photo {
+    grid-column: 1 / -1;
+    margin-top: var(--s-6);
+  }
+}
+
+/* text pages: privacy notice, guides, an appliance's own write-up */
+.prose {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 68ch;
+}
+.prose > :is(h2, h3) {
+  margin-top: var(--s-5);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h2 {
+  font-size: var(--t-h3);
+  line-height: 1.2;
+}
+.prose h3 {
+  font: 500 var(--t-lead) / 1.4 var(--font-text);
+  letter-spacing: 0;
+}
+.prose :is(ul, ol) {
+  display: grid;
+  gap: var(--s-2);
+  padding-left: 1.25em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li::marker {
+  color: var(--muted);
+}
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose strong {
+  font-weight: 600;
+}
+
+/* a list of links shown as pills: suburbs, nearby areas */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.pills a.pill {
+  height: 40px;
+  padding: 0 var(--s-4);
+  text-decoration: none;
+}
+.pills a.pill:hover {
+  border-color: var(--action);
+  color: var(--action);
+}
+
+/* a card that is one link */
+a.card {
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease);
+}
+a.card:hover {
+  border-color: var(--action);
+}
+a.card:hover > h3 {
+  color: var(--action);
+}
+
+/* the comparison table on the guarantee page */
+.table-scroll {
+  overflow-x: auto;
+}
+table.compare {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+}
+table.compare :is(th, td) {
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+table.compare thead th {
+  font-weight: 500;
+  color: var(--muted);
+}
+table.compare tbody th {
+  font-weight: 500;
+}
+
+/* a big number and what it means (fee card, rating) */
+.figure-card .t-stat {
+  display: block;
+  margin-block: var(--s-2);
+}
+.smeg-mark {
+  display: block;
+  width: 120px;
+  height: auto;
+}
+.note {
+  max-width: 68ch;
+  color: var(--muted);
+}
+.note a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* a big figure in a card keeps the figure size (.card > p would set body size) */
+.card > .t-stat {
+  font-size: var(--t-stat);
+  line-height: 1.1;
+}
+/* a text link in a column is as wide as its words, not the column */
+:is(.stack-4, .stack-6, .card, .section-head, .prose) > .link {
+  align-self: flex-start;
+  justify-self: start;
+}
+.btn-row > .link {
+  align-self: center;
+}
+@media (max-width: 639px) {
+  .btn-row > .link {
+    align-self: flex-start;
+  }
+}

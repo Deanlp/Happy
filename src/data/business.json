@@ -90,5 +90,15 @@
     "email": "{{INFORMATION_OFFICER_EMAIL}}"
   },
   "googleBusinessProfileUrl": "https://share.google/wE0WuScV4FoPMafHT",
+  "surgeReport": {
+    "$comment": "Owner to confirm the business offers insurance surge reports (issue #51). Rename src/pages/_surge-damage-reports.astro to publish.",
+    "feeZar": "{{SURGE_REPORT_FEE_ZAR}}",
+    "turnaround": "{{SURGE_REPORT_TURNAROUND e.g. within 2 working days of the visit}}"
+  },
+  "referral": {
+    "$comment": "Offer terms need a lawyer's check (CPA s38, POPIA) before /refer/ is published (issue #52). Rename src/pages/_refer.astro to publish.",
+    "friendRewardZar": "{{REFERRAL_FRIEND_REWARD_ZAR}}",
+    "referrerRewardZar": "{{REFERRAL_REFERRER_REWARD_ZAR}}"
+  },
   "sameAs": []
 }

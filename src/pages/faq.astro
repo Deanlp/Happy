@@ -1,14 +1,15 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import FAQ from "../components/FAQ.astro";
-import { business, telHref, whatsappHref } from "../lib/business";
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import Actions from "../components/taste/Actions.astro";
+import Faqs from "../components/taste/Faqs.astro";
+import { business } from "../lib/business";
 import { TOPIC_TITLES, getFaqs, plainText } from "../lib/faqs";
 
 const all = await getFaqs();
 const topics = Object.entries(TOPIC_TITLES)
   .map(([topic, title]) => ({ topic, title, entries: all.filter((e) => e.data.topic === topic) }))
   .filter((t) => t.entries.length > 0);
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -20,40 +21,43 @@ const jsonLd = {
 };
 ---
 
-<Layout
+<TasteLayout
   title={`Frequently asked questions | ${business.tradingName}`}
-  description="Answers about booking a repair, call-out fees, quotes, guarantees, manufacturer warranties and the areas we serve in Cape Town."
+  description={`Answers about booking a repair, call-out fees, quotes, guarantees, manufacturer warranties and the areas we serve in ${business.address.city}.`}
+  action="Book a repair"
+  actionHref="/book/"
+  moments={[]}
+  flow
 >
-  <section>
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Questions</span>
-        <h1>Frequently asked questions</h1>
-        <p class="lead">
-          Can't find your answer? <a href={telHref()}>Call us</a> or{" "}
-          <a href={whatsappHref()} target="_blank" rel="noopener">
-            send a WhatsApp message
-          </a>
-          .
-        </p>
-      </div>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <PageHead crumbs={[{ label: "Questions" }]} label="Questions" title="Frequently asked questions">
+    <Fragment slot="lead">Can't find your answer? Call us or send a WhatsApp message.</Fragment>
+    <Actions position="faq-hero" />
+    <ul class="pills" aria-label="Topics">
       {topics.map((t) => (
-        <>
-          <h2 id={t.topic} class="faq-topic">
+        <li>
+          <a class="pill" href={`#${t.topic}`}>
             {t.title}
-          </h2>
-          <FAQ entries={t.entries} schema={false} />
-        </>
+          </a>
+        </li>
       ))}
-    </div>
-  </section>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-</Layout>
+    </ul>
+  </PageHead>
 
-<style is:global>
-  .faq-topic {
-    max-width: 780px;
-    margin: 48px auto 0;
-    font-size: 1.4rem;
-  }
-</style>
+  {topics.map((t, i) => (
+    <section
+      class:list={["section", { "ground-surface": i % 2 === 0 }]}
+      id={t.topic}
+      aria-labelledby={`${t.topic}-h`}
+    >
+      <div class="wrap grid grid--top">
+        <div class="span-5 section-head">
+          <h2 id={`${t.topic}-h`}>{t.title}</h2>
+        </div>
+        <div class="span-6 start-7">
+          <Faqs entries={t.entries} schema={false} />
+        </div>
+      </div>
+    </section>
+  ))}
+</TasteLayout>

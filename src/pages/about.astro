@@ -1,0 +1,170 @@
+---
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import Actions from "../components/taste/Actions.astro";
+import { business, isPlaceholder, tradingAsLine } from "../lib/business";
+import { googleRating } from "../lib/reviews";
+import { FOCUS_REGIONS } from "../lib/areas";
+import smegLogo from "../assets/brand/smeg-logo.svg?url";
+
+const smegLabel = isPlaceholder(business.smeg.authLabel) ? "" : business.smeg.authLabel;
+const since = isPlaceholder(business.smeg.authorisedSince) ? "" : business.smeg.authorisedSince;
+const founded = isPlaceholder(business.foundedYear) ? "" : String(business.foundedYear);
+const regNo = isPlaceholder(business.registrationNumber) ? "" : business.registrationNumber;
+const techs = isPlaceholder(business.technicianCount) ? "" : String(business.technicianCount);
+const regions = FOCUS_REGIONS.map((r) => r.region);
+const gbp = isPlaceholder(business.googleBusinessProfileUrl)
+  ? ""
+  : business.googleBusinessProfileUrl;
+const facts = [
+  founded && { label: "Founded", value: founded },
+  smegLabel && { label: "Authorisation", value: smegLabel },
+  techs && { label: "Technicians", value: techs },
+  {
+    label: "Google rating",
+    value: `${googleRating.value} out of 5 (${googleRating.count} reviews)`,
+  },
+].filter((f): f is { label: string; value: string } => Boolean(f));
+---
+
+<TasteLayout
+  title={`About us | ${business.tradingName}`}
+  description={`Who we are: ${business.tradingName}, an appliance repair and care company in ${business.address.city}${founded ? `, founded in ${founded}` : ""}${smegLabel ? `, and a ${smegLabel}` : ""}.`}
+  action="Book a repair"
+  actionHref="/book/"
+  moments={[]}
+  flow
+>
+  <PageHead
+    crumbs={[{ label: "About us" }]}
+    label="About us"
+    title={`An appliance repair company for ${business.address.city} homes`}
+    photo={{
+      name: "hero-family-kitchen",
+      alt: "Dinner cooking on the hob in a warm family kitchen",
+    }}
+  >
+    <Fragment slot="lead">
+      {business.tradingName} repairs and looks after the appliances people rely on every day: ovens
+      and stoves, fridges and freezers, dishwashers, microwaves, washing machines and tumble dryers.
+      We come to your home, find the fault and quote before we do any work.
+    </Fragment>
+    <Actions position="about-hero" />
+  </PageHead>
+
+  <section class="section ground-surface" aria-labelledby="who-h">
+    <div class="wrap grid grid--top">
+      <div class="span-7 prose">
+        <h2 id="who-h">Who we are</h2>
+        <p>
+          {tradingAsLine()}
+          {founded && `, founded in ${founded}`}. We are a local company, not a national call
+          centre: the people who answer your call are the people who arrange your visit.
+        </p>
+        <p>
+          We work mainly in {regions.slice(0, -1).join(", ")} and {regions.at(-1)}, so we are close
+          by when an appliance stops. Most repairs are done in your home.
+        </p>
+        <h2>How we work</h2>
+        <ul>
+          <li>You know the call-out fee before you book.</li>
+          <li>We diagnose the fault and quote before any repair work starts.</li>
+          <li>
+            Every repair carries a guarantee on parts and labour of at least 3 months under the
+            Consumer Protection Act, or longer where we say so in writing.
+          </li>
+          <li>We tell you plainly when a repair isn't worth doing.</li>
+        </ul>
+      </div>
+      <aside class="span-4 start-9 card">
+        <h3>At a glance</h3>
+        <dl class="contact-list">
+          {facts.map((f) => (
+            <>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </>
+          ))}
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  {smegLabel && (
+    <section class="section" aria-labelledby="smeg-h">
+      <div class="wrap grid grid--top">
+        <div class="span-5 section-head">
+          {business.smeg.logoApproved && (
+            <img class="smeg-mark" src={smegLogo} alt="SMEG" width="128" height="26" />
+          )}
+          <h2 id="smeg-h">{smegLabel}</h2>
+        </div>
+        <div class="span-6 start-7 prose">
+          <p>
+            We are an independent company authorised by Smeg South Africa to service and repair SMEG
+            appliances{since && `, since ${since}`}. For a SMEG that is still under warranty, we log
+            the claim with SMEG for you and manage the repair. Out-of-warranty SMEG repairs are our
+            own work, under our own guarantee.
+          </p>
+          <p>We repair other brands too. Tell us the brand when you book.</p>
+          <a class="link" href="/smeg-authorised-service-agent/">
+            How SMEG warranty repairs work
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section ground-surface" aria-labelledby="company-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="company-h">Company details</h2>
+        <p>The details you need for an invoice, a claim or a supplier form.</p>
+      </div>
+      <dl class="contact-list span-6 start-7">
+        <dt>Registered name</dt>
+        <dd>{business.legalName}</dd>
+        <dt>Trading name</dt>
+        <dd>{business.tradingName}</dd>
+        {regNo && (
+          <>
+            <dt>Registration number</dt>
+            <dd>{regNo}</dd>
+          </>
+        )}
+        <dt>VAT</dt>
+        <dd>{business.vatNumber === "" ? "Not VAT-registered" : business.vatNumber}</dd>
+        <dt>Email</dt>
+        <dd>
+          <a class="link" href={`mailto:${business.email}`}>
+            {business.email}
+          </a>
+        </dd>
+        <dt>Phone</dt>
+        <dd>{business.phone.display}</dd>
+      </dl>
+    </div>
+  </section>
+
+  {gbp && (
+    <section class="section" aria-labelledby="say-h">
+      <div class="wrap grid grid--top">
+        <div class="span-7 section-head">
+          <h2 id="say-h">What customers say</h2>
+          <p>
+            {googleRating.value} out of 5 from {googleRating.count} Google reviews. Read them, good
+            and bad, before you book.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--secondary" href="/reviews/">
+              Read reviews
+            </a>
+            <a class="link" href={gbp} target="_blank" rel="noopener">
+              All reviews on Google
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+</TasteLayout>

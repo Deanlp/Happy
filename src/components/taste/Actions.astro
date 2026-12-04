@@ -1,0 +1,43 @@
+---
+/**
+ * The three ways in on a content page: the page's main action, WhatsApp and a call.
+ * The WhatsApp message carries the page's context (appliance, suburb).
+ */
+import { business, telHref, whatsappHref } from "../../lib/business";
+import { whatsappMessage } from "../../lib/cta";
+
+interface Props {
+  action?: string;
+  href?: string;
+  appliance?: string;
+  suburb?: string;
+  /** Where the buttons sit, for click tracking (#38). */
+  position?: string;
+}
+
+const {
+  action = "Book a repair",
+  href = "/book/",
+  appliance,
+  suburb,
+  position = "page",
+} = Astro.props;
+---
+
+<div class="btn-row" data-cta-position={position}>
+  <a class="btn btn--primary" href={href} data-cta="book">
+    {action}
+  </a>
+  <a
+    class="btn btn--secondary"
+    href={whatsappHref(whatsappMessage({ appliance, suburb }))}
+    target="_blank"
+    rel="noopener"
+    data-cta="whatsapp"
+  >
+    WhatsApp us
+  </a>
+  <a class="link" href={telHref()} data-cta="call">
+    Call {business.phone.display}
+  </a>
+</div>

@@ -1,0 +1,144 @@
+---
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import BookingForm from "../components/taste/BookingForm.astro";
+import { business, callOutFeeText, notVatRegistered, telHref, zar } from "../lib/business";
+import { carePlans } from "../lib/care";
+
+const fee = callOutFeeText();
+const plan = carePlans.find((p) => p.id === "landlord");
+const services = business.carePricing.services;
+const rates = [
+  { name: "Repair call-out and diagnosis", price: fee, note: "Repairs quoted before any work" },
+  {
+    name: "Oven deep clean",
+    price: `from ${zar(services.oven.fromZar)}`,
+    note: `About ${services.oven.time}`,
+  },
+  {
+    name: "Dishwasher service",
+    price: `from ${zar(services.dishwasher.fromZar)}`,
+    note: `About ${services.dishwasher.time}`,
+  },
+  {
+    name: "Washing machine care",
+    price: `from ${zar(services.washer.fromZar)}`,
+    note: `About ${services.washer.time}`,
+  },
+  {
+    name: "Tumble dryer safety clean",
+    price: `from ${zar(services.dryer.fromZar)}`,
+    note: `About ${services.dryer.time}`,
+  },
+  plan && {
+    name: "Landlord and Airbnb plan",
+    price: `from ${zar(plan.price.fromZar)} a year`,
+    note: plan.price.note ?? "",
+  },
+].filter((r): r is { name: string; price: string; note: string } => Boolean(r && r.price));
+const options = [
+  "Landlord and Airbnb plan",
+  "A repair at a rental",
+  "Deep cleans between guests or tenants",
+  "Something else",
+];
+---
+
+<TasteLayout
+  title={`Appliance repairs for landlords and Airbnb hosts | ${business.tradingName}`}
+  description={`Appliance repairs, deep cleans and a yearly care plan for landlords, letting agents and short-term rental hosts in ${business.address.city}.`}
+  action="Ask about the plan"
+  actionHref="#enquire"
+  moments={[]}
+  close={false}
+  flow
+>
+  <PageHead
+    crumbs={[{ label: "Landlords and hosts" }]}
+    label="Landlords, agents and hosts"
+    title="Appliance care for rentals and holiday lets"
+    photo={{ name: "dishwasher-clean", alt: "Clean glasses and plates beside an open dishwasher" }}
+  >
+    <Fragment slot="lead">
+      A broken fridge or oven between guests can cost you a booking and a review. We repair and
+      service the appliances in your rentals, and send you a photo report so you know what we found.
+    </Fragment>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#enquire">
+        Ask about the plan
+      </a>
+      <a class="link" href={telHref()}>
+        Call {business.phone.display}
+      </a>
+    </div>
+  </PageHead>
+
+  {plan && (
+    <section class="section ground-surface" aria-labelledby="plan-h">
+      <div class="wrap grid grid--top">
+        <div class="span-5 section-head">
+          <h2 id="plan-h">The {plan.name} plan</h2>
+          <p>
+            From {zar(plan.price.fromZar)} a year. {plan.price.note} Tell us how many properties and
+            appliances you look after, and we send you a quote.
+          </p>
+        </div>
+        <div class="span-6 start-7 card">
+          <h3>What it includes</h3>
+          <ul class="checks">
+            {plan.items.map((i) => (
+              <li>{i}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="rates-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="rates-h">Rates</h2>
+        <p>
+          Starting prices for one appliance.
+          {notVatRegistered() &&
+            ` ${business.tradingName} is not VAT-registered, so no VAT is added.`}
+        </p>
+      </div>
+      <ul class="rows span-6 start-7">
+        {rates.map((r) => (
+          <li>
+            <span class="rows__name">
+              {r.name}
+              {r.note && <small>{r.note}</small>}
+            </span>
+            <span class="rows__value">{r.price}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="enquire" aria-labelledby="enquire-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4 section-head">
+        <h2 id="enquire-h">Talk to us about your properties</h2>
+        <p>
+          Tell us how many properties you look after and where they are. We come back to you with a
+          quote and how you'd like to be invoiced.
+        </p>
+      </div>
+      <div class="span-7 start-6">
+        <BookingForm
+          button="Send the enquiry"
+          topic="service"
+          options={options}
+          intro="Hi, I look after rental properties and would like to talk about appliance care."
+          source="b2b-page"
+          idPrefix="b2b"
+          noteLabel="How many properties, and where"
+        />
+      </div>
+    </div>
+  </section>
+</TasteLayout>

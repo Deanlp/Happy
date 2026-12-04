@@ -1,62 +1,70 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import ContactCTAs from "../components/ContactCTAs.astro";
-import Reviews from "../components/Reviews.astro";
-import { business } from "../lib/business";
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import ReviewCards from "../components/taste/ReviewCards.astro";
+import { business, isPlaceholder } from "../lib/business";
 import { getReviews, googleRating } from "../lib/reviews";
 
 const reviews = getReviews();
-const title = `Customer Reviews | ${business.tradingName}`;
-const description = `Google reviews of ${business.tradingName}, appliance repairs in Cape Town: ${googleRating.value} out of 5 from ${googleRating.count} reviews.`;
+const gbp = isPlaceholder(business.googleBusinessProfileUrl)
+  ? ""
+  : business.googleBusinessProfileUrl;
+const asOf = new Date(googleRating.asOf).toLocaleDateString("en-ZA", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+const title = `Customer reviews | ${business.tradingName}`;
+const description = `Google reviews of ${business.tradingName}, appliance repairs in ${business.address.city}: ${googleRating.value} out of 5 from ${googleRating.count} reviews.`;
 ---
 
-<Layout title={title} description={description}>
-  <section class="page-hero">
-    <div class="wrap">
-      <nav aria-label="Breadcrumb" class="crumbs">
-        <a href="/">Home</a> / Reviews
-      </nav>
-      <span class="eyebrow">Reviews</span>
-      <h1>What customers say</h1>
-      <p class="lead">
-        These are real Google reviews, quoted word for word. You can read every review, good and
-        bad, on our Google profile.
-      </p>
-    </div>
-  </section>
-
-  <section class="soft">
-    <div class="wrap">
-      <Reviews reviews={reviews} />
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap center">
-      <h2 class="page-h2">Had a repair or service with us?</h2>
-      <p class="lead">
-        We'd value an honest review on Google. It helps other Capetonians find a repairer they can
-        trust.
-      </p>
-      <p>
-        <a
-          class="btn btn-primary"
-          href={business.googleBusinessProfileUrl}
-          target="_blank"
-          rel="noopener"
-        >
-          Review us on Google
+<TasteLayout
+  title={title}
+  description={description}
+  action="Book a repair"
+  actionHref="/book/"
+  moments={[]}
+  flow
+>
+  <PageHead crumbs={[{ label: "Reviews" }]} label="Reviews" title="What customers say">
+    <Fragment slot="lead">
+      Real Google reviews, quoted word for word. You can read every review, good and bad, on our
+      Google profile.
+    </Fragment>
+    <p class="t-small muted">
+      {googleRating.value} out of 5 from {googleRating.count} Google reviews, as of {asOf}.
+    </p>
+    {gbp && (
+      <div class="btn-row">
+        <a class="btn btn--secondary" href={gbp} target="_blank" rel="noopener">
+          Read all reviews on Google
         </a>
-      </p>
+      </div>
+    )}
+  </PageHead>
+
+  <section class="section ground-surface" aria-label="Reviews">
+    <div class="wrap">
+      <ReviewCards reviews={reviews} span={6} />
     </div>
   </section>
 
-  <section class="soft">
-    <div class="wrap center">
-      <h2 class="page-h2">Book a repair or service</h2>
-      <div class="center-ctas">
-        <ContactCTAs variant="inline" pageType="reviews" position="reviews-footer" />
+  {gbp && (
+    <section class="section" aria-labelledby="leave-h">
+      <div class="wrap grid grid--top">
+        <div class="span-6 section-head">
+          <h2 id="leave-h">Had a repair or service with us?</h2>
+          <p>
+            We'd value an honest review on Google. It helps other people in {business.address.city}
+            find a repairer they can trust.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={gbp} target="_blank" rel="noopener">
+              Review us on Google
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-</Layout>
+    </section>
+  )}
+</TasteLayout>

@@ -1,7 +1,8 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import ContactCTAs from "../components/ContactCTAs.astro";
-import FAQ from "../components/FAQ.astro";
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import Actions from "../components/taste/Actions.astro";
+import Faqs from "../components/taste/Faqs.astro";
 import { business, isPlaceholder } from "../lib/business";
 import { getFaqs } from "../lib/faqs";
 
@@ -9,36 +10,39 @@ import { getFaqs } from "../lib/faqs";
 const months = Number(business.guaranteeMonths);
 const longer = !isPlaceholder(business.guaranteeMonths) && Number.isFinite(months) && months > 3;
 const faqs = await getFaqs({ topic: "warranty" });
-const title = `Repair Guarantee & Warranties | ${business.tradingName}`;
+const title = `Repair guarantee and warranties | ${business.tradingName}`;
 const description =
   "What our repair guarantee covers, how to claim, and how it fits with SMEG's manufacturer warranty and your rights under the Consumer Protection Act.";
 ---
 
-<Layout title={title} description={description}>
-  <section class="page-hero">
-    <div class="wrap">
-      <nav aria-label="Breadcrumb" class="crumbs">
-        <a href="/">Home</a> / Guarantee
-      </nav>
-      <span class="eyebrow">Guarantee and warranty</span>
-      <h1>Our repair guarantee</h1>
-      <p class="lead">
-        Every repair carries a guarantee on parts and labour of at least 3 months under the Consumer
-        Protection Act, or longer where we say so in writing.
-        {longer && ` Our standard guarantee is ${months} months, and your invoice states it.`}
-      </p>
-    </div>
-  </section>
+<TasteLayout
+  title={title}
+  description={description}
+  action="Book a repair"
+  actionHref="/book/"
+  moments={[]}
+  flow
+>
+  <PageHead
+    crumbs={[{ label: "Guarantee" }]}
+    label="Guarantee and warranty"
+    title="Our repair guarantee"
+  >
+    <Fragment slot="lead">
+      Every repair carries a guarantee on parts and labour of at least 3 months under the Consumer
+      Protection Act, or longer where we say so in writing.
+      {longer && ` Our standard guarantee is ${months} months, and your invoice states it.`}
+    </Fragment>
+  </PageHead>
 
-  <section class="soft">
-    <div class="wrap page-grid">
-      <div class="prose">
-        <h2>What it covers</h2>
+  <section class="section ground-surface" aria-labelledby="covers-h">
+    <div class="wrap grid grid--top">
+      <div class="span-7 prose">
+        <h2 id="covers-h">What it covers</h2>
         <p>
           The parts we fitted and the work we did on that repair. If the same fault comes back
           within the guarantee period, contact us and we will come back and put it right.
         </p>
-
         <h2>What it doesn't cover</h2>
         <ul>
           <li>A different fault, unrelated to the repair we did.</li>
@@ -48,7 +52,6 @@ const description =
           If we think a new problem falls outside the guarantee, we will explain why before any work
           is done, and quote for it separately.
         </p>
-
         <h2>How to claim</h2>
         <p>
           Call or WhatsApp us with your invoice number and tell us what the appliance is doing. We
@@ -56,27 +59,27 @@ const description =
           need to see the repair we did.
         </p>
       </div>
-      <aside>
-        <div class="side-card">
-          <h2>Have these ready</h2>
-          <ul>
-            <li>Your invoice or invoice number</li>
-            <li>The appliance's model and serial number</li>
-            <li>What the fault looks or sounds like</li>
-          </ul>
-        </div>
+      <aside class="span-4 start-9 card">
+        <h3>Have these ready</h3>
+        <ul class="checks">
+          <li>Your invoice or invoice number</li>
+          <li>The appliance's model and serial number</li>
+          <li>What the fault looks or sounds like</li>
+        </ul>
       </aside>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2 class="page-h2">Three kinds of cover, explained</h2>
+  <section class="section" aria-labelledby="cover-h">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="cover-h">Three kinds of cover, explained</h2>
+      </div>
       <div class="table-scroll">
         <table class="compare">
           <thead>
             <tr>
-              <th scope="col"></th>
+              <td></td>
               <th scope="col">SMEG manufacturer's warranty</th>
               <th scope="col">Our repair guarantee</th>
               <th scope="col">Your Consumer Protection Act rights</th>
@@ -109,7 +112,7 @@ const description =
           </tbody>
         </table>
       </div>
-      <p class="page-note">
+      <p class="note">
         Nothing on this page limits your rights under the Consumer Protection Act. Out-of-warranty
         repairs are our own work under our own guarantee, not SMEG warranty work. More on SMEG
         warranty claims on our{" "}
@@ -119,21 +122,17 @@ const description =
   </section>
 
   {faqs.length > 0 && (
-    <section class="soft">
-      <div class="wrap">
-        <h2 class="page-h2">Questions about guarantees and warranties</h2>
-        <FAQ entries={faqs} />
+    <section class="section ground-surface" aria-labelledby="faq-h">
+      <div class="wrap grid grid--top">
+        <div class="span-5 section-head">
+          <h2 id="faq-h">Questions about guarantees and warranties</h2>
+          <p>Something not right after a repair? Get in touch and we'll arrange a visit.</p>
+          <Actions action="Contact us" href="#contact" position="guarantee-faq" />
+        </div>
+        <div class="span-6 start-7">
+          <Faqs entries={faqs} />
+        </div>
       </div>
     </section>
   )}
-
-  <section>
-    <div class="wrap center">
-      <h2 class="page-h2">Something not right after a repair?</h2>
-      <p class="lead">Get in touch and we'll arrange a visit.</p>
-      <div class="center-ctas">
-        <ContactCTAs variant="inline" pageType="guarantee" position="guarantee-footer" />
-      </div>
-    </div>
-  </section>
-</Layout>
+</TasteLayout>

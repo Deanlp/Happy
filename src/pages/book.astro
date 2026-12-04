@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import BookingForm from "../components/taste/BookingForm.astro";
+import { business, callOutFeeText, hoursText, telHref, whatsappHref } from "../lib/business";
+
+const appliances = (await getCollection("appliances", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((a) => a.data.applianceName);
+const options = [...appliances, "Appliance care or deep clean", "Something else"];
+const fee = callOutFeeText();
+---
+
+<TasteLayout
+  title={`Book an appliance repair | ${business.tradingName}`}
+  description={`Book an appliance repair or service in ${business.address.city}. Tell us the appliance, the brand and your suburb, and we confirm a time with you.`}
+  action="Book a repair"
+  actionHref="#booking"
+  moments={[]}
+  close={false}
+  flow
+>
+  <PageHead crumbs={[{ label: "Book a repair" }]} label="Bookings" title="Book a repair or service">
+    <Fragment slot="lead">
+      Tell us the appliance, the brand and your suburb, and we confirm a time with you.
+      {fee && ` The call-out fee is ${fee}, and we quote before any repair work starts.`}
+    </Fragment>
+  </PageHead>
+
+  <section class="section ground-surface" id="booking" aria-labelledby="booking-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4 stack-6">
+        <h2 id="booking-h">Your details</h2>
+        <dl class="contact-list">
+          <dt>Phone</dt>
+          <dd>
+            <a class="link" href={telHref()}>
+              {business.phone.display}
+            </a>
+          </dd>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a class="link" href={whatsappHref()} target="_blank" rel="noopener">
+              Message us on WhatsApp
+            </a>
+          </dd>
+          <dt>Hours</dt>
+          <dd>{hoursText()}</dd>
+        </dl>
+      </div>
+      <div class="span-7 start-6">
+        <BookingForm
+          button="Send the booking"
+          topic="appliance"
+          options={options}
+          intro="Hi, I'd like to book a repair."
+          source="book-page"
+        />
+      </div>
+    </div>
+  </section>
+</TasteLayout>
+
+<script is:inline>
+  // Pre-selects the appliance when a service page links here with ?appliance=...
+  (() => {
+    const want = new URLSearchParams(location.search).get("appliance");
+    const select = document.querySelector('#booking select[name="appliance"]');
+    if (!want || !select) return;
+    const match = [...select.options].find((o) => o.text.toLowerCase() === want.toLowerCase());
+    if (match) match.selected = true;
+  })();
+</script>

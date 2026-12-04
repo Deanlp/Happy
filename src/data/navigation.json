@@ -52,7 +52,7 @@
     {
       "label": "Privacy policy",
       "href": "/privacy/",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "Terms",

@@ -1,8 +1,8 @@
 ---
-import "../styles/landing.css";
-import Layout from "../layouts/Layout.astro";
-import ContactCTAs from "../components/ContactCTAs.astro";
-import FAQ from "../components/FAQ.astro";
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import Actions from "../components/taste/Actions.astro";
+import Faqs from "../components/taste/Faqs.astro";
 import { business } from "../lib/business";
 import { getFaqs } from "../lib/faqs";
 
@@ -11,29 +11,31 @@ const faqs = (await getFaqs({ topic: "pricing" })).filter((f) =>
 );
 ---
 
-<Layout
+<TasteLayout
   title={`Repair or replace your appliance? | ${business.tradingName}`}
   description="Not sure whether to repair or replace? We look at the age and the fault and tell you plainly."
+  action="Book a repair"
+  actionHref="/book/"
+  moments={[]}
+  flow
 >
-  <section class="lp-hero">
-    <div class="wrap">
-      <nav aria-label="Breadcrumb" class="lp-crumbs">
-        <a href="/">Home</a> / Repair or replace
-      </nav>
-      <span class="eyebrow">An honest answer</span>
-      <h1>Repair or replace?</h1>
-      <p class="lead">
-        We look at the age of the appliance and the fault, and tell you plainly whether a repair
-        makes sense. There is no pressure to replace.
-      </p>
-      <ContactCTAs variant="hero" pageType="guide" position="guide-hero" />
-    </div>
-  </section>
+  <PageHead
+    crumbs={[{ label: "Repair or replace" }]}
+    label="An honest answer"
+    title="Repair or replace?"
+    photo={{ name: "fridge-stocked", alt: "Neatly stocked fridge filled with fresh food" }}
+  >
+    <Fragment slot="lead">
+      We look at the age of the appliance and the fault, and tell you plainly whether a repair makes
+      sense. There is no pressure to replace.
+    </Fragment>
+    <Actions position="guide-hero" />
+  </PageHead>
 
-  <section>
-    <div class="wrap lp-grid">
-      <div class="lp-copy">
-        <h2 class="lp-h2">What we look at</h2>
+  <section class="section ground-surface" aria-labelledby="look-h">
+    <div class="wrap grid grid--top">
+      <div class="span-7 prose">
+        <h2 id="look-h">What we look at</h2>
         <ul>
           <li>How old the appliance is.</li>
           <li>What the fault is, and whether it has happened before.</li>
@@ -45,34 +47,29 @@ const faqs = (await getFaqs({ topic: "pricing" })).filter((f) =>
           repair it, we say so.
         </p>
       </div>
-      <aside>
-        <div class="lp-card">
-          <h2>What to send us</h2>
-          <ul>
-            <li>The appliance and brand</li>
-            <li>What it is doing</li>
-            <li>About how old it is</li>
-            <li>Your suburb</li>
-          </ul>
-        </div>
+      <aside class="span-4 start-9 card">
+        <h3>What to send us</h3>
+        <ul class="checks">
+          <li>The appliance and brand</li>
+          <li>What it is doing</li>
+          <li>About how old it is</li>
+          <li>Your suburb</li>
+        </ul>
       </aside>
     </div>
   </section>
 
   {faqs.length > 0 && (
-    <section class="soft">
-      <div class="wrap">
-        <FAQ entries={faqs} />
+    <section class="section" aria-labelledby="faq-h">
+      <div class="wrap grid grid--top">
+        <div class="span-5 section-head">
+          <h2 id="faq-h">Not sure? Ask us.</h2>
+          <p>Call {business.phone.display} or send us a WhatsApp.</p>
+        </div>
+        <div class="span-6 start-7">
+          <Faqs entries={faqs} />
+        </div>
       </div>
     </section>
   )}
-
-  <section>
-    <div class="wrap center">
-      <h2 class="lp-h2">Not sure? Ask us.</h2>
-      <div class="lp-center-ctas">
-        <ContactCTAs variant="inline" pageType="guide" position="guide-footer" />
-      </div>
-    </div>
-  </section>
-</Layout>
+</TasteLayout>

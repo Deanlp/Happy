@@ -1,0 +1,71 @@
+---
+/**
+ * The top of a content page on the taste shell: breadcrumbs, a label, the h1, a lead line, the
+ * page's actions and, when given, a photograph beside the words. Emits BreadcrumbList JSON-LD.
+ */
+import TImg from "./TImg.astro";
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs: Crumb[];
+  label?: string;
+  title: string;
+  /** A photo in src/assets/lifestyle/ (recorded in photos.json). */
+  photo?: { name: string; alt: string };
+}
+
+const { crumbs, label, title, photo } = Astro.props;
+const all: Crumb[] = [{ label: "Home", href: "/" }, ...crumbs];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: all.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}),
+  })),
+};
+---
+
+<section class="section page-head" aria-labelledby="page-h">
+  <div class="wrap grid grid--top">
+    <div class:list={["page-head__text", photo ? "span-7" : "span-9"]}>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {all.map((c, i) => (
+          <>
+            {c.href && i < all.length - 1 ? (
+              <a href={c.href}>{c.label}</a>
+            ) : (
+              <span aria-current="page">{c.label}</span>
+            )}
+            {i < all.length - 1 && <span aria-hidden="true">/</span>}
+          </>
+        ))}
+      </nav>
+      <slot name="before" />
+      {label && <p class="t-label">{label}</p>}
+      <h1 id="page-h">{title}</h1>
+      <div class="t-lead">
+        <slot name="lead" />
+      </div>
+      <slot />
+    </div>
+    {photo && (
+      <figure class="page-head__photo span-5 start-8">
+        <TImg
+          name={photo.name}
+          alt={photo.alt}
+          subject="kitchen"
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          eager
+        />
+      </figure>
+    )}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>

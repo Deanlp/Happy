@@ -1,6 +1,7 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import ContactCTAs from "../../components/ContactCTAs.astro";
+import TasteLayout from "../../components/taste/TasteLayout.astro";
+import PageHead from "../../components/taste/PageHead.astro";
+import Actions from "../../components/taste/Actions.astro";
 import { business } from "../../lib/business";
 import {
   ALSO_COVERED,
@@ -18,96 +19,72 @@ const regions = FOCUS_REGIONS.map((r) => ({
 })).filter((r) => r.suburbs.length > 0);
 ---
 
-<Layout
-  title={`Areas we serve in Cape Town | ${business.tradingName}`}
+<TasteLayout
+  title={`Areas we serve in ${business.address.city} | ${business.tradingName}`}
   description="Appliance repairs, servicing and deep cleaning on the Atlantic Seaboard, in Constantia and around, and across the Southern Suburbs."
+  action="Book a repair"
+  actionHref="/book/"
+  moments={[]}
+  flow
 >
-  <section class="area-hero">
-    <div class="wrap">
-      <span class="eyebrow">Where we work</span>
-      <h1>Areas we serve</h1>
-      <p class="lead">
-        We concentrate on the Atlantic Seaboard, Constantia and its neighbours, and the Southern
-        Suburbs, so we are close by when you need us.
-      </p>
-    </div>
-  </section>
+  <PageHead
+    crumbs={[{ label: "Areas we serve" }]}
+    label="Where we work"
+    title="Areas we serve"
+    photo={{
+      name: "ha-kitchen",
+      alt: "A sunlit family kitchen with a gas range, a wall microwave and a double-door fridge",
+    }}
+  >
+    <Fragment slot="lead">
+      We concentrate on the Atlantic Seaboard, Constantia and its neighbours, and the Southern
+      Suburbs, so we are close by when you need us.
+    </Fragment>
+    <ul class="pills" aria-label="Regions">
+      {regions.map((r) => (
+        <li>
+          <a class="pill" href={`#${r.slug}`}>
+            {r.region}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </PageHead>
 
-  {regions.map((r) => (
-    <section id={r.slug} class={r.slug === "constantia" ? "soft" : undefined}>
-      <div class="wrap">
-        <h2 class="area-h2">{r.region}</h2>
-        <p class="lead area-intro">{r.intro}</p>
-        <ul class="area-cards">
+  {regions.map((r, i) => (
+    <section
+      class:list={["section", { "ground-surface": i % 2 === 0 }]}
+      id={r.slug}
+      aria-labelledby={`${r.slug}-h`}
+    >
+      <div class="wrap stack-6">
+        <div class="section-head">
+          <h2 id={`${r.slug}-h`}>{r.region}</h2>
+          <p>{r.intro}</p>
+        </div>
+        <div class="grid">
           {r.suburbs.map((s) => {
             const jobs = showJobs(s);
             return (
-              <li>
-                <a href={suburbPath(s)} class="area-link">
-                  <strong>{s.data.name}</strong>
-                  <span>{s.data.summary}</span>
-                  {jobs !== null && <em>{jobs} jobs completed since 2023</em>}
-                </a>
-              </li>
+              <a class="card span-3" href={suburbPath(s)}>
+                <h3>{s.data.name}</h3>
+                <p>{s.data.summary}</p>
+                {jobs !== null && <p class="t-small muted">{jobs} jobs completed since 2023</p>}
+              </a>
             );
           })}
-        </ul>
+        </div>
       </div>
     </section>
   ))}
 
-  <section>
-    <div class="wrap">
-      <h2 class="area-h2">Also covered</h2>
-      <p class="lead area-intro">
-        {ALSO_COVERED.join(", ")}. Don't see your suburb? Ask us when you book.
-      </p>
-      <ContactCTAs variant="inline" pageType="areas" position="areas-footer" />
+  <section class="section" aria-labelledby="also-h">
+    <div class="wrap grid grid--top">
+      <div class="span-7 section-head">
+        <h2 id="also-h">Also covered</h2>
+        <p>{ALSO_COVERED.join(", ")}. Don't see your suburb? Ask us when you book.</p>
+        <Actions position="areas-footer" />
+      </div>
     </div>
   </section>
-</Layout>
-
-<style is:global>
-  .area-intro {
-    max-width: 62ch;
-    margin: 0 0 24px;
-  }
-  .area-cards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .area-link {
-    display: grid;
-    gap: 6px;
-    height: 100%;
-    padding: 20px 22px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    color: var(--ink);
-    text-decoration: none;
-    transition: border-color 0.15s ease;
-  }
-  .area-link:hover,
-  .area-link:focus-visible {
-    border-color: var(--brand);
-  }
-  .area-link strong {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-  }
-  .area-link span {
-    color: var(--muted);
-    font-size: var(--text-sm);
-  }
-  .area-link em {
-    font-style: normal;
-    font-size: var(--text-sm);
-    color: var(--brand);
-    font-weight: 600;
-  }
-</style>
+</TasteLayout>

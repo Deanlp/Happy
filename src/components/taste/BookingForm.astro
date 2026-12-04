@@ -4,6 +4,7 @@
  * below opens WhatsApp with the details filled in. Without scripts the form falls back to email.
  */
 import { business, whatsappNumber } from "../../lib/business";
+import { CONSENT_VERSION, marketingConsent, privacyConsent } from "../../lib/consent";
 
 interface Props {
   /** The submit button: not the main action's words, which the phone bar carries. */
@@ -13,9 +14,27 @@ interface Props {
   options: string[];
   /** First line of the WhatsApp message. */
   intro: string;
+  /** Where the lead came from, sent with it (e.g. "b2b-page"). */
+  source?: string;
+  /** Option chosen when the form loads. */
+  selected?: string;
+  /** Prefix for field ids, when a page has more than one form. */
+  idPrefix?: string;
+  /** Label of the free-text box. */
+  noteLabel?: string;
 }
 
-const { button, topic, options, intro } = Astro.props;
+const {
+  button,
+  topic,
+  options,
+  intro,
+  source = "website",
+  selected,
+  idPrefix = "f",
+  noteLabel = "What's wrong, and the brand",
+} = Astro.props;
+const id = (name: string) => `${idPrefix}-${name}`;
 const label = topic === "appliance" ? "Appliance" : "Service";
 ---
 
@@ -30,64 +49,100 @@ const label = topic === "appliance" ? "Appliance" : "Service";
   novalidate
 >
   <div class="field">
-    <label for="f-name">Name</label>
+    <label for={id("name")}>Name</label>
     <input
-      id="f-name"
+      id={id("name")}
       name="name"
       type="text"
       autocomplete="name"
       required
-      aria-describedby="f-name-err"
+      aria-describedby={id("name-err")}
     />
-    <p class="field__error" id="f-name-err" hidden>
+    <p class="field__error" id={id("name-err")} hidden>
       Write your name.
     </p>
   </div>
   <div class="field">
-    <label for="f-phone">Phone</label>
+    <label for={id("phone")}>Phone</label>
     <input
-      id="f-phone"
+      id={id("phone")}
       name="phone"
       type="tel"
       autocomplete="tel"
       inputmode="tel"
       required
-      aria-describedby="f-phone-err"
+      aria-describedby={id("phone-err")}
     />
-    <p class="field__error" id="f-phone-err" hidden>
+    <p class="field__error" id={id("phone-err")} hidden>
       Write a number we can call you on.
     </p>
   </div>
   <div class="field">
-    <label for="f-suburb">Suburb</label>
+    <label for={id("suburb")}>Suburb</label>
     <input
-      id="f-suburb"
+      id={id("suburb")}
       name="suburb"
       type="text"
       autocomplete="address-level3"
       required
-      aria-describedby="f-suburb-err"
+      aria-describedby={id("suburb-err")}
     />
-    <p class="field__error" id="f-suburb-err" hidden>
+    <p class="field__error" id={id("suburb-err")} hidden>
       Write your suburb, so we know we can get to you.
     </p>
   </div>
   <div class="field">
-    <label for="f-topic">{label}</label>
-    <select id="f-topic" name={topic} required aria-describedby="f-topic-err">
+    <label for={id("topic")}>{label}</label>
+    <select id={id("topic")} name={topic} required aria-describedby={id("topic-err")}>
       <option value="">Choose one</option>
       {options.map((o) => (
-        <option>{o}</option>
+        <option selected={o === selected}>{o}</option>
       ))}
     </select>
-    <p class="field__error" id="f-topic-err" hidden>
+    <p class="field__error" id={id("topic-err")} hidden>
       Choose one from the list.
     </p>
   </div>
   <div class="field field--full">
-    <label for="f-note">What's wrong, and the brand</label>
-    <textarea id="f-note" name="note" rows="3"></textarea>
+    <label for={id("note")}>{noteLabel}</label>
+    <textarea id={id("note")} name="note" rows="3"></textarea>
   </div>
+  <input type="hidden" name="source" value={source} />
+  <input type="hidden" name="consent_version" value={CONSENT_VERSION} />
+  <div class="field field--full field--check">
+    <label class="check">
+      <input
+        type="checkbox"
+        name="privacy_consent"
+        required
+        data-consent="privacy"
+        aria-describedby={id("privacy-err")}
+      />
+      <span>
+        {privacyConsent.before}{" "}
+        <a class="link-inline" href="/privacy/" target="_blank" rel="noopener">
+          {privacyConsent.link}
+        </a>{" "}
+        {privacyConsent.after}
+      </span>
+    </label>
+    <p class="field__error" id={id("privacy-err")} hidden>
+      {privacyConsent.error}
+    </p>
+  </div>
+  <fieldset class="field field--full field--check consent">
+    <legend>{marketingConsent.legend}</legend>
+    <p class="consent__text">{marketingConsent.text}</p>
+    <div class="consent__channels">
+      {marketingConsent.channels.map((c) => (
+        <label class="check">
+          <input type="checkbox" name="marketing_consent" value={c} data-consent="marketing" />
+          <span>{c}</span>
+        </label>
+      ))}
+    </div>
+    <p class="consent__text">{marketingConsent.optOut}</p>
+  </fieldset>
   <div class="btn-row">
     <button class="btn btn--primary" type="submit">
       {button}
@@ -105,10 +160,24 @@ const label = topic === "appliance" ? "Appliance" : "Service";
       e.preventDefault();
       const lines = [form.dataset.intro];
       for (const el of form.elements) {
-        if (!el.name || !el.value.trim()) continue;
+        if (!el.name || el.type === "checkbox" || el.type === "hidden" || !el.value.trim())
+          continue;
         const name = form.querySelector(`label[for="${el.id}"]`)?.textContent ?? el.name;
         lines.push(`${name}: ${el.value.trim()}`);
       }
+      // POPIA: record what was agreed, to which wording version, and when.
+      const at = new Date().toISOString();
+      const version = form.elements.consent_version?.value ?? "";
+      const source = form.elements.source?.value ?? "";
+      const channels = [...form.querySelectorAll('[data-consent="marketing"]:checked')].map(
+        (c) => c.value,
+      );
+      lines.push("");
+      lines.push(`Privacy notice agreed: yes (wording ${version}, ${at})`);
+      lines.push(
+        `Reminders and offers: ${channels.length ? `yes, by ${channels.join(", ")} (wording ${version}, ${at})` : "no"}`,
+      );
+      if (source) lines.push(`Source: ${source}`);
       window.open(
         `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`,
         "_blank",
@@ -117,3 +186,53 @@ const label = topic === "appliance" ? "Appliance" : "Service";
     });
   });
 </script>
+
+<style>
+  .field--check {
+    font-weight: 400;
+  }
+  fieldset.consent {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .consent legend {
+    padding: 0;
+    margin-bottom: var(--s-2);
+    font-weight: 500;
+  }
+  .consent__text {
+    color: var(--muted);
+  }
+  .consent__channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+  }
+  .check {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: var(--s-3);
+    align-items: start;
+    min-height: 44px;
+    padding-block: var(--s-2);
+    cursor: pointer;
+  }
+  .field .check input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--action);
+  }
+  .check input[aria-invalid="true"] {
+    outline: 2px solid var(--error);
+    outline-offset: 2px;
+  }
+  .link-inline {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

@@ -6,6 +6,7 @@ import TasteLayout from "../components/taste/TasteLayout.astro";
 import TImg from "../components/taste/TImg.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
 import { business, callOutFeeText, whatsappHref, zar } from "../lib/business";
+import { carePlans } from "../lib/care";
 
 const ACTION = "Book a service";
 const fee = callOutFeeText();
@@ -58,42 +59,7 @@ const pick = (...titles: string[]) => services.filter((s) => titles.includes(s.t
 const kitchen = pick("Oven deep clean", "Dishwasher service");
 const laundry = pick("Washing machine care", "Tumble dryer safety clean");
 
-const plans = [
-  {
-    name: "Essentials",
-    blurb: "For smaller homes and flats.",
-    items: ["1 visit a year", "Up to 2 appliances", "Health report", "10% off repairs"],
-    price: care.plans.essentials,
-    featured: false,
-  },
-  {
-    name: "Family Home",
-    blurb: "The full kitchen and laundry.",
-    items: [
-      "2 visits a year",
-      "Up to 5 appliances",
-      "Health report and reminders",
-      "15% off repairs",
-      "Priority booking",
-    ],
-    price: care.plans.family,
-    featured: true,
-  },
-  {
-    name: "Landlord and Airbnb",
-    blurb: "For rentals and holiday lets.",
-    items: [
-      "Visits between guests or tenants",
-      "Several properties",
-      "Photo report for your records",
-      "Priority repair call-outs",
-      "Repair discount",
-      "Priced on portfolio size",
-    ],
-    price: care.plans.landlord,
-    featured: false,
-  },
-];
+const plans = carePlans;
 
 const faqs = [
   {

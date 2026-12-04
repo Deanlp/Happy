@@ -7,9 +7,19 @@
  * rhythm space; buttons solid; mark: the client's logo. Palette from the logo's green on a warm
  * off-white, one face (Hanken Grotesk). Moments: photo-chapters, word-highlight.
  */
-import { business, mailHref, telHref, whatsappHref, hoursText, zar } from "../../lib/business";
+import {
+  business,
+  hoursText,
+  isPlaceholder,
+  mailHref,
+  telHref,
+  tradingAsLine,
+  whatsappHref,
+  zar,
+} from "../../lib/business";
 import { CARE } from "../sites/happyappliances/site";
 import { sources } from "./images";
+import "./flow.css";
 
 interface Props {
   title: string;
@@ -26,6 +36,10 @@ interface Props {
   hero?: { name: string; sizes: string };
   /** Show the closing call to action above the footer links. Off on pages that end with the booking form. */
   close?: boolean;
+  /** Content pages (services, legal, guides): sections take the height of their content, not a screen. */
+  flow?: boolean;
+  /** Adds <meta name="robots" content="noindex">. */
+  noindex?: boolean;
 }
 
 const {
@@ -37,6 +51,8 @@ const {
   ogImage = "/og-default.png",
   hero,
   close = true,
+  flow = false,
+  noindex = false,
 } = Astro.props;
 const heroImg = hero ? await sources(hero.name) : undefined;
 const menuImg = await sources("ha-hero-3");
@@ -44,6 +60,7 @@ const careFrom = zar(
   Math.min(...Object.values(business.carePricing.services).map((s) => s.fromZar)),
 );
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const regNo = isPlaceholder(business.registrationNumber) ? "" : business.registrationNumber;
 const ogUrl = new URL(ogImage, Astro.site);
 const path = Astro.url.pathname;
 const onHome = path === "/";
@@ -58,6 +75,7 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="site-kind" content="other" />
     <meta name="page-type" content="service" />
     <link rel="canonical" href={canonical} />
@@ -316,6 +334,9 @@ const year = new Date().getFullYear();
                   <a href="/reviews/">
                     Reviews<span>What customers say on Google</span>
                   </a>
+                  <a href="/about/">
+                    About us<span>Who we are and our company details</span>
+                  </a>
                 </div>
                 <a class="menu-card span-3 start-10" href={CARE}>
                   <div class="panel">
@@ -375,7 +396,7 @@ const year = new Date().getFullYear();
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" class:list={[{ flow }]}>
       <slot />
     </main>
 
@@ -423,7 +444,7 @@ const year = new Date().getFullYear();
               <h3>Repairs</h3>
               <ul>
                 <li>
-                  <a href={home("#repairs")}>Appliances</a>
+                  <a href="/book/">Book a repair</a>
                 </li>
                 <li>
                   <a href={home("#how")}>How it works</a>
@@ -454,6 +475,12 @@ const year = new Date().getFullYear();
                 <li>
                   <a href={`${CARE}#plans`}>Care plans</a>
                 </li>
+                <li>
+                  <a href="/landlords-and-hosts/">Landlords and hosts</a>
+                </li>
+                <li>
+                  <a href="/about/">About us</a>
+                </li>
               </ul>
             </div>
             <div class="span-4 footer__col">
@@ -476,9 +503,12 @@ const year = new Date().getFullYear();
           <div class="footer__legal">
             <span>
               &copy; {year} {business.legalName}
+              {regNo && ` (registration number ${regNo})`}. {tradingAsLine()}.
             </span>
+            <a href="/privacy/">Privacy notice</a>
             <span class="credits">
-              Most photographs on this site are AI-generated and for illustration only
+              Most photographs on this site are AI-generated. They are not photos of our customers
+              or staff.
             </span>
           </div>
         </div>

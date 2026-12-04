@@ -1,0 +1,47 @@
+---
+/**
+ * Real Google reviews from src/data/reviews.json, word for word, as taste-kit cards.
+ * No review stars in structured data: Google treats self-served review markup as ineligible.
+ */
+import { reviewMonth, type Review } from "../../lib/reviews";
+
+interface Props {
+  reviews: Review[];
+  /** Columns each card spans on a 12-column grid. */
+  span?: 4 | 6;
+}
+
+const { reviews, span = 4 } = Astro.props;
+---
+
+<div class="grid">
+  {reviews.map((r) => (
+    <figure class:list={["card review", `span-${span}`]}>
+      <blockquote>
+        <p>{r.text}</p>
+      </blockquote>
+      <figcaption class="t-small muted">
+        {r.name}, {reviewMonth(r.date)}, {r.rating} out of 5{" "}
+        <a href={r.sourceUrl} target="_blank" rel="noopener">
+          on Google
+        </a>
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .review {
+    margin: 0;
+    justify-content: space-between;
+    gap: var(--s-5);
+  }
+  .review blockquote {
+    margin: 0;
+  }
+  .review a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

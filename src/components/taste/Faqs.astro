@@ -1,0 +1,44 @@
+---
+/**
+ * FAQ entries from src/content/faqs/ in the taste kit's .faq list, with FAQPage JSON-LD for the
+ * entries on this page.
+ */
+import { render } from "astro:content";
+import { plainText, type FaqEntry } from "../../lib/faqs";
+
+interface Props {
+  entries: FaqEntry[];
+  /** Set false when another list on the page already emits the schema. */
+  schema?: boolean;
+}
+
+const { entries, schema = true } = Astro.props;
+const rendered = await Promise.all(
+  entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: entries.map((e) => ({
+    "@type": "Question",
+    name: e.data.question,
+    acceptedAnswer: { "@type": "Answer", text: plainText(e.body ?? "") },
+  })),
+};
+---
+
+{rendered.length > 0 && (
+  <div class="faq">
+    {rendered.map(({ entry, Content }) => (
+      <div class="faq__item">
+        <h3>{entry.data.question}</h3>
+        <div class="faq__answer prose">
+          <Content />
+        </div>
+      </div>
+    ))}
+  </div>
+)}
+{schema && rendered.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+)}

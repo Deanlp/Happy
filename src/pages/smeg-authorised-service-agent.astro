@@ -1,102 +1,118 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import ContactCTAs from "../components/ContactCTAs.astro";
-import FAQ from "../components/FAQ.astro";
-import Reviews from "../components/Reviews.astro";
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import Actions from "../components/taste/Actions.astro";
+import Faqs from "../components/taste/Faqs.astro";
+import ReviewCards from "../components/taste/ReviewCards.astro";
 import { getReviews } from "../lib/reviews";
 import { business } from "../lib/business";
 import { getFaqs } from "../lib/faqs";
+import { bookHref } from "../lib/cta";
 import smegLogo from "../assets/brand/smeg-logo.svg?url";
 
 const label = business.smeg.authLabel;
 const faqs = await getFaqs({ topic: "smeg" });
 const smegReviews = getReviews({ smeg: true });
-const title = `SMEG Repairs in Cape Town | ${label}`;
+const book = bookHref();
+const title = `SMEG repairs in Cape Town | ${label}`;
 const description = `${business.tradingName} is a ${label} in Cape Town. We log SMEG warranty claims for you, manage the repair, and repair out-of-warranty SMEG appliances.`;
+const points = [
+  {
+    title: "Warranty claims handled for you",
+    text: "If your SMEG is still under warranty, we log the claim with SMEG on your behalf and then manage the repair. You don't have to chase it yourself.",
+  },
+  {
+    title: "Out-of-warranty repairs too",
+    text: "Older SMEG appliances are repaired as our own work: quoted before we start and covered by our own guarantee on parts and labour.",
+  },
+  {
+    title: "A local Cape Town team",
+    text: "We work across the Atlantic Seaboard, Constantia and the Southern Suburbs, so the people handling your claim are the people who come to your home.",
+  },
+  {
+    title: "Straight answers",
+    text: "We tell you plainly whether a fault is likely to be a warranty matter, what you need for the claim, and what an out-of-warranty repair would cost.",
+  },
+];
+const steps = [
+  {
+    title: "Send us the details",
+    text: "Your proof of purchase, the model and serial number from the rating plate, and what the appliance is doing. A photo or short video on WhatsApp helps.",
+  },
+  {
+    title: "We log the claim with SMEG",
+    text: "We open the warranty ticket with SMEG on your behalf. SMEG decides what its warranty covers.",
+  },
+  {
+    title: "We manage the repair",
+    text: "We arrange the visit, carry out the repair and keep you updated, so you have one point of contact throughout.",
+  },
+];
 ---
 
-<Layout title={title} description={description}>
-  <section class="page-hero">
-    <div class="wrap">
-      <nav aria-label="Breadcrumb" class="crumbs">
-        <a href="/">Home</a> / {label}
-      </nav>
-      {business.smeg.logoApproved && (
-        <img class="smeg-logo" src={smegLogo} alt="SMEG" width="128" height="26" />
-      )}
-      <span class="eyebrow">{label}</span>
-      <h1>SMEG repairs in Cape Town, by an authorised agent</h1>
-      <p class="lead">
-        {business.tradingName} is an independent company authorised by Smeg South Africa to service
-        and repair SMEG appliances. In warranty or out of it, you deal with one local team.
-      </p>
-      <ContactCTAs variant="hero" pageType="smeg" position="smeg-hero" appliance="SMEG appliance" />
-    </div>
-  </section>
+<TasteLayout
+  title={title}
+  description={description}
+  action="Book a SMEG repair"
+  actionHref={book}
+  moments={[]}
+  flow
+>
+  <PageHead
+    crumbs={[{ label }]}
+    label={label}
+    title="SMEG repairs in Cape Town, by an authorised agent"
+    photo={{
+      name: "ha-hero-3",
+      alt: "A gas hob and built-in oven under an extractor hood in late afternoon light",
+    }}
+  >
+    {business.smeg.logoApproved && (
+      <img slot="before" class="smeg-mark" src={smegLogo} alt="SMEG" width="128" height="26" />
+    )}
+    <Fragment slot="lead">
+      {business.tradingName} is an independent company authorised by Smeg South Africa to service
+      and repair SMEG appliances. In warranty or out of it, you deal with one local team.
+    </Fragment>
+    <Actions
+      action="Book a SMEG repair"
+      href={book}
+      appliance="SMEG appliance"
+      position="smeg-hero"
+    />
+  </PageHead>
 
-  <section class="soft">
-    <div class="wrap">
-      <h2 class="page-h2">What "authorised" means for you</h2>
-      <div class="points">
-        <div class="point">
-          <h3>Warranty claims handled for you</h3>
-          <p>
-            If your SMEG is still under warranty, we log the claim with SMEG on your behalf and then
-            manage the repair. You don't have to chase it yourself.
-          </p>
-        </div>
-        <div class="point">
-          <h3>Out-of-warranty repairs too</h3>
-          <p>
-            Older SMEG appliances are repaired as our own work: quoted before we start and covered
-            by our own guarantee on parts and labour.
-          </p>
-        </div>
-        <div class="point">
-          <h3>A local Cape Town team</h3>
-          <p>
-            We work across the Atlantic Seaboard, Constantia and the Southern Suburbs, so the people
-            handling your claim are the people who come to your home.
-          </p>
-        </div>
-        <div class="point">
-          <h3>Straight answers</h3>
-          <p>
-            We tell you plainly whether a fault is likely to be a warranty matter, what you need for
-            the claim, and what an out-of-warranty repair would cost.
-          </p>
-        </div>
+  <section class="section ground-surface" aria-labelledby="means-h">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="means-h">What "authorised" means for you</h2>
+      </div>
+      <div class="grid">
+        {points.map((p) => (
+          <article class="card span-6">
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <h2 class="page-h2">How a SMEG warranty repair works</h2>
-      <ol class="page-steps">
-        <li>
-          <h3>Send us the details</h3>
-          <p>
-            Your proof of purchase, the model and serial number from the rating plate, and what the
-            appliance is doing. A photo or short video on WhatsApp helps.
-          </p>
-        </li>
-        <li>
-          <h3>We log the claim with SMEG</h3>
-          <p>
-            We open the warranty ticket with SMEG on your behalf. SMEG decides what its warranty
-            covers.
-          </p>
-        </li>
-        <li>
-          <h3>We manage the repair</h3>
-          <p>
-            We arrange the visit, carry out the repair and keep you updated, so you have one point
-            of contact throughout.
-          </p>
-        </li>
+  <section class="section" aria-labelledby="how-h">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="how-h">How a SMEG warranty repair works</h2>
+      </div>
+      <ol class="grid">
+        {steps.map((s, i) => (
+          <li class="card span-4">
+            <span class="step-num">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
       </ol>
-      <p class="page-note">
+      <p class="note">
         Out of warranty? The process is the same as any of our repairs: you know the call-out fee
         before you book, and we quote before any work starts. See{" "}
         <a href="/guarantee/">our guarantee</a> for how manufacturer warranties, our repair
@@ -106,52 +122,50 @@ const description = `${business.tradingName} is a ${label} in Cape Town. We log 
   </section>
 
   {smegReviews.length > 0 && (
-    <section>
-      <div class="wrap">
-        <h2 class="page-h2">From a SMEG owner</h2>
-        <Reviews reviews={smegReviews} summary={false} />
+    <section class="section ground-surface" aria-labelledby="owner-h">
+      <div class="wrap stack-6">
+        <div class="section-head">
+          <h2 id="owner-h">From a SMEG owner</h2>
+        </div>
+        <ReviewCards reviews={smegReviews} span={6} />
       </div>
     </section>
   )}
 
-  <section class="soft" id="verify">
-    <div class="wrap narrow">
-      <h2 class="page-h2">Check before you let someone in</h2>
-      <p>
-        Anyone can put a SMEG logo on a website or an advert. Before an appliance that is still
-        under warranty is opened up, it is worth checking that the repairer really is authorised.
-        Ask them to confirm it, and if in doubt, contact{" "}
-        <a href="https://www.smeg.com/za/services/customer-service" rel="noopener" target="_blank">
-          Smeg South Africa's customer care
-        </a>
-        .
-      </p>
+  <section class="section" id="verify" aria-labelledby="verify-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="verify-h">Check before you let someone in</h2>
+      </div>
+      <div class="span-6 start-7 prose">
+        <p>
+          Anyone can put a SMEG logo on a website or an advert. Before an appliance that is still
+          under warranty is opened up, it is worth checking that the repairer really is authorised.
+          Ask them to confirm it, and if in doubt, contact{" "}
+          <a
+            href="https://www.smeg.com/za/services/customer-service"
+            rel="noopener"
+            target="_blank"
+          >
+            Smeg South Africa's customer care
+          </a>
+          .
+        </p>
+      </div>
     </div>
   </section>
 
   {faqs.length > 0 && (
-    <section>
-      <div class="wrap">
-        <h2 class="page-h2">Questions SMEG owners ask</h2>
-        <FAQ entries={faqs} />
+    <section class="section ground-surface" aria-labelledby="faq-h">
+      <div class="wrap grid grid--top">
+        <div class="span-5 section-head">
+          <h2 id="faq-h">Questions SMEG owners ask</h2>
+          <p>Something else? Call {business.phone.display}.</p>
+        </div>
+        <div class="span-6 start-7">
+          <Faqs entries={faqs} />
+        </div>
       </div>
     </section>
   )}
-
-  <section class="soft">
-    <div class="wrap center">
-      <h2 class="page-h2">Book a SMEG repair</h2>
-      <p class="lead">
-        Tell us the model and what it's doing. We'll come back to you with next steps.
-      </p>
-      <div class="center-ctas">
-        <ContactCTAs
-          variant="inline"
-          pageType="smeg"
-          position="smeg-footer"
-          appliance="SMEG appliance"
-        />
-      </div>
-    </div>
-  </section>
-</Layout>
+</TasteLayout>

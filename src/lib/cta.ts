@@ -5,8 +5,8 @@ export interface BookingContext {
   suburb?: string;
 }
 
-/** Set to true in the pull request that builds the booking page (#14). */
-const BOOKING_PAGE_READY = false;
+/** The booking page (#14) is live at /book/. */
+const BOOKING_PAGE_READY = true;
 const BOOKING_PATH = "/book/";
 
 /** Where Book buttons point: the booking page once it exists, otherwise the appliance-care page quote form. */
