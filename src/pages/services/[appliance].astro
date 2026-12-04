@@ -103,7 +103,7 @@ const smegKnown = !isPlaceholder(business.smeg.authLabel);
   {related.length > 0 && (
     <section class="soft">
       <div class="wrap">
-        <h2 class="lp-h2">Where we repair {d.applianceName.toLowerCase()}s</h2>
+        <h2 class="lp-h2">Where we repair {d.pluralName ?? `${d.applianceName.toLowerCase()}s`}</h2>
         <ul class="lp-chips">
           {related.map((s) => (
             <li>

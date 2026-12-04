@@ -12,6 +12,8 @@ const appliances = defineCollection({
     title: z.string().max(60),
     description: z.string().max(155),
     applianceName: z.string(),
+    /** Plural for headings such as "Where we repair …". Defaults to the name plus "s". */
+    pluralName: z.string().optional(),
     /** Plain-language summary that opens the page (who, what, where, cost) — see #54. */
     summary: z.string(),
     smegProductLines: z.array(z.string()).default([]),
