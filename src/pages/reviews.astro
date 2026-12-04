@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactCTAs from "../components/ContactCTAs.astro";
+import Reviews from "../components/Reviews.astro";
+import { business } from "../lib/business";
+import { getReviews, googleRating } from "../lib/reviews";
+
+const reviews = getReviews();
+const title = `Customer Reviews | ${business.tradingName}`;
+const description = `Google reviews of ${business.tradingName}, appliance repairs in Cape Town: ${googleRating.value} out of 5 from ${googleRating.count} reviews.`;
+---
+
+<Layout title={title} description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href="/">Home</a> / Reviews
+      </nav>
+      <span class="eyebrow">Reviews</span>
+      <h1>What customers say</h1>
+      <p class="lead">
+        These are real Google reviews, quoted word for word. You can read every review, good and
+        bad, on our Google profile.
+      </p>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <Reviews reviews={reviews} />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <h2 class="page-h2">Had a repair or service with us?</h2>
+      <p class="lead">
+        We'd value an honest review on Google. It helps other Capetonians find a repairer they can
+        trust.
+      </p>
+      <p>
+        <a
+          class="btn btn-primary"
+          href={business.googleBusinessProfileUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          Review us on Google
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap center">
+      <h2 class="page-h2">Book a repair or service</h2>
+      <div class="center-ctas">
+        <ContactCTAs variant="inline" pageType="reviews" position="reviews-footer" />
+      </div>
+    </div>
+  </section>
+</Layout>

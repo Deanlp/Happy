@@ -5,4 +5,4 @@ order: 1
 tags: ["repair"]
 ---
 
-We tell you the call-out fee before you book, so there are no surprises on the day.
+The call-out fee covers a technician coming to you and finding the fault. It is charged separately from the repair. The current fee is on our [pricing page](/pricing/), and we confirm it before you book, so there are no surprises on the day.

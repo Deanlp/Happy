@@ -2,12 +2,15 @@
 import Layout from "../layouts/Layout.astro";
 import ContactCTAs from "../components/ContactCTAs.astro";
 import FAQ from "../components/FAQ.astro";
+import Reviews from "../components/Reviews.astro";
+import { getReviews } from "../lib/reviews";
 import { business } from "../lib/business";
 import { getFaqs } from "../lib/faqs";
 import smegLogo from "../assets/brand/smeg-logo.svg?url";
 
 const label = business.smeg.authLabel;
 const faqs = await getFaqs({ topic: "smeg" });
+const smegReviews = getReviews({ smeg: true });
 const title = `SMEG Repairs in Cape Town | ${label}`;
 const description = `${business.tradingName} is a ${label} in Cape Town. We log SMEG warranty claims for you, manage the repair, and repair out-of-warranty SMEG appliances.`;
 ---
@@ -101,6 +104,15 @@ const description = `${business.tradingName} is a ${label} in Cape Town. We log 
       </p>
     </div>
   </section>
+
+  {smegReviews.length > 0 && (
+    <section>
+      <div class="wrap">
+        <h2 class="page-h2">From a SMEG owner</h2>
+        <Reviews reviews={smegReviews} summary={false} />
+      </div>
+    </section>
+  )}
 
   <section class="soft" id="verify">
     <div class="wrap narrow">

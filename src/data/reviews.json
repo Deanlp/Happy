@@ -1,0 +1,41 @@
+{
+  "$comment": "Real Google reviews of Happy Appliances, quoted word for word (spelling included). Never edit the text. Every entry needs sourceUrl; the build fails without it. Dates are approximate months worked out from Google's relative dates on the day they were copied (copiedOn). Overall rating and count are as shown on the Google Business Profile on copiedOn.",
+  "googleRating": { "value": 4.5, "count": 166, "asOf": "2026-12-04" },
+  "reviews": [
+    {
+      "name": "Carol",
+      "date": "2026-11",
+      "rating": 5,
+      "appliance": "oven-stove-hob-repair",
+      "text": "I was kept upto date about the whole process of getting my stove top burner fixed. The technicians were helpful and pleasant. I had no problems with anyone I dealt with at Happy Appliances.  I would thoroughly recommend them.",
+      "sourceUrl": "https://share.google/wE0WuScV4FoPMafHT",
+      "copiedOn": "2026-12-04"
+    },
+    {
+      "name": "Simone",
+      "date": "2026-09",
+      "rating": 5,
+      "text": "Clear and fast communication from them. They arrived and assessed the issue on time as promised.",
+      "sourceUrl": "https://share.google/wE0WuScV4FoPMafHT",
+      "copiedOn": "2026-12-04"
+    },
+    {
+      "name": "Jared",
+      "date": "2026-07",
+      "rating": 5,
+      "appliance": "oven-stove-hob-repair",
+      "smeg": true,
+      "text": "Another great experience from Happy Appliances. Definitely my go to for my SMEG oven repairs. Thanks for the great service.",
+      "sourceUrl": "https://share.google/wE0WuScV4FoPMafHT",
+      "copiedOn": "2026-12-04"
+    },
+    {
+      "name": "Dominique",
+      "date": "2026-05",
+      "rating": 5,
+      "text": "Excellent service, quick, friendly and did just what they said they would. They also kept me appraised at every step and called when they said they would! Very happy with this service and will use them again.",
+      "sourceUrl": "https://share.google/wE0WuScV4FoPMafHT",
+      "copiedOn": "2026-12-04"
+    }
+  ]
+}

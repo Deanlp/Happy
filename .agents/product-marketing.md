@@ -12,7 +12,7 @@ tags:
 
 # Product Marketing Context
 
-**Document version:** v4
+**Document version:** v5
 **Last updated:** 2026-12-04
 
 Every marketing skill and every page on the site reads this first. Facts (fees, years, guarantee period, SMEG wording) still come only from `src/data/business.json`. This file sets the story those facts sit in.
@@ -130,7 +130,13 @@ Sources: `research_notes/Appliance repair marketing action plan/cape_town_market
 
 **Use:** "stopped working", "not heating", "not cooling", "won't drain", "leaking", "worth fixing", "quote before you start", "service", "deep clean".
 **Avoid:** "appliance care" as a category name (vague), "solutions", "hard water" (Cape Town water is soft), "load-shedding damage" (stale), "best", "cheapest", "fastest", "only", "most popular" (unproven), "free quote" while a call-out fee may apply.
-**Verbatim customer phrases:** none collected yet. Pull from Google reviews and WhatsApp chats once available.
+**Verbatim customer phrases (Google reviews, Dec 2026):**
+
+- "I was kept upto date about the whole process"
+- "Clear and fast communication from them. They arrived and assessed the issue on time as promised."
+- "Definitely my go to for my SMEG oven repairs."
+- "did just what they said they would. They also kept me appraised at every step"
+- Complaint language to answer: "damaged my floor", "Parts took longer than the 4-5 business days that was communicated", "does not come with the right replacements"
 
 ## Brand Voice
 
@@ -170,12 +176,14 @@ With the SMEG wording live the score is about 9/10. To reach 10/10: add real Goo
 
 ## Learnings
 
-| Date       | Learning                                                   | Evidence                                                                                                                           | Applies to     | Status |
-| ---------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------ |
-| 2026-12-04 | Lead with repairs; cleaning and plans are follow-on offers | Positioning review against StoryBrand and positioning frameworks; legal name, search intent and SMEG credential are all repair-led | Site, GBP, ads | active |
+| Date       | Learning                                                                                                                                                     | Evidence                                                                                                                                                                                                  | Applies to                 | Status |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------ |
+| 2026-12-04 | Communication is what customers praise and what they complain about. Keep promises on updates and part lead times, protect floors, and reply to every review | Google: 4 positive reviews praise updates and punctuality; 4 negative reviews (Nov 2026) cite floor damage (2), missed part lead times and technician preparedness; none had an owner reply on 4 Dec 2026 | Operations, GBP, site copy | active |
+| 2026-12-04 | Lead with repairs; cleaning and plans are follow-on offers                                                                                                   | Positioning review against StoryBrand and positioning frameworks; legal name, search intent and SMEG credential are all repair-led                                                                        | Site, GBP, ads             | active |
 
 ## Changelog
 
+- v5 (2026-12-04) — Added call-out fee (R 700, not VAT-registered, charged separately), founded 2023, Google rating 4.5 from 166 reviews and four verbatim reviews; logged the recent negative-review themes as a learning.
 - v4 (2026-12-04) — In-warranty SMEG repairs confirmed: we log the ticket with SMEG for the customer and manage the repair. Added SMEG agent page, guarantee page and six service pages.
 - v3 (2026-12-04) — SMEG logo (from smeg.com, see `brand/smeg/`) added to the SMEG section; "SMEG & Appliance Repairs" in the homepage title; SMEG FAQ published.
 - v2 (2026-12-04) — SMEG wording approved (issue #2): "SMEG Authorised Service Agent" and logo use. SMEG block and trust badge now live on the homepage.

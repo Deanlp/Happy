@@ -90,3 +90,15 @@ export function yearsInBusiness(now: Date = new Date()): string {
   }
   return `${now.getFullYear() - year}+`;
 }
+
+/** "R 700", or the placeholder text while the fee has not been supplied. */
+export function callOutFeeText(): string {
+  const fee = business.callOutFee.amountZar;
+  if (isPlaceholder(fee)) return String(fee);
+  return `R ${Number(fee).toLocaleString("en-ZA")}`;
+}
+
+/** True once the owner has said the business is not VAT-registered (vatNumber is an empty string). */
+export function notVatRegistered(): boolean {
+  return business.vatNumber === "";
+}

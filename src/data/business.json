@@ -1,9 +1,9 @@
 {
-  "$comment": "Single source of truth for every business fact the site publishes. Never hard-code these values in pages. Values in double curly braces are not yet supplied by the owner (see GitHub issue #1): pages hide them, and the production build fails if one would still be shown. Phone, WhatsApp and email were taken from the Bigin organisation profile on 28 Nov 2026; the owner chose info@happyappliances.co.za as the public email, and should confirm that the mobile number is on WhatsApp.",
+  "$comment": "Single source of truth for every business fact the site publishes. Never hard-code these values in pages. Values in double curly braces are not yet supplied by the owner (see GitHub issue #1): pages hide them, and the production build fails if one would still be shown. Phone, WhatsApp and email were taken from the Bigin organisation profile on 28 Nov 2026; the owner chose info@happyappliances.co.za as the public email, and should confirm that the mobile number is on WhatsApp. Owner supplied on 4 Dec 2026: call-out fee R700 (not VAT-registered, charged separately from the repair), founded 2023, Google Business Profile link.",
   "legalName": "Happy Home Appliance Repairs (Pty) Ltd",
   "tradingName": "Happy Appliances",
   "registrationNumber": "{{CIPC_REGISTRATION_NUMBER}}",
-  "vatNumber": "{{VAT_NUMBER_OR_EMPTY}}",
+  "vatNumber": "",
   "phone": {
     "display": "021 690 8192",
     "e164": "+27216908192"
@@ -35,12 +35,12 @@
     }
   ],
   "callOutFee": {
-    "amountZar": "{{CALL_OUT_FEE_ZAR}}",
-    "includesVat": "{{CALL_OUT_FEE_INCLUDES_VAT true|false}}",
-    "deductedFromRepair": "{{CALL_OUT_FEE_DEDUCTED true|false}}"
+    "amountZar": 700,
+    "includesVat": false,
+    "deductedFromRepair": false
   },
   "guaranteeMonths": "{{GUARANTEE_MONTHS}}",
-  "foundedYear": "{{FOUNDED_YEAR}}",
+  "foundedYear": 2023,
   "technicianCount": "{{TECHNICIAN_COUNT}}",
   "smeg": {
     "authorisedSince": "{{SMEG_AUTHORISED_SINCE}}",
@@ -52,6 +52,6 @@
     "name": "{{INFORMATION_OFFICER_NAME}}",
     "email": "{{INFORMATION_OFFICER_EMAIL}}"
   },
-  "googleBusinessProfileUrl": "{{GOOGLE_BUSINESS_PROFILE_URL}}",
+  "googleBusinessProfileUrl": "https://share.google/wE0WuScV4FoPMafHT",
   "sameAs": []
 }

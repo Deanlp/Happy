@@ -4,12 +4,15 @@ import Photo from "../components/Photo.astro";
 import ContactCTAs from "../components/ContactCTAs.astro";
 import FAQ from "../components/FAQ.astro";
 import { getFaqs } from "../lib/faqs";
+import Reviews from "../components/Reviews.astro";
+import { getReviews } from "../lib/reviews";
 import smegLogo from "../assets/brand/smeg-logo.svg?url";
 import {
   business,
   isPlaceholder,
   hoursText,
   yearsInBusiness,
+  callOutFeeText,
   mailHref,
   telHref,
   whatsappHref,
@@ -27,7 +30,7 @@ const smegApproved = !isPlaceholder(business.smeg.authLabel);
 
 // Numbers come from src/data/business.json. A number that hasn't been supplied yet is left out.
 const stats = [
-  { value: yearsInBusiness(), label: "Years' experience" },
+  { value: yearsInBusiness(), label: "Years in business" },
   { value: "6", label: "Appliance types repaired and serviced" },
   { value: `${business.guaranteeMonths} mo`, label: "Guarantee on parts and labour" },
 ].filter((st) => !isPlaceholder(st.value));
@@ -325,8 +328,8 @@ const description = `${smegApproved ? `${business.smeg.authLabel}. ` : ""}Applia
         <div class="step reveal">
           <h3>We find the fault and quote</h3>
           <p>
-            You know the call-out fee before you book. We quote for the repair before doing
-            anything, and you decide.
+            The call-out fee is {callOutFeeText()}, confirmed before you book. We quote for the
+            repair before doing anything, and you decide. <a href="/pricing/">Pricing</a>.
           </p>
         </div>
         <div class="step reveal">
@@ -525,6 +528,17 @@ const description = `${smegApproved ? `${business.smeg.authLabel}. ` : ""}Applia
           Tell us what you need
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS (real Google reviews, src/data/reviews.json) ============ -->
+  <section id="reviews" class="soft">
+    <div class="wrap">
+      <div class="center">
+        <span class="eyebrow">Reviews</span>
+        <h2>In our customers' words</h2>
+      </div>
+      <Reviews reviews={getReviews().slice(0, 3)} />
     </div>
   </section>
 
