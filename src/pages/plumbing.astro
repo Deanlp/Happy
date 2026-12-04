@@ -1,0 +1,210 @@
+---
+/**
+ * Basic plumbing, kept apart from the appliance repairs (owner, 4 Dec 2026). Lists only the work the
+ * owner confirmed in business.json's plumbing comment. No geyser installations or replacements, and
+ * no blocked drains.
+ */
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import BookingForm from "../components/taste/BookingForm.astro";
+import { business, hoursText, telHref, whatsappHref, zar } from "../lib/business";
+
+const fee = zar(business.plumbing.callOutFeeZar);
+const jobs = [
+  {
+    title: "Appliance plumbing",
+    items: [
+      "Inlet and drain hoses for washing machines and dishwashers, fitted or replaced",
+      "Leaks at appliance hoses and connections",
+    ],
+  },
+  {
+    title: "Taps and mixers",
+    items: ["Dripping taps", "Washers and cartridges replaced", "Taps and mixers replaced"],
+  },
+  {
+    title: "Toilets and cisterns",
+    items: ["Running or leaking cisterns", "Flush mechanisms", "Toilet seats"],
+  },
+  {
+    title: "Geyser thermostats and elements",
+    items: ["A geyser that isn't heating: thermostat or element replaced"],
+  },
+];
+const options = [...jobs.map((j) => j.title), "Something else"];
+const faqs = [
+  {
+    q: "What does the plumbing call-out cost?",
+    a: `The plumbing call-out fee is ${fee}. It covers the visit and finding the problem. We quote before any work starts.`,
+  },
+  {
+    q: "Do you install or replace geysers?",
+    a: "No. We replace geyser thermostats and elements only. A burst or leaking geyser, or a new installation, needs a plumber who can issue a Certificate of Compliance, and your insurer will usually want to appoint one.",
+  },
+  {
+    q: "Do you clear blocked drains?",
+    a: "No, we don't do blocked drains or sewer work. Please call a drain specialist for those.",
+  },
+  {
+    q: "Water is leaking right now. What should I do?",
+    a: "Close the isolating valve under the tap, toilet or appliance, or the main stopcock if you can't find one. For a geyser, switch it off at the distribution board first, then close its cold-water supply valve. Then call or WhatsApp us.",
+  },
+];
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Basic plumbing",
+    serviceType: "Plumbing",
+    areaServed: { "@type": "City", name: business.address.city },
+    provider: {
+      "@type": "LocalBusiness",
+      name: business.tradingName,
+      telephone: business.phone.e164,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<TasteLayout
+  title={`Plumbing: taps, toilets and appliance hoses | ${business.tradingName}`}
+  description={`Basic plumbing in ${business.address.city} homes: dripping taps, running toilets, washing machine and dishwasher hoses, and geyser thermostats and elements. Call-out ${fee}.`}
+  action="Book a plumber"
+  actionHref="#book"
+  moments={[]}
+  close={false}
+  flow
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <PageHead
+    crumbs={[{ label: "Plumbing" }]}
+    label="Basic plumbing"
+    title="Plumbing for taps, toilets and appliances"
+    photo={{ name: "laundry-folded", alt: "Folded washing in a bright laundry room" }}
+  >
+    <Fragment slot="lead">
+      A dripping tap, a toilet that keeps running, or a leak behind the washing machine. Our plumber
+      sorts out the everyday jobs. The call-out is {fee}, and we quote before any work starts.
+    </Fragment>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="#book">
+        Book a plumber
+      </a>
+      <a
+        class="btn btn--secondary"
+        href={whatsappHref(`Hi ${business.tradingName}, I need a plumber.`)}
+        target="_blank"
+        rel="noopener"
+      >
+        WhatsApp us
+      </a>
+      <a class="link" href={telHref()}>
+        Call {business.phone.display}
+      </a>
+    </div>
+  </PageHead>
+
+  <section class="section ground-surface" aria-labelledby="jobs-h">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="jobs-h">What we do</h2>
+        <p>Basic plumbing only. Not sure if your job fits? Send us a photo on WhatsApp.</p>
+      </div>
+      <div class="grid">
+        {jobs.map((j) => (
+          <article class="card span-3">
+            <h3>{j.title}</h3>
+            <ul class="checks">
+              {j.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="not-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="not-h">What we don't do</h2>
+        <p>So you can call the right person first time.</p>
+      </div>
+      <ul class="rows span-6 start-7">
+        <li>
+          <span class="rows__name">
+            Geyser installations and replacements
+            <small>Including burst geysers and Certificates of Compliance</small>
+          </span>
+        </li>
+        <li>
+          <span class="rows__name">
+            Blocked drains and sewer lines
+            <small>Call a drain specialist</small>
+          </span>
+        </li>
+        <li>
+          <span class="rows__name">
+            New pipework and bathroom renovations
+            <small>Call a plumbing contractor</small>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section ground-surface" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="faq-h">Plumbing questions</h2>
+        <p>Something else? Call {business.phone.display}.</p>
+      </div>
+      <div class="faq span-6 start-7">
+        {faqs.map((f) => (
+          <div class="faq__item">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4 stack-6">
+        <div class="section-head">
+          <h2 id="book-h">Book a plumber</h2>
+          <p>Tell us what's leaking or not working. We confirm a time with you.</p>
+        </div>
+        <dl class="contact-list">
+          <dt>Call-out</dt>
+          <dd>{fee}</dd>
+          <dt>Hours</dt>
+          <dd>{hoursText()}</dd>
+        </dl>
+      </div>
+      <div class="span-7 start-6">
+        <BookingForm
+          button="Send the booking"
+          topic="service"
+          options={options}
+          intro="Hi, I'd like to book a plumber."
+          source="plumbing-page"
+          idPrefix="p"
+          noteLabel="What's the problem, and where in the house"
+        />
+      </div>
+    </div>
+  </section>
+</TasteLayout>

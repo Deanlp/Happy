@@ -44,6 +44,7 @@ export interface Business {
   brandsServiced: string[];
   informationOfficer: { name: string; email: string };
   googleBusinessProfileUrl: string;
+  plumbing: { callOutFeeZar: number };
   surgeReport: { feeZar: string | number; turnaround: string };
   referral: { friendRewardZar: string | number; referrerRewardZar: string | number };
   sameAs: string[];
