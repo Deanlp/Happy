@@ -23,5 +23,69 @@
     "credit": "",
     "licence": "",
     "source": ""
+  },
+  "ha-hero-1": {
+    "file": "ha-hero-1",
+    "alt": "A kitchen with stove, microwave and fridge",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "From the client's current website (happyappliances.co.za/wp-content/uploads). Licence of origin not recorded: confirm."
+  },
+  "ha-hero-3": {
+    "file": "ha-hero-3",
+    "alt": "A gas hob and built-in oven under an extractor hood in late afternoon light",
+    "focal": "50% 50%",
+    "credit": "AI-generated, supplied by the owner",
+    "licence": "Owner-supplied AI image; confirm the generating tool permits commercial use",
+    "source": "AI-generated image supplied by the owner (Dec 2026)."
+  },
+  "ha-kitchen": {
+    "file": "ha-kitchen",
+    "alt": "A sunlit family kitchen with a gas range, a wall microwave and a double-door fridge",
+    "focal": "50% 50%",
+    "credit": "AI-generated, supplied by the owner",
+    "licence": "Owner-supplied AI image; confirm the generating tool permits commercial use",
+    "source": "AI-generated image supplied by the owner (Dec 2026). Brand marks on the fridge and microwave were retouched out."
+  },
+  "hero-family-kitchen": {
+    "file": "hero-family-kitchen",
+    "alt": "Dinner cooking on the hob in a warm family kitchen",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "Supplied by the client (Dec 2026). Appear AI-generated: confirm commercial rights before launch."
+  },
+  "oven-sunday-lunch": {
+    "file": "oven-sunday-lunch",
+    "alt": "Freshly roasted meal beside a clean built-in oven",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "Supplied by the client (Dec 2026). Appear AI-generated: confirm commercial rights before launch."
+  },
+  "laundry-folded": {
+    "file": "laundry-folded",
+    "alt": "Folded washing in a bright laundry room",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "Supplied by the client (Dec 2026). Appear AI-generated: confirm commercial rights before launch."
+  },
+  "dishwasher-clean": {
+    "file": "dishwasher-clean",
+    "alt": "Clean glasses and plates beside an open dishwasher",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "Supplied by the client (Dec 2026). Appear AI-generated: confirm commercial rights before launch."
+  },
+  "fridge-stocked": {
+    "file": "fridge-stocked",
+    "alt": "Neatly stocked fridge filled with fresh food",
+    "focal": "50% 50%",
+    "credit": "Happy Appliances",
+    "licence": "Client-supplied",
+    "source": "Supplied by the client (Dec 2026). Appear AI-generated: confirm commercial rights before launch."
   }
 }

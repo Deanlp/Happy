@@ -6,3 +6,8 @@ dist/
 .env.*
 .dev.vars
 .lighthouseci/
+.taste-skill/chrome-*/
+.taste-skill/shots/
+.taste-skill/gate/
+.jury/*/shots/
+.jury/*/shoot.log

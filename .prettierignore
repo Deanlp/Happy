@@ -5,3 +5,8 @@ node_modules/
 package-lock.json
 research_notes/
 reports/
+public/assets/
+.taste-skill/
+
+# Generated jury score cards
+.jury/

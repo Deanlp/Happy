@@ -1,0 +1,27 @@
+[
+  {
+    "check": "phone-number",
+    "target": "header.nav > div.wrap.nav__bar > div.nav__actions \"021 690 8192\"",
+    "reason": "The client's own landline from business.json; the client asked to keep the real phone, email and WhatsApp (house rule 9 waived by the client)."
+  },
+  {
+    "check": "phone-number",
+    "target": "\"066 418 8555\"",
+    "reason": "The client's own WhatsApp number from business.json; the client asked to keep the real contacts."
+  },
+  {
+    "check": "phone-number",
+    "target": "\"tel:+27216908192\"",
+    "reason": "tel: link to the client's own landline; the client asked to keep the real contacts."
+  },
+  {
+    "check": "phone-number",
+    "target": "\"https://wa.me/27664188555\"",
+    "reason": "WhatsApp link to the client's own number; booking runs through WhatsApp at the client's request."
+  },
+  {
+    "check": "scroll-reveal",
+    "target": "\"Call 021 690 8192\"",
+    "reason": "No reveal on the page: the link takes its hover colour when the phone bar steps away and the test pointer is left over it; the kit's own actionbar logic."
+  }
+]

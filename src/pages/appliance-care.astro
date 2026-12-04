@@ -1,0 +1,447 @@
+---
+// Appliance Care, redesigned with the taste kit (public/assets/). Shell: src/components/taste/TasteLayout.astro.
+// Plan: service | hero photo, #services, statement (word-highlight), #pricing, #plans, #faq, #book.
+// Prices, times and notes come from business.json (carePricing).
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import TImg from "../components/taste/TImg.astro";
+import BookingForm from "../components/taste/BookingForm.astro";
+import { business, callOutFeeText, whatsappHref, zar } from "../lib/business";
+
+const ACTION = "Book a service";
+const fee = callOutFeeText();
+const care = business.carePricing;
+
+const services = [
+  {
+    title: "Oven deep clean",
+    text: "Racks, glass, door seal and cavity cleaned back to bright, without harsh chemicals that damage enamel.",
+    items: [
+      "Door glass cleaned between panes",
+      "Fan and element check",
+      "Seal and hinge inspection",
+    ],
+    price: care.services.oven,
+  },
+  {
+    title: "Dishwasher service",
+    text: "Blocked filters and spray arms are the usual causes of poor results.",
+    items: [
+      "Filter, sump and spray-arm clean",
+      "Descale and odour treatment",
+      "Hose and leak check",
+    ],
+    price: care.services.dishwasher,
+  },
+  {
+    title: "Washing machine care",
+    text: "Removes the mould, detergent build-up and smells in the drum, seal and pump.",
+    items: [
+      "Door seal and drawer deep clean",
+      "Drum hygiene cycle",
+      "Pump filter and inlet hose check",
+    ],
+    price: care.services.washer,
+  },
+  {
+    title: "Extractor hood degrease",
+    text: "Grease-clogged filters cut suction and are a fire risk.",
+    items: ["Metal filters degreased", "Canopy degreased", "Fan and light check"],
+    price: care.services.hood,
+  },
+  {
+    title: "Tumble dryer safety clean",
+    text: "Lint build-up is one of the leading causes of dryer fires.",
+    items: [
+      "Lint trap and housing clean",
+      "Vent hose and condenser clear",
+      "Heat and sensor check",
+    ],
+    price: care.services.dryer,
+  },
+];
+
+const pick = (...titles: string[]) => services.filter((s) => titles.includes(s.title));
+const kitchen = pick("Oven deep clean", "Dishwasher service", "Extractor hood degrease");
+const laundry = pick("Washing machine care", "Tumble dryer safety clean");
+
+const plans = [
+  {
+    name: "Essentials",
+    blurb: "For smaller homes and flats.",
+    items: ["1 visit a year", "Up to 2 appliances", "Health report", "10% off repairs"],
+    price: care.plans.essentials,
+    featured: false,
+  },
+  {
+    name: "Family Home",
+    blurb: "The full kitchen and laundry.",
+    items: [
+      "2 visits a year",
+      "Up to 5 appliances",
+      "Health report and reminders",
+      "15% off repairs",
+      "Priority booking",
+    ],
+    price: care.plans.family,
+    featured: true,
+  },
+  {
+    name: "Landlord and Airbnb",
+    blurb: "For rentals and holiday lets.",
+    items: [
+      "Visits between guests or tenants",
+      "Several properties",
+      "Photo report for your records",
+      "Priority repair call-outs",
+      "Repair discount",
+      "Priced on portfolio size",
+    ],
+    price: care.plans.landlord,
+    featured: false,
+  },
+];
+
+const faqs = [
+  {
+    q: "How often should my appliances be serviced?",
+    a: "Most households do well with a yearly service. Dishwashers and washing machines used every day benefit from a visit every six months, especially with heavy detergent use or borehole water.",
+  },
+  {
+    q: "How long does a visit take?",
+    a: `An oven deep clean takes about ${care.services.oven.time}. A dishwasher or washing machine service takes between 40 and 75 minutes.`,
+  },
+  {
+    q: "Do you work on all brands?",
+    a: "Yes. We clean and maintain all major brands. If we find a fault during a service, we quote for the repair before doing anything.",
+  },
+  {
+    q: "Do I need to be home?",
+    a: "Someone needs to let us in. You don't need to stay for the whole visit, and we send you the health report when we're done.",
+  },
+  {
+    q: "How do I pay?",
+    a: "By EFT or card on completion. Care plans can be paid yearly upfront.",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": services.map((s) => ({
+    "@type": "Service",
+    name: s.title,
+    description: s.text,
+    serviceType: "Appliance cleaning and maintenance",
+    areaServed: { "@type": "City", name: business.address.city },
+    provider: { "@type": "LocalBusiness", name: business.tradingName },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "ZAR",
+      price: s.price.fromZar,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "ZAR",
+        minPrice: s.price.fromZar,
+      },
+    },
+  })),
+};
+
+const from = Math.min(...services.map((s) => s.price.fromZar));
+const title = `Appliance cleaning and care in ${business.address.city} | ${business.tradingName}`;
+const description = `Oven deep cleans, dishwasher, washing machine, hood and dryer services in ${business.address.city} homes, from ${zar(from)}. Yearly care plans from ${zar(care.plans.essentials.fromZar)}.`;
+---
+
+<TasteLayout
+  title={title}
+  description={description}
+  action={ACTION}
+  actionHref="#book"
+  hero={{ name: "ha-hero-1", sizes: "(max-width: 639px) 190vw, 100vw" }}
+  moments={["word-highlight"]}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <TImg
+      name="ha-hero-1"
+      class="hero__bg"
+      alt="A bright kitchen with a gas stove, a microwave above it and a double-door fridge"
+      subject="kitchen"
+      style="--ly-pos: 50% 50%; --ly-pos-phone: 30% 50%"
+      sizes="(max-width: 639px) 190vw, 100vw"
+      eager
+    />
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="hero__text">
+          <h1 id="hero-h">Appliance cleaning in {business.address.city}</h1>
+          <p class="hero__lead">
+            Deep cleans and servicing for ovens, dishwashers, washing machines, hoods and dryers, in
+            your home, from {zar(from)}.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#book">
+              {ACTION}
+            </a>
+            <a class="btn btn--secondary" href="#services">
+              See the prices
+            </a>
+          </div>
+        </div>
+        <dl class="hero__facts">
+          <div>
+            <dt>Oven deep clean</dt>
+            <dd>from {zar(care.services.oven.fromZar)}</dd>
+          </div>
+          <div>
+            <dt>Care plans</dt>
+            <dd>from {zar(care.plans.essentials.fromZar)} a year</dd>
+          </div>
+          {fee && (
+            <div>
+              <dt>Call-out</dt>
+              <dd>{fee}</dd>
+            </div>
+          )}
+          <div>
+            <dt>WhatsApp</dt>
+            <dd>
+              <a class="link" href={whatsappHref()} rel="noopener">
+                Message us
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section m2" id="services" aria-labelledby="services-h">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="services-h">Kitchen appliance care</h2>
+        <p>Starting prices for one appliance, with how long the visit takes.</p>
+      </div>
+      <div class="grid">
+        {kitchen.map((s) => (
+          <article class="card span-4 c3">
+            <h3>{s.title}</h3>
+            <p class="price">
+              <span class="muted">from</span>
+              <span class="t-stat">{zar(s.price.fromZar)}</span>
+            </p>
+            <p class="t-small muted card__time">About {s.price.time}</p>
+            <ul class="checks">
+              {s.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+            {s.price.extra && (
+              <p class="t-small">
+                Extra: {s.price.extra.label}, {zar(s.price.extra.minZar)} to{" "}
+                {zar(s.price.extra.maxZar)}
+              </p>
+            )}
+            {!s.price.extra && <p class="t-small muted">{s.price.note}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section m2" id="laundry" aria-labelledby="laundry-h">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="laundry-h">Laundry care</h2>
+        <p>The same in the laundry: a fixed starting price and the time it takes.</p>
+      </div>
+      <div class="grid">
+        {laundry.map((s) => (
+          <article class="card span-6 c2">
+            <h3>{s.title}</h3>
+            <p class="price">
+              <span class="muted">from</span>
+              <span class="t-stat">{zar(s.price.fromZar)}</span>
+            </p>
+            <p class="t-small muted card__time">About {s.price.time}</p>
+            <ul class="checks">
+              {s.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+            {s.price.extra && (
+              <p class="t-small">
+                Extra: {s.price.extra.label}, {zar(s.price.extra.minZar)} to{" "}
+                {zar(s.price.extra.maxZar)}
+              </p>
+            )}
+            {!s.price.extra && <p class="t-small muted">{s.price.note}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="section statement"
+    id="why"
+    data-moment="word-highlight"
+    aria-label="Why service an appliance"
+  >
+    <div class="wrap">
+      <p class="t-label">Why service an appliance</p>
+      <p class="mo-wh__text" role="group">
+        A degreased hood pulls smoke away, clear filters keep a dishwasher washing, and a dryer
+        without lint is <strong>safer</strong> to run.
+      </p>
+    </div>
+  </section>
+
+  <section class="section t2 m2" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="pricing-h">What the prices include</h2>
+          <p>The labour for the service. Anything else is quoted before we do it.</p>
+        </div>
+        <ul class="rows">
+          {care.notes.map((n) => (
+            <li>
+              <span class="rows__name">{n}</span>
+            </li>
+          ))}
+          {fee && (
+            <li>
+              <span class="rows__name">Call-out fee</span>
+              <span class="rows__value">{fee}</span>
+            </li>
+          )}
+        </ul>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .9">
+        <TImg
+          name="dishwasher-clean"
+          alt="Clean glasses and plates beside an open dishwasher"
+          subject="kitchen"
+          sizes="(min-width: 1024px) 90vw, (max-width: 639px) 180vw, 100vw"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section m2" id="plans" aria-labelledby="plans-h">
+    <div class="wrap stack-6">
+      <div class="section-head">
+        <h2 id="plans-h">Yearly care plans</h2>
+        <p>Regular visits for the whole kitchen and laundry, with a discount on repairs.</p>
+      </div>
+      <div class="grid">
+        {plans.map((p) => (
+          <article
+            class:list={["card", "card--plan", "span-4", "c3", { "is-featured": p.featured }]}
+          >
+            <h3>
+              {p.name}
+              {p.featured && <span class="badge">Most homes</span>}
+            </h3>
+            <p class="muted">{p.blurb}</p>
+            <p class="price">
+              <span class="muted">from</span>
+              <span class="t-stat">{zar(p.price.fromZar)}</span>
+              <span class="muted">a year</span>
+            </p>
+            <a class:list={["btn", p.featured ? "btn--primary" : "btn--secondary"]} href="#book">
+              Ask about {p.name}
+            </a>
+            <ul class="checks">
+              {p.items.map((i) => (
+                <li>{i}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="faq-h">Appliance care questions</h2>
+        <p>
+          Something else?{" "}
+          <a class="link" href={whatsappHref()} rel="noopener">
+            Send us a WhatsApp
+          </a>
+          .
+        </p>
+      </div>
+      <div class="faq span-6 start-7">
+        {faqs.map((f) => (
+          <div class="faq__item">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section m2" id="book" aria-labelledby="book-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="book-h">Service booking</h2>
+          <p>
+            Send the form and it opens WhatsApp with your details filled in. We send a fixed quote
+            and confirm a time.
+          </p>
+        </div>
+        <dl class="contact-list">
+          <dt>Phone</dt>
+          <dd>
+            <a class="link" href={`tel:${business.phone.e164}`}>
+              {business.phone.display}
+            </a>
+          </dd>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a class="link wa-link" href={whatsappHref()} rel="noopener">
+              <img
+                class="ic ic-24"
+                src="/assets/icons/whatsapp.svg"
+                alt=""
+                width="24"
+                height="24"
+                data-source="supplier"
+                data-subject="icon"
+              />
+              Message us on WhatsApp
+            </a>
+          </dd>
+          <dt>Email</dt>
+          <dd>
+            <a class="link" href={`mailto:${business.email}`}>
+              {business.email}
+            </a>
+          </dd>
+          {business.hours.map((h) => (
+            <>
+              <dt>{h.days}</dt>
+              <dd>
+                {h.opens} to {h.closes}
+              </dd>
+            </>
+          ))}
+        </dl>
+      </div>
+      <div class="span-6 start-7">
+        <BookingForm
+          button="Send the booking"
+          topic="service"
+          options={[...services.map((s) => s.title), "A yearly care plan", "Several appliances"]}
+          intro="Hi, I'd like to book an appliance care service."
+        />
+      </div>
+    </div>
+  </section>
+</TasteLayout>

@@ -1,119 +1,74 @@
 ---
+import "../styles/landing.css";
 import Layout from "../layouts/Layout.astro";
 import ContactCTAs from "../components/ContactCTAs.astro";
 import FAQ from "../components/FAQ.astro";
-import { business, callOutFeeText, isPlaceholder, notVatRegistered } from "../lib/business";
+import { business, isPlaceholder } from "../lib/business";
 import { getFaqs } from "../lib/faqs";
 
-const fee = callOutFeeText();
+const fee = Number(business.callOutFee.amountZar);
+const feeKnown = Number.isFinite(fee) && fee > 0 && !isPlaceholder(business.callOutFee.amountZar);
 const deducted = business.callOutFee.deductedFromRepair === true;
-const faqs = await getFaqs({ topic: "pricing" });
-const title = `Call-out Fee & Pricing | ${business.tradingName}`;
-const description = `Our call-out fee is ${fee}. What it covers, how repair quotes work, how to pay, and how cleaning and care plans are priced.`;
-const smegApproved = !isPlaceholder(business.smeg.authLabel);
+const faqs = (await getFaqs({ topic: "pricing" })).filter((f) => f.id !== "call-out-fee");
 ---
 
-<Layout title={title} description={description}>
-  <section class="page-hero">
+<Layout
+  title={`Call-out fee and pricing | ${business.tradingName}`}
+  description="How our call-out fee works: what it covers, when we quote and how you pay."
+>
+  <section class="lp-hero">
     <div class="wrap">
-      <nav aria-label="Breadcrumb" class="crumbs">
+      <nav aria-label="Breadcrumb" class="lp-crumbs">
         <a href="/">Home</a> / Pricing
       </nav>
       <span class="eyebrow">Pricing</span>
-      <h1>What a repair costs, before you book</h1>
+      <h1>Our call-out fee, and how pricing works</h1>
       <p class="lead">
-        You know the call-out fee before you book, and we quote for the repair before doing
-        anything. No repair is done or charged without your go-ahead.
+        We tell you the call-out fee before you book. We quote the repair before we start it.
       </p>
+      <ContactCTAs variant="hero" pageType="pricing" position="pricing-hero" />
     </div>
   </section>
 
-  <section class="soft">
-    <div class="wrap page-grid">
-      <div class="prose">
-        <h2>The call-out fee: {fee}</h2>
-        <p>
-          The call-out fee covers a technician coming to your home and finding the fault.
-          {deducted
-            ? " If you go ahead with the repair, it is deducted from the repair price."
-            : " It is charged separately from the repair, whether or not you go ahead with the repair."}
-        </p>
-
-        <h2>How repair quotes work</h2>
-        <p>
-          Once we've found the fault, we tell you what the repair will cost before we do anything.
-          You decide whether to go ahead. If the repair would cost a large share of a new appliance,
-          or the appliance has failed before, we'll tell you plainly so you can weigh it up.
-        </p>
-        <p>
-          If a part needs to be ordered, we tell you, and we come back to fit it once it arrives.
-        </p>
-
-        {smegApproved && (
-          <>
-            <h2>SMEG appliances under warranty</h2>
-            <p>
-              As a {business.smeg.authLabel}, we log warranty claims with SMEG on your behalf and
-              manage the repair. SMEG decides what its warranty covers.{" "}
-              <a href="/smeg-authorised-service-agent/">How SMEG warranty repairs work</a>.
-            </p>
-          </>
-        )}
-
-        <h2>Cleaning, servicing and care plans</h2>
-        <p>
-          Deep cleans and services are quoted per appliance before we book. Care-plan prices are
-          available on request. See{" "}
-          <a href="/services/appliance-deep-cleaning/">appliance deep cleaning</a> and{" "}
-          <a href="/#plans">care plans</a>.
-        </p>
-
-        <h2>Paying</h2>
-        <p>By EFT or card on completion. Care plans can be paid annually upfront.</p>
-        {notVatRegistered() && (
-          <p>We are not registered for VAT, so no VAT is added to our prices.</p>
-        )}
-
-        <h2>Guarantee</h2>
-        <p>
-          Repairs carry a guarantee on parts and labour of at least 3 months under the Consumer
-          Protection Act, or longer where we say so in writing.{" "}
-          <a href="/guarantee/">What the guarantee covers</a>.
-        </p>
+  <section>
+    <div class="wrap lp-grid">
+      <div class="lp-copy">
+        <h2 class="lp-h2">How it works</h2>
+        <ol class="lp-steps">
+          <li>You tell us the appliance, the brand, what it is doing and your suburb.</li>
+          <li>A technician visits and diagnoses the fault. The call-out fee covers this visit.</li>
+          <li>If there is a repair to do, we quote it. You decide whether to go ahead.</li>
+          <li>You pay by EFT or card on completion.</li>
+        </ol>
       </div>
       <aside>
-        <div class="side-card">
-          <h2>At a glance</h2>
-          <ul>
-            <li>Call-out fee: {fee}</li>
-            <li>
-              {deducted
-                ? "Deducted from the repair if you go ahead"
-                : "Charged separately from the repair"}
-            </li>
-            <li>Repair quoted before any work starts</li>
-            <li>Cleaning and servicing quoted per appliance</li>
-            {notVatRegistered() && <li>Not VAT-registered: no VAT added</li>}
-          </ul>
-        </div>
+        {feeKnown && (
+          <div class="lp-card">
+            <h2>Call-out fee</h2>
+            <p class="lp-fee">R {fee}</p>
+            <p>
+              Covers the visit and diagnosis.{" "}
+              {deducted ? "Deducted from the repair cost." : "Not deducted from the repair cost."}
+            </p>
+          </div>
+        )}
       </aside>
     </div>
   </section>
 
   {faqs.length > 0 && (
-    <section>
+    <section class="soft">
       <div class="wrap">
-        <h2 class="page-h2">Questions about cost</h2>
+        <h2 class="lp-h2">Pricing questions</h2>
         <FAQ entries={faqs} />
       </div>
     </section>
   )}
 
-  <section class="soft">
+  <section>
     <div class="wrap center">
-      <h2 class="page-h2">Ready to book?</h2>
-      <p class="lead">Tell us the appliance and what it's doing. We'll confirm a time with you.</p>
-      <div class="center-ctas">
+      <h2 class="lp-h2">Ask us before you book</h2>
+      <div class="lp-center-ctas">
         <ContactCTAs variant="inline" pageType="pricing" position="pricing-footer" />
       </div>
     </div>

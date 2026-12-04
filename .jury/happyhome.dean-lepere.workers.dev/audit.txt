@@ -1,0 +1,14 @@
+WARN  /                             6 em/en dash(es) in visible text (read as AI tell; rewrite)
+WARN  /appliance-care/              8 em/en dash(es) in visible text (read as AI tell; rewrite)
+WARN  /                             ttf/otf font shipped: ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_Ncs2Za4Q.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcgWZa4Q.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcbWFa4Q.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcVGFa4Q.ttf (use woff2)
+WARN  /appliance-care/              ttf/otf font shipped: ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_Ncs2Za4Q.ttf (use woff2)
+WARN  /appliance-care/              ttf/otf font shipped: ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcgWZa4Q.ttf (use woff2)
+WARN  /appliance-care/              ttf/otf font shipped: ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcbWFa4Q.ttf (use woff2)
+WARN  /appliance-care/              ttf/otf font shipped: ieVq2YZDLWuGJpnzaiwFXS9tYvBRzyFLlZg_f_NcVGFa4Q.ttf (use woff2)
+
+2 pages crawled from https://happyhome.dean-lepere.workers.dev/
+heaviest page /: ~994 KB | html 6 | JS 25 (gz) | CSS 56 (gz) | fonts 223 | images 683
+0 FAIL, 10 WARN

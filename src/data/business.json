@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of truth for every business fact the site publishes. Never hard-code these values in pages. Values in double curly braces are not yet supplied by the owner (see GitHub issue #1): pages hide them, and the production build fails if one would still be shown. Phone, WhatsApp and email were taken from the Bigin organisation profile on 28 Nov 2026; the owner chose info@happyappliances.co.za as the public email, and should confirm that the mobile number is on WhatsApp. Owner supplied on 4 Dec 2026: call-out fee R700 (not VAT-registered, charged separately from the repair), founded 2023, Google Business Profile link.",
+  "$comment": "Single source of truth for every business fact the site publishes. Never hard-code these values in pages. Values in double curly braces are not yet supplied by the owner (see GitHub issue #1): pages hide them, and the production build fails if one would still be shown. Phone, WhatsApp and email were taken from the Bigin organisation profile on 28 Nov 2026; the owner chose info@happyappliances.co.za as the public email,. On 3 Dec 2026 the owner changed the WhatsApp number to +1 (555) 703-4293 and asked that it is never shown on the site: pages link to it (whatsappHref) and must not print whatsapp.display. Owner supplied on 4 Dec 2026: not VAT-registered, founded 2023, Google Business Profile link, approved SMEG wording \"SMEG Authorised Service Agent\" and SMEG logo use (issue #2).",
   "legalName": "Happy Home Appliance Repairs (Pty) Ltd",
   "tradingName": "Happy Appliances",
   "registrationNumber": "{{CIPC_REGISTRATION_NUMBER}}",
@@ -9,8 +9,8 @@
     "e164": "+27216908192"
   },
   "whatsapp": {
-    "display": "066 418 8555",
-    "e164": "+27664188555"
+    "display": "+1 (555) 703-4293",
+    "e164": "+15557034293"
   },
   "email": "info@happyappliances.co.za",
   "address": {
@@ -27,17 +27,64 @@
       "days": "Mon to Fri",
       "opens": "08:00",
       "closes": "17:00"
-    },
-    {
-      "days": "Sat",
-      "opens": "08:00",
-      "closes": "12:00"
     }
   ],
   "callOutFee": {
     "amountZar": 700,
     "includesVat": false,
     "deductedFromRepair": false
+  },
+  "carePricing": {
+    "$comment": "Appliance Care prices from the owner (Dec 2026). Starting prices in rand; shown as \"From R …\".",
+    "services": {
+      "oven": {
+        "fromZar": 1690,
+        "time": "1.5 to 2 hours",
+        "note": "Double ovens, built-in ovens or heavily burnt-on grime may be higher."
+      },
+      "dishwasher": {
+        "fromZar": 600,
+        "time": "45 to 75 minutes",
+        "note": "Covers filter, sump, spray arms and descaling."
+      },
+      "washer": {
+        "fromZar": 550,
+        "time": "40 to 70 minutes",
+        "note": "Covers door seal, drum, pump filter and checks. Excessive mould may incur a surcharge."
+      },
+      "hood": {
+        "fromZar": 850,
+        "time": "30 to 70 minutes",
+        "note": "Carbon filter replacement is not included.",
+        "extra": {
+          "label": "Carbon filter replacement",
+          "minZar": 150,
+          "maxZar": 300
+        }
+      },
+      "dryer": {
+        "fromZar": 990,
+        "time": "30 to 60 minutes",
+        "note": "Covers lint trap, housing, condenser and vent. Long vent runs may incur a surcharge."
+      }
+    },
+    "plans": {
+      "essentials": {
+        "fromZar": 1250
+      },
+      "family": {
+        "fromZar": 2100
+      },
+      "landlord": {
+        "fromZar": 2400,
+        "note": "Quoted based on portfolio size."
+      }
+    },
+    "notes": [
+      "Parts are excluded from the prices above (e.g. carbon filters, door seals, hoses, pumps) and will be quoted on-site before fitting.",
+      "Surcharges may apply for excessive grime (R 100 to R 200), hard-to-access areas (including certain Hout Bay properties or difficult access), long tumble dryer vent runs, or after-hours callouts.",
+      "Prices shown are starting prices and may vary depending on the condition, brand, model or accessibility of your appliance."
+    ]
   },
   "guaranteeMonths": "{{GUARANTEE_MONTHS}}",
   "foundedYear": 2023,

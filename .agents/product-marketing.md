@@ -12,7 +12,7 @@ tags:
 
 # Product Marketing Context
 
-**Document version:** v5
+**Document version:** v6
 **Last updated:** 2026-12-04
 
 Every marketing skill and every page on the site reads this first. Facts (fees, years, guarantee period, SMEG wording) still come only from `src/data/business.json`. This file sets the story those facts sit in.
@@ -183,6 +183,7 @@ With the SMEG wording live the score is about 9/10. To reach 10/10: add real Goo
 
 ## Changelog
 
+- v6 (2026-12-04) — Merged into main. Main's redesigned, repair-first homepage, Appliance Care page, pricing page and service pages replace the versions described in v1–v5; the SMEG agent, guarantee and reviews pages, SMEG FAQs and business facts are kept.
 - v5 (2026-12-04) — Added call-out fee (R 700, not VAT-registered, charged separately), founded 2023, Google rating 4.5 from 166 reviews and four verbatim reviews; logged the recent negative-review themes as a learning.
 - v4 (2026-12-04) — In-warranty SMEG repairs confirmed: we log the ticket with SMEG for the customer and manage the repair. Added SMEG agent page, guarantee page and six service pages.
 - v3 (2026-12-04) — SMEG logo (from smeg.com, see `brand/smeg/`) added to the SMEG section; "SMEG & Appliance Repairs" in the homepage title; SMEG FAQ published.

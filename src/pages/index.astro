@@ -1,854 +1,362 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Photo from "../components/Photo.astro";
-import ContactCTAs from "../components/ContactCTAs.astro";
-import FAQ from "../components/FAQ.astro";
-import { getFaqs } from "../lib/faqs";
-import Reviews from "../components/Reviews.astro";
-import { getReviews } from "../lib/reviews";
-import smegLogo from "../assets/brand/smeg-logo.svg?url";
-import {
-  business,
-  isPlaceholder,
-  hoursText,
-  yearsInBusiness,
-  callOutFeeText,
-  mailHref,
-  telHref,
-  whatsappHref,
-  whatsappNumber,
-} from "../lib/business";
+// Homepage, redesigned with the taste kit (public/assets/). Shell: src/components/taste/TasteLayout.astro.
+// Plan: service | hero photo, #repairs, statement (word-highlight), #how (photo-chapters), #care,
+// #faq, #book, footer close-type. Facts come from src/data/business.json.
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import TImg from "../components/taste/TImg.astro";
+import BookingForm from "../components/taste/BookingForm.astro";
+import { CARE } from "../components/sites/happyappliances/site";
+import { business, callOutFeeText, whatsappHref, zar } from "../lib/business";
 
-/*
- * Positioning (see .agents/product-marketing.md):
- * repairs are the main offer, cleaning and maintenance keep appliances running after that,
- * and care plans make the upkeep automatic. The page follows that order.
- */
+const fee = callOutFeeText();
+const care = business.carePricing.services;
+const ACTION = "Book a repair";
 
-// The SMEG block and trust line appear only once the owner approves the wording in issue #2.
-const smegApproved = !isPlaceholder(business.smeg.authLabel);
+const appliances = [
+  { name: "Washing machines", note: "Drain, spin, leak and mid-cycle faults" },
+  { name: "Tumble dryers", note: "Heating, drum and timer faults" },
+  { name: "Fridges and freezers", note: "Not cooling, frost build-up, leaks and door seals" },
+  { name: "Stoves, ovens and hobs", note: "Gas and electric" },
+  { name: "Microwaves", note: "Sparking, heating and door faults" },
+  { name: "Dishwashers", note: "Not draining, leaking or not cleaning" },
+];
 
-// Numbers come from src/data/business.json. A number that hasn't been supplied yet is left out.
-const stats = [
-  { value: yearsInBusiness(), label: "Years in business" },
-  { value: "6", label: "Appliance types repaired and serviced" },
-  { value: `${business.guaranteeMonths} mo`, label: "Guarantee on parts and labour" },
-].filter((st) => !isPlaceholder(st.value));
+const careRows = [
+  { name: "Oven deep clean", price: care.oven },
+  { name: "Dishwasher service", price: care.dishwasher },
+  { name: "Washing machine care", price: care.washer },
+  { name: "Extractor hood degrease", price: care.hood },
+  { name: "Tumble dryer safety clean", price: care.dryer },
+];
+const careFrom = Math.min(...careRows.map((r) => r.price.fromZar));
 
-const repairs = [
+const faqs = [
   {
-    icon: "i-oven",
-    name: "Ovens, stoves and hobs",
-    href: "/services/oven-stove-hob-repair/",
-    signs: "Not heating, uneven cooking, fan or element faults, door or seal problems",
+    q: "How do I book a repair?",
+    a: "Use the form on this page, call us or send a WhatsApp. Tell us the appliance, the brand and your suburb, and we'll confirm a time with you.",
   },
   {
-    icon: "i-fridge",
-    name: "Fridges and freezers",
-    href: "/services/fridge-freezer-repair/",
-    signs: "Not cooling, icing up, leaking water, unusual noises",
+    q: "What is the call-out fee?",
+    a: fee
+      ? `The call-out fee is ${fee}. We diagnose the fault at your home and quote before we do any repair work.`
+      : "We tell you the call-out fee before you book, so there are no surprises on the day.",
   },
   {
-    icon: "i-dish",
-    name: "Dishwashers",
-    href: "/services/dishwasher-repair/",
-    signs: "Not draining, dishes coming out dirty, leaking, error lights",
+    q: "Which areas of Cape Town do you serve?",
+    a: `We serve greater ${business.address.city}. Send us your suburb when you book and we'll confirm we can get to you.`,
   },
   {
-    icon: "i-washer",
-    name: "Washing machines",
-    href: "/services/washing-machine-tumble-dryer-repair/",
-    signs: "Won't spin or drain, leaking, door won't open",
-  },
-  {
-    icon: "i-dryer",
-    name: "Tumble dryers",
-    href: "/services/washing-machine-tumble-dryer-repair/",
-    signs: "Not heating, drum not turning, taking too long to dry",
-  },
-  {
-    icon: "i-hood",
-    name: "Extractor hoods",
-    href: "/services/oven-stove-hob-repair/",
-    signs: "Weak suction, fan or light not working",
+    q: "What does the repair guarantee cover?",
+    a: "It covers the work we did and the parts we fitted, for at least 3 months as the Consumer Protection Act requires. It doesn't cover a different fault, or damage caused afterwards by misuse, a power surge or a flood.",
   },
 ];
 
-const care = [
-  {
-    icon: "i-oven",
-    name: "Oven deep clean",
-    items: [
-      "Racks, glass, door seal and cavity",
-      "Door glass cleaned between panes",
-      "Fan, element, seal and hinge check",
-    ],
-  },
-  {
-    icon: "i-dish",
-    name: "Dishwasher service",
-    items: [
-      "Filter, sump and spray-arm clean",
-      "Descale and odour treatment",
-      "Hose and leak check",
-    ],
-  },
-  {
-    icon: "i-washer",
-    name: "Washing machine service",
-    items: ["Door seal and drawer clean", "Drum hygiene cycle", "Pump filter and inlet hose check"],
-  },
-  {
-    icon: "i-fridge",
-    name: "Fridge and freezer service",
-    items: [
-      "Condenser coil and vent clean",
-      "Door seal test",
-      "Drain-hole clearing and temperature check",
-    ],
-  },
-  {
-    icon: "i-hood",
-    name: "Extractor hood degrease",
-    items: ["Metal filters degreased", "Carbon filter replacement", "Fan and light check"],
-  },
-  {
-    icon: "i-dryer",
-    name: "Tumble dryer clean",
-    items: [
-      "Lint trap and housing clean",
-      "Vent hose and condenser clear",
-      "Heat and sensor check",
-    ],
-  },
-];
+const title = `Appliance repairs in ${business.address.city} | ${business.tradingName}`;
+const description = `${business.tradingName} repairs washing machines, tumble dryers, fridges, stoves, ovens, microwaves and dishwashers in homes across ${business.address.city}.${fee ? ` Call-out ${fee}.` : ""}`;
 
-// Homepage FAQs: the questions people ask before they book. The full list is on /faq/.
-const FAQ_IDS = [
-  "smeg-authorised",
-  "call-out-fee",
-  "quote-first",
-  "repair-or-replace",
-  "repair-guarantee",
-  "deep-clean-and-repair",
-  "how-often-service",
-];
-const faqs = (await getFaqs()).filter((e) => FAQ_IDS.includes(e.id));
-faqs.sort((a, b) => FAQ_IDS.indexOf(a.id) - FAQ_IDS.indexOf(b.id));
-
-const title = smegApproved
-  ? `SMEG & Appliance Repairs in Cape Town | ${business.tradingName}`
-  : `Appliance Repairs & Servicing in Cape Town | ${business.tradingName}`;
-const description = `${smegApproved ? `${business.smeg.authLabel}. ` : ""}Appliance repairs in Cape Town for ovens, hobs, fridges, dishwashers, washing machines and tumble dryers, plus deep cleaning, servicing and care plans. We quote before any work starts.`;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: business.tradingName,
+  legalName: business.legalName,
+  telephone: business.phone.e164,
+  email: business.email,
+  areaServed: { "@type": "City", name: business.address.city },
+  openingHoursSpecification: business.hours.map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.days.startsWith("Mon")
+      ? ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+      : ["Saturday"],
+    opens: h.opens,
+    closes: h.closes,
+  })),
+};
 ---
 
-<Layout title={title} description={description}>
-  <!-- ============ HERO ============ -->
-  <section class="hero hero-photo">
-    <div class="hero-media">
-      <Photo slot="hero" loading="eager" sizes="100vw" decorative />
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <span class="eyebrow">Appliance repairs in Cape Town</span>
-      <h1>
-        Get your appliance working again, <em>and keep it that way.</em>
-      </h1>
-      <p class="lead">
-        We repair ovens, hobs, fridges, dishwashers, washing machines, tumble dryers and extractor
-        hoods in your home. Then we can service and deep clean them, so they keep running.
-      </p>
-      <ContactCTAs variant="hero" pageType="home" position="hero" />
-      <div class="trust-row">
-        {smegApproved && (
-          <span>
-            <svg aria-hidden="true">
-              <use href="#i-shield"></use>
-            </svg>
-            {business.smeg.authLabel}
-          </span>
-        )}
-        <span>
-          <svg aria-hidden="true">
-            <use href="#i-check"></use>
-          </svg>
-          Call-out fee confirmed before you book
-        </span>
-        <span>
-          <svg aria-hidden="true">
-            <use href="#i-tool"></use>
-          </svg>
-          Quote before any work starts
-        </span>
-        <span>
-          <svg aria-hidden="true">
-            <use href="#i-shield"></use>
-          </svg>
-          Guarantee on parts and labour
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Numbers come from src/data/business.json (foundedYear, guaranteeMonths). -->
-  {stats.length >= 2 && (
-    <div class="stat-strip">
-      <div class="wrap stat-strip-inner">
-        {stats.map((st) => (
-          <div class="stat">
-            <strong>{st.value}</strong>
-            <small>{st.label}</small>
-          </div>
-        ))}
-      </div>
-    </div>
-  )}
-
-  <!-- ============ THREE WAYS WE HELP ============ -->
-  <section id="services">
+<TasteLayout
+  title={title}
+  description={description}
+  action={ACTION}
+  actionHref="#book"
+  hero={{ name: "hero-family-kitchen", sizes: "(max-width: 639px) 190vw, 100vw" }}
+  moments={["photo-chapters", "word-highlight"]}
+  close={false}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <TImg
+      name="hero-family-kitchen"
+      class="hero__bg"
+      alt="Dinner cooking on the hob in a warm family kitchen"
+      subject="kitchen"
+      style="--ly-pos: 50% 50%; --ly-pos-phone: 62% 50%"
+      sizes="(max-width: 639px) 190vw, 100vw"
+      eager
+    />
     <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">How we can help</span>
-        <h2>Repair it. Look after it. Stop worrying about it.</h2>
-        <p class="lead">
-          One team of appliance technicians for all three, so the people who service your appliances
-          are the people who repair them.
-        </p>
-      </div>
-      <div class="paths">
-        <a class="path reveal" href="#repairs">
-          <span class="path-step">1</span>
-          <h3>Repairs</h3>
-          <p class="path-for">Something has stopped working</p>
-          <p>
-            Tell us what it's doing. We confirm the call-out fee before we come and quote before we
-            start.
+      <div class="hero-text">
+        <div class="hero__text">
+          <h1 id="hero-h">Appliance repairs in {business.address.city}</h1>
+          <p class="hero__lead">
+            We repair washing machines, dryers, fridges, stoves, ovens, microwaves and dishwashers
+            in your home.
+            {fee && ` The call-out is ${fee}, and you get a quote before any repair work.`}
           </p>
-          <span class="link-arrow">Appliances we repair</span>
-        </a>
-        <a class="path reveal" href="#care">
-          <span class="path-step">2</span>
-          <h3>Deep cleaning and servicing</h3>
-          <p class="path-for">It works, but it's due some care</p>
-          <p>
-            A deep clean and a check-up by a repair technician, so small problems get caught before
-            they turn into expensive repairs.
-          </p>
-          <span class="link-arrow">See cleaning and servicing</span>
-        </a>
-        <a class="path reveal" href="#plans">
-          <span class="path-step">3</span>
-          <h3>Annual care plans</h3>
-          <p class="path-for">You'd rather not think about it</p>
-          <p>
-            We remind you when a visit is due and book it in. Plan members get priority repair
-            bookings.
-          </p>
-          <span class="link-arrow">Compare care plans</span>
-        </a>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#book">
+              {ACTION}
+            </a>
+            <a class="btn btn--secondary" href="#repairs">
+              See the appliances
+            </a>
+          </div>
+        </div>
+        <dl class="hero__facts">
+          {fee && (
+            <div>
+              <dt>Call-out</dt>
+              <dd>{fee}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Weekdays</dt>
+            <dd>
+              {business.hours[0]?.opens} to {business.hours[0]?.closes}
+            </dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>{business.phone.display}</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- ============ SMEG (shown once the wording is approved, issue #2) ============ -->
-  {smegApproved && (
-    <section class="soft" id="smeg">
-      <div class="wrap center">
-        {business.smeg.logoApproved && (
-          <img class="smeg-logo" src={smegLogo} alt="SMEG" width="144" height="29" />
-        )}
-        <span class="eyebrow">SMEG owners</span>
-        <h2>{business.smeg.authLabel}</h2>
-        <p class="lead">
-          {business.tradingName} is an independent company authorised by Smeg South Africa to
-          service and repair SMEG appliances, here in Cape Town.
-        </p>
-        <ul class="smeg-points" role="list">
-          <li>Authorised by Smeg South Africa</li>
-          <li>Warranty claims logged with SMEG for you</li>
-          <li>We manage the repair from start to finish</li>
-          <li>Out-of-warranty repairs under our own guarantee</li>
+  <section class="section t2" id="repairs" aria-labelledby="repairs-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="repairs-h">The appliances we repair</h2>
+          <p>Repaired where they stand. Something else? Ask us.</p>
+        </div>
+        <ul class="rows">
+          {appliances.map((a) => (
+            <li>
+              <span class="rows__name">
+                {a.name}
+                <small>{a.note}</small>
+              </span>
+            </li>
+          ))}
         </ul>
-        <a class="link-arrow" href="/smeg-authorised-service-agent/">
-          How SMEG warranty repairs work
-        </a>
       </div>
-    </section>
-  )}
-
-  <!-- ============ REPAIRS ============ -->
-  <section id="repairs" class:list={[{ soft: !smegApproved }]}>
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Repairs</span>
-        <h2>What's stopped working?</h2>
-        <p class="lead">
-          We come to you, find the fault and quote for the repair before doing anything. If it isn't
-          worth repairing, we'll say so.
-        </p>
-      </div>
-      <ul class="repair-grid" role="list">
-        {repairs.map((r) => (
-          <li class="repair reveal">
-            <div class="icon">
-              <svg aria-hidden="true">
-                <use href={`#${r.icon}`} />
-              </svg>
-            </div>
-            <div>
-              <h3>
-                <a href={r.href}>{r.name}</a>
-              </h3>
-              <p>{r.signs}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div class="center section-cta">
-        <ContactCTAs variant="inline" pageType="home" position="repairs" />
-      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .9">
+        <TImg
+          name="laundry-folded"
+          alt="Folded washing in a bright laundry room"
+          subject="kitchen"
+          sizes="(min-width: 1024px) 90vw, (max-width: 639px) 180vw, 100vw"
+        />
+      </figure>
     </div>
   </section>
 
-  <!-- ============ HOW A REPAIR WORKS ============ -->
-  <section class:list={[{ soft: smegApproved }]}>
+  <section
+    class="section statement"
+    id="promise"
+    data-moment="word-highlight"
+    aria-label="Repairs at home"
+  >
     <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">How a repair works</span>
-        <h2>Three steps, no surprises</h2>
-      </div>
-      <div class="steps steps-3">
-        <div class="step reveal">
-          <h3>Tell us what's wrong</h3>
-          <p>
-            Call, WhatsApp or use the form. Send the brand, the model and a photo or short video of
-            the fault if you can.
-          </p>
-        </div>
-        <div class="step reveal">
-          <h3>We find the fault and quote</h3>
-          <p>
-            The call-out fee is {callOutFeeText()}, confirmed before you book. We quote for the
-            repair before doing anything, and you decide. <a href="/pricing/">Pricing</a>.
-          </p>
-        </div>
-        <div class="step reveal">
-          <h3>Repaired and guaranteed</h3>
-          <p>
-            Repairs carry a guarantee on parts and labour of at least 3 months under the Consumer
-            Protection Act, or longer where we say so in writing.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CLEANING AND SERVICING ============ -->
-  <section id="care" class="soft">
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Deep cleaning and servicing</span>
-        <h2>Cleaned and checked by repair technicians</h2>
-        <p class="lead">
-          We're appliance technicians, not general cleaners. Every visit includes a health check, so
-          small problems get caught before they turn into expensive repairs. Prices are quoted per
-          appliance.
-        </p>
-      </div>
-
-      <div class="services-grid">
-        {care.map((c) => (
-          <article class="service reveal">
-            <div class="icon">
-              <svg aria-hidden="true">
-                <use href={`#${c.icon}`} />
-              </svg>
-            </div>
-            <h3>{c.name}</h3>
-            <ul>
-              {c.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
-      <p class="center care-links">
-        <a class="link-arrow" href="/services/appliance-deep-cleaning/">
-          Deep cleaning in detail
-        </a>
-        <a class="link-arrow" href="/services/preventative-maintenance/">
-          Preventative maintenance
-        </a>
+      <p class="t-label">Repairs at home</p>
+      <p class="mo-wh__text" role="group">
+        Your appliance is repaired where it stands, in your kitchen or laundry. It goes to the
+        workshop only when the repair needs it, and we tell you <strong>before</strong> it leaves.
       </p>
     </div>
   </section>
 
-  <!-- ============ CARE PLANS ============ -->
-  <section id="plans">
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Annual care plans</span>
-        <h2>We remember, so you don't have to</h2>
-        <p class="lead">
-          Regular servicing on a schedule. We remind you when a visit is due and book it in, and
-          plan members get priority repair bookings.
-        </p>
+  <section class="section" id="how" data-moment="photo-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head">
+        <h2 id="how-h">How a repair works</h2>
+        <p>Three steps from your call to an appliance that works again.</p>
       </div>
-      <!-- EDIT: owner to confirm plan names, prices and inclusions -->
-      <div class="plans">
-        <div class="plan reveal">
-          <h3>Essentials</h3>
-          <p>For smaller homes and flats.</p>
-          <div class="amount">
-            Price on request <small>per year</small>
-          </div>
-          <ul>
-            <li>1 visit per year</li>
-            <li>Up to 2 appliances</li>
-            <li>Health report</li>
-            <li>10% off repairs</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost">
-            Ask about Essentials
-          </a>
-        </div>
-        <div class="plan featured reveal">
-          <h3>Family Home</h3>
-          <p>The full kitchen and laundry, covered.</p>
-          <div class="amount">
-            Price on request <small>per year</small>
-          </div>
-          <ul>
-            <li>2 visits per year</li>
-            <li>Up to 5 appliances</li>
-            <li>Health report and reminders</li>
-            <li>15% off repairs</li>
-            <li>Priority booking</li>
-          </ul>
-          <a href="#contact" class="btn btn-primary">
-            Ask about Family Home
-          </a>
-        </div>
-        <div class="plan reveal">
-          <h3>Landlord &amp; Airbnb</h3>
-          <p>For rentals and holiday lets.</p>
-          <div class="amount">
-            Price on request <small>per year</small>
-          </div>
-          <ul>
-            <li>Visits between guests or tenants</li>
-            <li>Multiple properties</li>
-            <li>Photo report for your records</li>
-            <li>Priority repair callouts</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost">
-            Ask about Landlord &amp; Airbnb
-          </a>
-        </div>
-      </div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic">
+            <TImg
+              name="fridge-stocked"
+              alt="Neatly stocked fridge filled with fresh food"
+              subject="kitchen"
+              sizes="(max-width: 639px) 260vw, 100vw"
+            />
+          </figure>
+          <h3>Call or WhatsApp us</h3>
+          <p>
+            Tell us the appliance, the brand and the fault. A technician talks it through with you
+            on the phone first.
+          </p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic">
+            <TImg
+              name="ha-kitchen"
+              alt="A sunlit family kitchen with a gas range, a wall microwave and a double-door fridge"
+              subject="kitchen"
+              sizes="(max-width: 639px) 260vw, 100vw"
+            />
+          </figure>
+          <h3>A technician visits</h3>
+          <p>
+            If it needs a look, a technician comes to your home{fee && ` for the ${fee} call-out`},
+            finds the fault and quotes before any repair work.
+          </p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic">
+            <TImg
+              name="oven-sunday-lunch"
+              alt="Freshly roasted meal beside a clean built-in oven"
+              subject="kitchen"
+              sizes="(max-width: 639px) 260vw, 100vw"
+            />
+          </figure>
+          <h3>The repair, done at home</h3>
+          <p>
+            Most repairs are done at your home. When it's finished, you check it works and tell us
+            how we did.
+          </p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ============ WHY US ============ -->
-  <section id="why" class="soft">
-    <div class="wrap why-grid">
-      <div>
-        <span class="eyebrow">Why {business.tradingName}</span>
-        <h2>The fault is rarely the hard part</h2>
-        <p class="lead">
-          When the oven or the fridge stops, the house slows down around it. The harder part is
-          letting a stranger into your home without knowing what it will cost or whether the
-          appliance is worth saving. We take those questions off the table first.
-        </p>
-        <div class="why-list">
-          <div class="why-item reveal">
-            <div class="icon">
-              <svg aria-hidden="true">
-                <use href="#i-check" />
-              </svg>
-            </div>
-            <div>
-              <h3>You know the cost before we start</h3>
-              <p>
-                The call-out fee is confirmed before you book, and we quote for the repair before
-                doing anything.
-              </p>
-            </div>
-          </div>
-          <div class="why-item reveal">
-            <div class="icon">
-              <svg aria-hidden="true">
-                <use href="#i-tool" />
-              </svg>
-            </div>
-            <div>
-              <h3>Straight advice on repair or replace</h3>
-              <p>
-                If the repair is a large share of what a new appliance would cost, or it keeps
-                failing, we'll tell you plainly.
-              </p>
-            </div>
-          </div>
-          <div class="why-item reveal">
-            <div class="icon">
-              <svg aria-hidden="true">
-                <use href="#i-shield" />
-              </svg>
-            </div>
-            <div>
-              <h3>Guaranteed workmanship</h3>
-              <p>
-                Every repair carries a guarantee on parts and labour of at least 3 months under the
-                Consumer Protection Act, or longer where we say so in writing. If the same fault
-                comes back in that time, we come back.
-              </p>
-            </div>
-          </div>
+  <section class="section t2" id="care" aria-labelledby="care-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="care-h">Appliance care from {zar(careFrom)}</h2>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SUCCESS BAND ============ -->
-  <section class="band">
-    <div class="wrap band-grid">
-      <div class="band-photo">
-        <Photo slot="living-morning" sizes="(min-width: 900px) 50vw, 100vw" decorative />
-      </div>
-      <div class="band-copy">
-        <span class="eyebrow">Made for real kitchens</span>
-        <h2>The kitchen works. You stop thinking about it.</h2>
-        <p>
-          Good appliances disappear into the day: coffee on time, dinner on the table, a fridge that
-          just keeps things cold. We repair and look after the appliances at the centre of your
-          home, so you can get back to using them.
-        </p>
-        <a class="link-arrow" href="#contact">
-          Tell us what you need
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ REVIEWS (real Google reviews, src/data/reviews.json) ============ -->
-  <section id="reviews" class="soft">
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Reviews</span>
-        <h2>In our customers' words</h2>
-      </div>
-      <Reviews reviews={getReviews().slice(0, 3)} />
-    </div>
-  </section>
-
-  <!-- ============ SERVICE AREAS ============ -->
-  <section class="band band-reverse">
-    <div class="wrap band-grid">
-      <div class="band-copy">
-        <span class="eyebrow">Where we work</span>
-        <h2>Close to home, wherever home is</h2>
-        <p>
-          We concentrate on the Atlantic Seaboard, Constantia and its neighbours, and the Southern
-          Suburbs, so a technician is rarely far away.
-        </p>
-        <ul class="area-regions">
-          <li>
-            <a href="/areas-we-serve/#atlantic-seaboard">Atlantic Seaboard</a>
-            <span>Sea Point, Green Point, Camps Bay, Clifton, Hout Bay</span>
-          </li>
-          <li>
-            <a href="/areas-we-serve/#constantia">Constantia &amp; surrounds</a>
-            <span>Constantia, Bishopscourt, Meadowridge</span>
-          </li>
-          <li>
-            <a href="/areas-we-serve/#southern-suburbs">Southern Suburbs</a>
-            <span>Claremont, Newlands, Rondebosch, Wynberg, Plumstead</span>
-          </li>
+        <ul class="rows">
+          {careRows.map((r) => (
+            <li>
+              <span class="rows__name">
+                {r.name}
+                <small>About {r.price.time}</small>
+              </span>
+              <span class="rows__value">from {zar(r.price.fromZar)}</span>
+            </li>
+          ))}
         </ul>
-        <a class="link-arrow" href="/areas-we-serve/">
-          All areas we serve
-        </a>
+        <p>
+          <a class="btn btn--secondary" href={CARE}>
+            See appliance care
+          </a>
+        </p>
       </div>
-      <div class="band-photo">
-        <Photo slot="living-family" sizes="(min-width: 900px) 50vw, 100vw" decorative />
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .9">
+        <TImg
+          name="ha-hero-3"
+          alt="A gas hob and built-in oven under an extractor hood in late afternoon light"
+          subject="kitchen"
+          sizes="(min-width: 1024px) 90vw, (max-width: 639px) 180vw, 100vw"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="faq-h">Repair questions</h2>
+        <p>Something else? Call {business.phone.display}.</p>
+      </div>
+      <div class="faq span-6 start-7">
+        {faqs.map((f) => (
+          <div class="faq__item">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section id="faq" class="soft">
-    <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Questions</span>
-        <h2>Before you book</h2>
-      </div>
-      <FAQ entries={faqs} />
-      <p class="center faq-more">
-        <a class="link-arrow" href="/faq/">
-          All questions and answers
-        </a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact-box">
-        <div>
-          <span class="eyebrow" style="color:var(--accent)">
-            Book a repair or service
-          </span>
-          <h2>Tell us what's going on</h2>
-          <p class="lead">
-            A repair, a service or a care plan: send us the details and we'll come back to you with
-            the call-out fee and a time.
+  <section class="section" id="book" aria-labelledby="book-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="book-h">Repair booking</h2>
+          <p>
+            Send the form and it opens WhatsApp with your details filled in. We confirm a time with
+            you.
           </p>
-          <div class="contact-details">
-            <a href={telHref()}>
-              <svg>
-                <use href="#i-phone" />
-              </svg>{" "}
+        </div>
+        <dl class="contact-list">
+          <dt>Phone</dt>
+          <dd>
+            <a class="link" href={`tel:${business.phone.e164}`}>
               {business.phone.display}
             </a>
-            <a href={whatsappHref()} target="_blank" rel="noopener">
-              <svg>
-                <use href="#i-whatsapp" />
-              </svg>{" "}
-              WhatsApp us
+          </dd>
+          <dt>WhatsApp</dt>
+          <dd>
+            <a class="link wa-link" href={whatsappHref()} rel="noopener">
+              <img
+                class="ic ic-24"
+                src="/assets/icons/whatsapp.svg"
+                alt=""
+                width="24"
+                height="24"
+                data-source="supplier"
+                data-subject="icon"
+              />
+              Message us on WhatsApp
             </a>
-            <a href={mailHref()}>
-              <svg>
-                <use href="#i-mail" />
-              </svg>{" "}
+          </dd>
+          <dt>Email</dt>
+          <dd>
+            <a class="link" href={`mailto:${business.email}`}>
               {business.email}
             </a>
-            <div>
-              <svg>
-                <use href="#i-clock" />
-              </svg>{" "}
-              {hoursText()}
-            </div>
-          </div>
-        </div>
-
-        <!-- This form opens WhatsApp with the details filled in, so no server is needed. -->
-        <form id="quote-form" data-whatsapp={whatsappNumber()} data-business={business.tradingName}>
-          <div class="row">
-            <label>
-              Name
-              <input name="name" required autocomplete="name" />
-            </label>
-            <label>
-              Phone
-              <input name="phone" type="tel" required autocomplete="tel" />
-            </label>
-          </div>
-          <div class="row">
-            <label>
-              Suburb
-              <input name="suburb" required />
-            </label>
-            <label>
-              What do you need?
-              <select name="service">
-                <optgroup label="Repair: something's not working">
-                  <option>Repair: oven, stove or hob</option>
-                  <option>Repair: fridge or freezer</option>
-                  <option>Repair: dishwasher</option>
-                  <option>Repair: washing machine</option>
-                  <option>Repair: tumble dryer</option>
-                  <option>Repair: extractor hood</option>
-                </optgroup>
-                <optgroup label="Deep cleaning and servicing">
-                  <option>Oven deep clean</option>
-                  <option>Dishwasher service</option>
-                  <option>Washing machine service</option>
-                  <option>Fridge and freezer service</option>
-                  <option>Extractor hood degrease</option>
-                  <option>Tumble dryer clean</option>
-                  <option>Several appliances</option>
-                </optgroup>
-                <optgroup label="Care plans">
-                  <option>Annual care plan</option>
-                </optgroup>
-              </select>
-            </label>
-          </div>
-          <label>
-            Brand, model and what the appliance is doing<textarea name="notes"></textarea>
-          </label>
-          <label class="consent">
-            <input type="checkbox" required /> I agree that {business.tradingName} may use these
-            details to contact me about my request.
-          </label>
-          <button
-            class="btn btn-primary"
-            type="submit"
-            style="justify-content:center;background:var(--accent);color:#3b2500"
-          >
-            Send via WhatsApp
-          </button>
-        </form>
+          </dd>
+          {business.hours.map((h) => (
+            <>
+              <dt>{h.days}</dt>
+              <dd>
+                {h.opens} to {h.closes}
+              </dd>
+            </>
+          ))}
+        </dl>
+      </div>
+      <div class="span-6 start-7">
+        <BookingForm
+          button="Send the booking"
+          topic="appliance"
+          options={[...appliances.map((a) => a.name)]}
+          intro="Hi, I'd like to book a repair."
+        />
       </div>
     </div>
   </section>
-</Layout>
+</TasteLayout>
 
-<style>
-  .paths {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-top: 48px;
-  }
-  .path {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 28px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    color: inherit;
-    text-decoration: none;
-    transition:
-      border-color 0.2s ease,
-      transform 0.2s ease;
-  }
-  .path:hover,
-  .path:focus-visible {
-    border-color: var(--brand);
-    transform: translateY(-2px);
-  }
-  .path:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-  }
-  .path h3 {
-    margin: 6px 0 0;
-  }
-  .path p {
-    color: var(--muted);
-    margin: 0;
-  }
-  .path .path-for {
-    color: var(--brand);
-    font-weight: 600;
-  }
-  .path .link-arrow {
-    margin-top: auto;
-    padding-top: 12px;
-  }
-  .path-step {
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--soft);
-    color: var(--brand);
-    font-weight: 700;
-  }
-  .repair-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 18px;
-    margin: 48px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .repair {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    padding: 22px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-  .repair h3 {
-    margin: 0 0 4px;
-    font-size: 1.1rem;
-  }
-  .repair p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-  .repair .icon {
-    flex: none;
-  }
-  .section-cta {
-    margin-top: 36px;
-  }
-  .section-cta :global(.ctas) {
-    justify-content: center;
-  }
-  .steps-3 {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .smeg-logo {
-    display: block;
-    width: 144px;
-    height: auto;
-    margin: 0 auto 28px;
-  }
-  .smeg-points {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    max-width: 960px;
-    margin: 28px auto 28px;
-    padding: 0;
-    list-style: none;
-  }
-  .smeg-points li {
-    padding: 16px 18px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    font-weight: 600;
-  }
-  @media (max-width: 860px) {
-    .smeg-points {
-      grid-template-columns: 1fr 1fr;
+<style is:global>
+  /* Phones: these sections take the height of their content instead of two full screens,
+     so there is no empty band around the photo. Desktop keeps one section per screen. */
+  @media (max-width: 639px) {
+    main > #repairs,
+    main > #care,
+    main > #book {
+      height: auto;
     }
-  }
-  .repair h3 a {
-    color: inherit;
-  }
-  .care-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 32px;
-    margin-top: 32px;
-  }
-  .faq-more {
-    margin-top: 24px;
-  }
-  @media (max-width: 860px) {
-    .paths,
-    .steps-3 {
-      grid-template-columns: 1fr;
+    main > #repairs > .wrap,
+    main > #care > .wrap,
+    main > #book > .wrap {
+      row-gap: var(--s-6);
     }
   }
 </style>
-
-<script>
-  // Turn the quote form into a pre-filled WhatsApp message (no server needed).
-  const form = document.getElementById("quote-form") as HTMLFormElement | null;
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const f = new FormData(form);
-    const number = form.dataset.whatsapp ?? "";
-    const name = form.dataset.business ?? "";
-    const msg =
-      `Hi ${name}, I'd like to book.\n\n` +
-      `Name: ${f.get("name")}\nPhone: ${f.get("phone")}\nSuburb: ${f.get("suburb")}\n` +
-      `Need: ${f.get("service")}\nDetails: ${f.get("notes") || "-"}`;
-    window.open(`https://wa.me/${number}?text=${encodeURIComponent(msg)}`, "_blank");
-  });
-</script>

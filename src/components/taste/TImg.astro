@@ -1,0 +1,37 @@
+---
+/**
+ * A plain <img> with a WebP srcset, for the taste-kit pages. The kit's CSS styles the <img> itself
+ * (.hero__bg, .pl-photo img, .mo-ph__pic img), so this never wraps it in <picture>.
+ * `name` is a file in src/assets/lifestyle/ that is recorded in src/data/photos.json.
+ */
+import { sources } from "./images";
+
+interface Props {
+  name: string;
+  alt: string;
+  subject: string;
+  class?: string;
+  sizes?: string;
+  eager?: boolean;
+  style?: string;
+}
+
+const { name, alt, subject, class: className, sizes = "100vw", eager = false, style } = Astro.props;
+const img = await sources(name);
+---
+
+<img
+  class={className}
+  src={img.src}
+  srcset={img.srcset}
+  sizes={sizes}
+  width={img.width}
+  height={img.height}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  decoding={eager ? "sync" : "async"}
+  fetchpriority={eager ? "high" : undefined}
+  style={style}
+  data-source="client"
+  data-subject={subject}
+/>

@@ -36,6 +36,7 @@ export interface Business {
     includesVat: string | boolean;
     deductedFromRepair: string | boolean;
   };
+  carePricing: CarePricing;
   guaranteeMonths: string | number;
   foundedYear: string | number;
   technicianCount: string | number;
@@ -46,7 +47,31 @@ export interface Business {
   sameAs: string[];
 }
 
+export interface CareServicePrice {
+  fromZar: number;
+  time: string;
+  note: string;
+  extra?: { label: string; minZar: number; maxZar: number };
+}
+
+export interface CarePricing {
+  services: Record<"oven" | "dishwasher" | "washer" | "hood" | "dryer", CareServicePrice>;
+  plans: Record<"essentials" | "family" | "landlord", { fromZar: number; note?: string }>;
+  notes: string[];
+}
+
 export const business: Business = data;
+
+/** Rand amount in house style: "R 850", "R 1,250". */
+export function zar(amount: number): string {
+  return `R ${amount.toLocaleString("en-US")}`;
+}
+
+/** The call-out fee, e.g. "R 700". Empty while the fee is a placeholder. */
+export function callOutFeeText(): string {
+  const { amountZar } = business.callOutFee;
+  return isPlaceholder(amountZar) ? "" : zar(Number(amountZar));
+}
 
 /** `tel:` link in international format, e.g. tel:+27211234567. */
 export function telHref(): string {
@@ -89,13 +114,6 @@ export function yearsInBusiness(now: Date = new Date()): string {
     return String(business.foundedYear);
   }
   return `${now.getFullYear() - year}+`;
-}
-
-/** "R 700", or the placeholder text while the fee has not been supplied. */
-export function callOutFeeText(): string {
-  const fee = business.callOutFee.amountZar;
-  if (isPlaceholder(fee)) return String(fee);
-  return `R ${Number(fee).toLocaleString("en-ZA")}`;
 }
 
 /** True once the owner has said the business is not VAT-registered (vatNumber is an empty string). */
