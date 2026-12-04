@@ -6,7 +6,9 @@ import TasteLayout from "../components/taste/TasteLayout.astro";
 import TImg from "../components/taste/TImg.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
 import { CARE } from "../components/sites/happyappliances/site";
-import { business, callOutFeeText, whatsappHref, zar } from "../lib/business";
+import { business, callOutFeeText, isPlaceholder, whatsappHref, zar } from "../lib/business";
+import { getReviews, googleRating, reviewMonth } from "../lib/reviews";
+import smegLogo from "../assets/brand/smeg-logo.svg?url";
 
 const fee = callOutFeeText();
 const care = business.carePricing.services;
@@ -50,6 +52,18 @@ const faqs = [
     a: "It covers the work we did and the parts we fitted, for at least 3 months as the Consumer Protection Act requires. It doesn't cover a different fault, or damage caused afterwards by misuse, a power surge or a flood.",
   },
 ];
+
+// SMEG section: only with the approved wording (issue #2). Reviews: real Google reviews, word for word.
+const smegLabel = isPlaceholder(business.smeg.authLabel) ? "" : business.smeg.authLabel;
+const reviews = getReviews().slice(0, 3);
+const gbp = isPlaceholder(business.googleBusinessProfileUrl)
+  ? ""
+  : business.googleBusinessProfileUrl;
+const ratingDate = new Date(googleRating.asOf).toLocaleDateString("en-ZA", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
 const title = `Appliance repairs in ${business.address.city} | ${business.tradingName}`;
 const description = `${business.tradingName} repairs washing machines, tumble dryers, fridges, stoves, ovens, microwaves and dishwashers in homes across ${business.address.city}.${fee ? ` Call-out ${fee}.` : ""}`;
@@ -177,6 +191,56 @@ const schema = {
     </div>
   </section>
 
+  {smegLabel && (
+    <section class="section t2" id="smeg" aria-labelledby="smeg-h">
+      <div class="wrap grid grid--top">
+        <div class="span-5 section-head">
+          {business.smeg.logoApproved && (
+            <img class="smeg-mark" src={smegLogo} alt="SMEG" width="120" height="24" />
+          )}
+          <h2 id="smeg-h">{smegLabel}</h2>
+          <p>
+            {business.tradingName} is an independent company authorised by Smeg South Africa to
+            service and repair SMEG appliances, here in {business.address.city}.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn--secondary" href="/smeg-authorised-service-agent/">
+              How SMEG warranty repairs work
+            </a>
+          </div>
+        </div>
+        <ul class="rows span-6 start-7">
+          <li>
+            <span class="rows__name">
+              SMEG warranty claims
+              <small>We log the claim with SMEG on your behalf and manage the repair</small>
+            </span>
+          </li>
+          <li>
+            <span class="rows__name">
+              Out-of-warranty SMEG repairs
+              <small>Quoted before we start, under our own repair guarantee</small>
+            </span>
+          </li>
+          <li>
+            <span class="rows__name">
+              What to have ready
+              <small>
+                Proof of purchase, and the model and serial number from the rating plate
+              </small>
+            </span>
+          </li>
+          <li>
+            <span class="rows__name">
+              A local team
+              <small>The people handling your claim are the people who come to your home</small>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  )}
+
   <section class="section" id="how" data-moment="photo-chapters" aria-labelledby="how-h">
     <div class="wrap mo-ph">
       <div class="mo-ph__head">
@@ -267,6 +331,40 @@ const schema = {
     </div>
   </section>
 
+  {reviews.length > 0 && (
+    <section class="section" id="reviews" aria-labelledby="reviews-h">
+      <div class="wrap grid grid--top">
+        <div class="span-12 section-head">
+          <h2 id="reviews-h">What customers say</h2>
+          <p>
+            {googleRating.value} out of 5 from {googleRating.count} Google reviews, as of{" "}
+            {ratingDate}. Quoted word for word.
+          </p>
+        </div>
+        {reviews.map((r) => (
+          <figure class="card span-4 review">
+            <blockquote>
+              <p>{r.text}</p>
+            </blockquote>
+            <figcaption class="t-small muted">
+              {r.name}, {reviewMonth(r.date)}, {r.rating} out of 5 on Google
+            </figcaption>
+          </figure>
+        ))}
+        {gbp && (
+          <div class="span-12 btn-row">
+            <a class="btn btn--secondary" href={gbp} rel="noopener">
+              Read all reviews on Google
+            </a>
+            <a class="link" href="/reviews/">
+              More reviews
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
   <section class="section" id="faq" aria-labelledby="faq-h">
     <div class="wrap grid grid--top">
       <div class="span-5 section-head">
@@ -345,6 +443,22 @@ const schema = {
 </TasteLayout>
 
 <style is:global>
+  .smeg-mark {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin-bottom: var(--s-4);
+  }
+  #reviews .review {
+    margin: 0;
+    justify-content: space-between;
+  }
+  #reviews .review blockquote {
+    margin: 0;
+  }
+  #reviews .btn-row {
+    align-items: center;
+  }
   /* Phones: these sections take the height of their content instead of two full screens,
      so there is no empty band around the photo. Desktop keeps one section per screen. */
   @media (max-width: 639px) {
