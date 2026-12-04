@@ -43,24 +43,14 @@
         "note": "Double ovens, built-in ovens or heavily burnt-on grime may be higher."
       },
       "dishwasher": {
-        "fromZar": 600,
+        "fromZar": 850,
         "time": "45 to 75 minutes",
         "note": "Covers filter, sump, spray arms and descaling."
       },
       "washer": {
-        "fromZar": 550,
+        "fromZar": 850,
         "time": "40 to 70 minutes",
         "note": "Covers door seal, drum, pump filter and checks. Excessive mould may incur a surcharge."
-      },
-      "hood": {
-        "fromZar": 850,
-        "time": "30 to 70 minutes",
-        "note": "Carbon filter replacement is not included.",
-        "extra": {
-          "label": "Carbon filter replacement",
-          "minZar": 150,
-          "maxZar": 300
-        }
       },
       "dryer": {
         "fromZar": 990,
@@ -81,7 +71,7 @@
       }
     },
     "notes": [
-      "Parts are excluded from the prices above (e.g. carbon filters, door seals, hoses, pumps) and will be quoted on-site before fitting.",
+      "Parts are excluded from the prices above (e.g. door seals, hoses, pumps) and will be quoted on-site before fitting.",
       "Surcharges may apply for excessive grime (R 100 to R 200), hard-to-access areas (including certain Hout Bay properties or difficult access), long tumble dryer vent runs, or after-hours callouts.",
       "Prices shown are starting prices and may vary depending on the condition, brand, model or accessibility of your appliance."
     ]

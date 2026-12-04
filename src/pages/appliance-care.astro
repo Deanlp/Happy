@@ -43,12 +43,6 @@ const services = [
     price: care.services.washer,
   },
   {
-    title: "Extractor hood degrease",
-    text: "Grease-clogged filters cut suction and are a fire risk.",
-    items: ["Metal filters degreased", "Canopy degreased", "Fan and light check"],
-    price: care.services.hood,
-  },
-  {
     title: "Tumble dryer safety clean",
     text: "Lint build-up is one of the leading causes of dryer fires.",
     items: [
@@ -61,7 +55,7 @@ const services = [
 ];
 
 const pick = (...titles: string[]) => services.filter((s) => titles.includes(s.title));
-const kitchen = pick("Oven deep clean", "Dishwasher service", "Extractor hood degrease");
+const kitchen = pick("Oven deep clean", "Dishwasher service");
 const laundry = pick("Washing machine care", "Tumble dryer safety clean");
 
 const plans = [
@@ -148,7 +142,7 @@ const schema = {
 
 const from = Math.min(...services.map((s) => s.price.fromZar));
 const title = `Appliance cleaning and care in ${business.address.city} | ${business.tradingName}`;
-const description = `Oven deep cleans, dishwasher, washing machine, hood and dryer services in ${business.address.city} homes, from ${zar(from)}. Yearly care plans from ${zar(care.plans.essentials.fromZar)}.`;
+const description = `Oven deep cleans, dishwasher, washing machine and tumble dryer services in ${business.address.city} homes, from ${zar(from)}. Yearly care plans from ${zar(care.plans.essentials.fromZar)}.`;
 ---
 
 <TasteLayout
@@ -175,7 +169,7 @@ const description = `Oven deep cleans, dishwasher, washing machine, hood and dry
         <div class="hero__text">
           <h1 id="hero-h">Appliance cleaning in {business.address.city}</h1>
           <p class="hero__lead">
-            Deep cleans and servicing for ovens, dishwashers, washing machines, hoods and dryers, in
+            Deep cleans and servicing for ovens, dishwashers, washing machines and tumble dryers, in
             your home, from {zar(from)}.
           </p>
           <div class="btn-row">
@@ -223,7 +217,7 @@ const description = `Oven deep cleans, dishwasher, washing machine, hood and dry
       </div>
       <div class="grid">
         {kitchen.map((s) => (
-          <article class="card span-4 c3">
+          <article class="card span-6 c2">
             <h3>{s.title}</h3>
             <p class="price">
               <span class="muted">from</span>
@@ -290,8 +284,8 @@ const description = `Oven deep cleans, dishwasher, washing machine, hood and dry
     <div class="wrap">
       <p class="t-label">Why service an appliance</p>
       <p class="mo-wh__text" role="group">
-        A degreased hood pulls smoke away, clear filters keep a dishwasher washing, and a dryer
-        without lint is <strong>safer</strong> to run.
+        Clear filters keep a dishwasher washing, a clean seal keeps a washing machine fresh, and a
+        dryer without lint is <strong>safer</strong> to run.
       </p>
     </div>
   </section>

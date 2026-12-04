@@ -5,4 +5,4 @@ order: 1
 tags: ["cleaning"]
 ---
 
-Yes. We do deep cleans and maintenance visits on ovens, dishwashers, washing machines, fridges, extractor hoods and tumble dryers, as well as repairs.
+Yes. We do deep cleans and maintenance visits on ovens, dishwashers, washing machines and tumble dryers, as well as repairs.
