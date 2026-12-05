@@ -26,7 +26,7 @@
   },
   "ha-hero-1": {
     "file": "ha-hero-1",
-    "alt": "A kitchen with stove, microwave and fridge",
+    "alt": "A kitchen with a stove and a microwave",
     "focal": "50% 50%",
     "credit": "Happy Appliances",
     "licence": "Client-supplied",
@@ -42,7 +42,7 @@
   },
   "ha-kitchen": {
     "file": "ha-kitchen",
-    "alt": "A sunlit family kitchen with a gas range, a wall microwave and a double-door fridge",
+    "alt": "A sunlit family kitchen with a gas range and a wall microwave",
     "focal": "50% 50%",
     "credit": "AI-generated, supplied by the owner",
     "licence": "Owner-supplied AI image; confirm the generating tool permits commercial use",

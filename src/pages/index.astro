@@ -36,11 +36,6 @@ const appliances = [
     href: "/services/washing-machine-and-tumble-dryer/",
     note: "Heating, drum and timer faults",
   },
-  {
-    name: "Fridges and freezers",
-    href: "/services/fridge-and-freezer/",
-    note: "Not cooling, frost build-up, leaks and door seals",
-  },
   { name: "Stoves, ovens and hobs", href: "/services/oven-and-stove/", note: "Gas and electric" },
   { name: "Microwaves", href: "/services/microwave/", note: "Sparking, heating and door faults" },
   {
@@ -64,18 +59,6 @@ const sentenceAppliances = [
     match: ["tumble", "dryer"],
     photo: "laundry-folded",
     faults: ["won't heat", "won't turn", "stops mid-cycle", "won't start"],
-  },
-  {
-    word: "fridge",
-    match: ["fridge"],
-    photo: "fridge-stocked",
-    faults: ["isn't cooling", "is icing up", "is leaking", "door won't seal"],
-  },
-  {
-    word: "freezer",
-    match: ["freezer", "fridge"],
-    photo: "fridge-stocked",
-    faults: ["isn't freezing", "is icing up", "is leaking", "door won't seal"],
   },
   {
     word: "oven",
@@ -106,12 +89,12 @@ const suburbNames = (await getSuburbs()).map((s) => s.data.name);
 const sentenceExamples: [string, string, string][] = (
   [
     ["washing machine", "won't drain", "Claremont"],
-    ["fridge", "isn't cooling", "Sea Point"],
     ["oven", "won't heat up", "Constantia"],
     ["dishwasher", "is leaking", "Rondebosch"],
+    ["tumble dryer", "won't heat", "Sea Point"],
     ["stove", "won't light", "Camps Bay"],
-    ["tumble dryer", "won't heat", "Newlands"],
     ["microwave", "is sparking", "Green Point"],
+    ["washing machine", "won't spin", "Newlands"],
   ] as [string, string, string][]
 ).filter(([, , s]) => suburbNames.includes(s));
 
@@ -175,8 +158,8 @@ const ratingDate = new Date(googleRating.asOf).toLocaleDateString("en-ZA", {
 const title = homeTitle();
 const description = fitDescription(
   smegLabel &&
-    `Appliance repairs in ${business.address.city} homes by an independent company, ${smegAuthPhrase()}. Washing machines, fridges, ovens and more.${fee ? ` Call-out ${fee}.` : ""}`,
-  `${business.tradingName} repairs washing machines, tumble dryers, fridges, stoves, ovens, microwaves and dishwashers in homes across ${business.address.city}.${fee ? ` Call-out ${fee}.` : ""}`,
+    `Appliance repairs in ${business.address.city} homes by an independent company, ${smegAuthPhrase()}. Washing machines, ovens, dishwashers and more.${fee ? ` Call-out ${fee}.` : ""}`,
+  `${business.tradingName} repairs washing machines, tumble dryers, stoves, ovens, microwaves and dishwashers in homes across ${business.address.city}.${fee ? ` Call-out ${fee}.` : ""}`,
 );
 
 const schema = {
@@ -231,7 +214,7 @@ const schema = {
         <p class="hs__lead">
           {smegSentence
             ? `${smegSentence}${allBrands ? "We repair all other major brands in your home once they're out of warranty." : "We repair your appliances in your home."}`
-            : "We repair washing machines, dryers, fridges, stoves, ovens, microwaves and dishwashers in your home."}
+            : "We repair washing machines, dryers, stoves, ovens, microwaves and dishwashers in your home."}
           {fee && ` The call-out is ${fee}, and you get a quote before any repair work.`}
         </p>
       </div>
@@ -342,7 +325,7 @@ const schema = {
           <figure class="mo-ph__pic">
             <TImg
               name="ha-hero-1"
-              alt="A kitchen with stove, microwave and fridge"
+              alt="A kitchen with a stove and a microwave"
               subject="kitchen"
               sizes="(max-width: 639px) 260vw, 100vw"
             />
@@ -357,7 +340,7 @@ const schema = {
           <figure class="mo-ph__pic">
             <TImg
               name="ha-kitchen"
-              alt="A sunlit family kitchen with a gas range, a wall microwave and a double-door fridge"
+              alt="A sunlit family kitchen with a gas range and a wall microwave"
               subject="kitchen"
               sizes="(max-width: 639px) 260vw, 100vw"
             />

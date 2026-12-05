@@ -4,6 +4,7 @@
 # /about/ is not listed: the new site has a page at the same address.
 
 /services/              /#repairs            301
+/services/fridge-and-freezer/  /#repairs    301
 /contact/               /book/               301
 /request-a-quote/       /book/               301
 /request-a-quote-ads/   /book/               301

@@ -1,4 +1,6 @@
 ---
+# Not offered (owner, Dec 2026): we do not focus on fridges and freezers. Kept as a draft.
+draft: true
 title: "Fridge and freezer repairs in Cape Town"
 description: "Fridge and freezer repairs across the Southern Suburbs. Call-out fee R 700. We quote before any repair work starts."
 applianceName: "Fridge and freezer"
