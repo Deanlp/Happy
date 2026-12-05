@@ -203,7 +203,7 @@ const schema = {
   description={description}
   action={ACTION}
   actionHref="#book"
-  hero={{ name: "laundry-folded", sizes: "(max-width: 639px) 100vw, 42vw" }}
+  hero={{ name: "laundry-folded", sizes: "(max-width: 639px) 64vw, 42vw" }}
   moments={["photo-chapters", "word-highlight"]}
   close={false}
 >
@@ -341,8 +341,8 @@ const schema = {
         <li class="mo-ph__ch">
           <figure class="mo-ph__pic">
             <TImg
-              name="fridge-stocked"
-              alt="Neatly stocked fridge filled with fresh food"
+              name="ha-hero-1"
+              alt="A kitchen with stove, microwave and fridge"
               subject="kitchen"
               sizes="(max-width: 639px) 260vw, 100vw"
             />
@@ -548,6 +548,13 @@ const schema = {
     display: grid;
     gap: var(--s-6);
   }
+  /* the sentence's form and photo join the hero's own grid; on a phone the photo comes last */
+  .hero--sentence .hero-text > .ss {
+    display: contents;
+  }
+  .hero--sentence .ss__pics {
+    order: 1;
+  }
   .hero--sentence h1.hs__h1 {
     margin: 0;
     font-family: var(--font-text);
@@ -585,9 +592,6 @@ const schema = {
     .hero--sentence .hs__h1 {
       grid-column: 1;
     }
-    .hero--sentence .hero-text > .ss {
-      display: contents;
-    }
     .hero--sentence .ss__form {
       grid-column: 1;
       grid-row: 2;
@@ -605,12 +609,12 @@ const schema = {
   }
 
   /* Sections below the hero take the height of their content, so no screen stands half empty. */
-  main > section.section:is(#repairs, #smeg, #care, #reviews, #faq, #book) {
+  main > section.section:is(#repairs, #promise, #smeg, #care, #reviews, #faq, #book) {
     height: auto;
     min-height: 0;
     padding: clamp(80px, 7vw + 40px, 144px) 0;
   }
-  main > section.section:is(#repairs, #smeg, #care, #reviews, #faq, #book) > .wrap {
+  main > section.section:is(#repairs, #promise, #smeg, #care, #reviews, #faq, #book) > .wrap {
     height: auto;
   }
 

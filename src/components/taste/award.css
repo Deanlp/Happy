@@ -194,3 +194,66 @@
 .footer__legal a:focus-visible {
   text-decoration-color: currentColor;
 }
+
+/* small links (breadcrumbs, review sources) are at least 24 px tall to tap */
+.crumbs a,
+figcaption a {
+  display: inline-block;
+  padding-block: 2px;
+}
+.crumbs a {
+  transition:
+    color var(--dur) var(--ease),
+    text-decoration-color var(--dur) var(--ease);
+}
+.page-head .crumbs a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left calc(100% - 2px) / 100% 1px no-repeat;
+  transition:
+    color var(--dur) var(--ease),
+    background-size 320ms var(--ease);
+}
+.page-head .crumbs a:hover,
+.page-head .crumbs a:focus-visible {
+  color: var(--blank);
+  background-size: 0 1px;
+  background-position: right calc(100% - 2px);
+}
+
+/* with reduced motion the mega menu has nothing to fade, so a closed menu is simply not there */
+@media (prefers-reduced-motion: reduce) and (min-width: 1024px) {
+  .nav__item > .nav__menu {
+    display: none;
+  }
+  .nav__item:hover > .nav__menu,
+  .nav__item:focus-within > .nav__menu {
+    display: block;
+  }
+}
+
+/* the closing button: its own width, the arrow travels */
+.closing__cta.close--type > .btn.close__go {
+  width: auto;
+  min-width: min(100%, 360px);
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+.closing__cta .close__go .m-arrow {
+  transition: transform 320ms var(--settle);
+}
+.closing__cta .close__go:hover .m-arrow {
+  transform: translateX(6px);
+}
+
+/* suburb pills settle up into place on hover */
+.pill {
+  transition:
+    transform 320ms var(--settle),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+.pill:hover,
+.pill:focus-visible {
+  transform: translateY(-2px);
+  color: var(--blank);
+}

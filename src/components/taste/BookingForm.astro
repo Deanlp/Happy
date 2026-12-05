@@ -266,5 +266,13 @@ const label = topic === "appliance" ? "Appliance" : "Service";
     color: inherit;
     text-decoration: underline;
     text-underline-offset: 3px;
+    transition:
+      color var(--dur) var(--ease),
+      text-underline-offset var(--dur) var(--ease);
+  }
+  .link-inline:hover,
+  .link-inline:focus-visible {
+    color: var(--blank, var(--action));
+    text-underline-offset: 5px;
   }
 </style>
