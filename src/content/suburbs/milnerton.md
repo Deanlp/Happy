@@ -1,4 +1,6 @@
 ---
+# Not covered (owner, 5 Dec 2026). Kept as a draft.
+draft: true
 name: "Milnerton"
 region: "Milnerton & Blaauwberg"
 summary: "Houses, complexes and apartments around the Milnerton Lagoon and Woodbridge Island."

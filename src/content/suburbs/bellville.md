@@ -10,11 +10,10 @@ homes: "Family houses, townhouse complexes and flats."
 visitNotes:
   - "For complexes, give us the unit number and gate details."
 neighbours:
-  - "Durbanville"
+  - "Plattekloof"
   - "Welgemoed"
   - "Tyger Valley"
   - "Parow"
-  - "Kenridge"
 order: 11
 ---
 

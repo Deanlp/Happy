@@ -1,6 +1,6 @@
 ---
 name: "Century City"
-region: "Milnerton & Blaauwberg"
+region: "Northern Suburbs"
 summary: "Apartments and townhouses along the canals, around Canal Walk and Intaka Island."
 landmarks:
   - "Canal Walk"
@@ -11,10 +11,9 @@ visitNotes:
   - "Most buildings have access control. Give us the building name, unit number and how visitors sign in."
   - "Tell us where to park: visitor bays, a basement or the street."
 neighbours:
-  - "Milnerton"
-  - "Sanddrift"
-  - "Monte Vista"
   - "Edgemead"
+  - "Goodwood"
+  - "Plattekloof"
 order: 9
 ---
 

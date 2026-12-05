@@ -7,8 +7,9 @@ export const MIN_JOBS_TO_SHOW = 5;
 
 /**
  * The regions we serve, in display order. Each has a short intro for the areas page and the nearby
- * suburbs we also cover there (no page of their own). Owner added Athlone, Century City, Milnerton,
- * Bellville and Durbanville on 5 Dec 2026 and asked for their surrounding suburbs to be listed.
+ * suburbs we also cover there (no page of their own). Owner added Athlone, Century City and Bellville
+ * on 5 Dec 2026 with their surrounding suburbs (Milnerton, Durbanville and their surrounds were
+ * added, then withdrawn the same day).
  */
 export const FOCUS_REGIONS: {
   region: Suburb["data"]["region"];
@@ -51,42 +52,11 @@ export const FOCUS_REGIONS: {
     ],
   },
   {
-    region: "Milnerton & Blaauwberg",
-    slug: "milnerton",
-    intro:
-      "Century City and Milnerton up the coast towards Table View: apartments in managed buildings, townhouse complexes and family homes near the lagoon.",
-    also: [
-      "Table View",
-      "Sunningdale",
-      "Parklands",
-      "Bloubergstrand",
-      "Montague Gardens",
-      "Rugby",
-      "Brooklyn",
-      "Sanddrift",
-      "Monte Vista",
-      "Edgemead",
-      "Bothasig",
-    ],
-  },
-  {
     region: "Northern Suburbs",
     slug: "northern-suburbs",
     intro:
-      "Bellville, Durbanville and around: family houses, townhouse complexes and security estates from Tyger Valley to the wine valley.",
-    also: [
-      "Tyger Valley",
-      "Welgemoed",
-      "Plattekloof",
-      "Parow",
-      "Goodwood",
-      "Kenridge",
-      "Sonstraal Heights",
-      "Vierlanden",
-      "Pinehurst",
-      "Brackenfell",
-      "Kraaifontein",
-    ],
+      "Bellville, Century City and around: family houses, townhouse complexes and apartments in managed buildings, from Tyger Valley to the canals.",
+    also: ["Tyger Valley", "Welgemoed", "Plattekloof", "Parow", "Goodwood", "Edgemead"],
   },
 ];
 

@@ -1,4 +1,6 @@
 ---
+# Not covered (owner, 5 Dec 2026). Kept as a draft.
+draft: true
 name: "Durbanville"
 region: "Northern Suburbs"
 summary: "Family homes and estates on the edge of the Durbanville wine valley."
