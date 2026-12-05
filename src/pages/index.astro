@@ -7,6 +7,7 @@ import TasteLayout from "../components/taste/TasteLayout.astro";
 import TImg from "../components/taste/TImg.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
 import SentenceForm from "../components/taste/SentenceForm.astro";
+import BrandRoll from "../components/taste/BrandRoll.astro";
 import { getSuburbs } from "../lib/areas";
 import { CARE } from "../components/sites/happyappliances/site";
 import {
@@ -225,14 +226,9 @@ const schema = {
     <div class="wrap">
       <div class="section-head idx__head">
         <h2 id="repairs-h">The appliances we repair</h2>
-        <p>
-          Repaired on-site.
-          {allBrands
-            ? " SMEG in warranty and out, and all other major brands once they're out of warranty."
-            : ""}{" "}
-          Something else? Ask us.
-        </p>
+        <p>Repaired on-site. Something else? Ask us.</p>
       </div>
+      {allBrands && <BrandRoll brands={business.brandsServiced} />}
       <ul class="idx">
         {appliances.map((a) => (
           <li>
