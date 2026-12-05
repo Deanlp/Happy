@@ -343,6 +343,9 @@ const year = new Date().getFullYear();
                   <a href="/reviews/">
                     Reviews<span>What customers say on Google</span>
                   </a>
+                  <a href="/repair-or-replace/">
+                    Repair or replace?<span>When a repair is worth it</span>
+                  </a>
                 </div>
                 <a class="menu-card span-3 start-10" href={CARE}>
                   <div class="panel">
@@ -371,7 +374,16 @@ const year = new Date().getFullYear();
             </a>
           </div>
           <div class="nav__item">
-            <a class="nav__link" href={home("#faq")}>
+            <a
+              class="nav__link"
+              href="/areas-we-serve/"
+              aria-current={path.startsWith("/areas-we-serve/") ? "page" : undefined}
+            >
+              Areas
+            </a>
+          </div>
+          <div class="nav__item">
+            <a class="nav__link" href="/faq/" aria-current={path === "/faq/" ? "page" : undefined}>
               Questions
             </a>
           </div>
@@ -456,7 +468,7 @@ const year = new Date().getFullYear();
                   <a href={home("#how")}>How it works</a>
                 </li>
                 <li>
-                  <a href="/smeg-authorised-service-agent/">SMEG authorised agent</a>
+                  <a href="/smeg-authorised-service-agent/">SMEG repairs</a>
                 </li>
                 <li>
                   <a href="/pricing/">Call-out fee</a>
@@ -468,7 +480,10 @@ const year = new Date().getFullYear();
                   <a href="/reviews/">Reviews</a>
                 </li>
                 <li>
-                  <a href={home("#faq")}>Questions</a>
+                  <a href="/repair-or-replace/">Repair or replace?</a>
+                </li>
+                <li>
+                  <a href="/faq/">Questions</a>
                 </li>
               </ul>
             </div>
@@ -486,6 +501,9 @@ const year = new Date().getFullYear();
                 </li>
                 <li>
                   <a href="/landlords-and-hosts/">Landlords and hosts</a>
+                </li>
+                <li>
+                  <a href="/areas-we-serve/">Areas we serve</a>
                 </li>
                 <li>
                   <a href="/about/">About us</a>

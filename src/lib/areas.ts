@@ -11,7 +11,7 @@ export const FOCUS_REGIONS: { region: Suburb["data"]["region"]; slug: string; in
     region: "Atlantic Seaboard",
     slug: "atlantic-seaboard",
     intro:
-      "From Green Point to Hout Bay, mostly apartments and hillside homes. Access, lifts and parking are what we plan around.",
+      "From Green Point to Camps Bay, mostly apartments and hillside homes. Access, lifts and parking are what we plan around.",
   },
   {
     region: "Constantia & surrounds",
@@ -33,7 +33,6 @@ export const ALSO_COVERED = [
   "Bergvliet",
   "Kenilworth",
   "Diep River",
-  "Llandudno",
   "Bakoven",
   "Mouille Point",
 ];

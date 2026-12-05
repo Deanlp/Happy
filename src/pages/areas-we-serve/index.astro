@@ -62,6 +62,11 @@ const regions = FOCUS_REGIONS.map((r) => ({
         <div class="section-head">
           <h2 id={`${r.slug}-h`}>{r.region}</h2>
           <p>{r.intro}</p>
+          {r.slug === "southern-suburbs" && (
+            <a class="link" href="/southern-suburbs/">
+              Appliance repairs across the Southern Suburbs
+            </a>
+          )}
         </div>
         <div class="grid">
           {r.suburbs.map((s) => {
