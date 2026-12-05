@@ -22,6 +22,22 @@ Every pull request runs `.github/workflows/ci.yml`: typecheck, lint, format chec
 
 Deploys are handled by Cloudflare Workers Builds, not GitHub Actions: pushing a branch creates a preview URL (`<branch>-happyhome.<account>.workers.dev`), shown in a comment on the pull request. Production deploys come from the production branch set in Cloudflare (Settings → Build).
 
+## Going live on happyappliances.co.za (#40)
+
+The site's canonical host is `https://happyappliances.co.za` (apex, HTTPS), set in `astro.config.mjs`. The domain still serves the old WordPress site until cut-over. `public/_redirects` maps the old WordPress URLs to their new homes with 301s.
+
+On cut-over day:
+
+1. Check which URL the Google Ads campaigns use as their final URL (probably `/request-a-quote-ads/`) and be ready to update them.
+2. Make sure the `happyappliances.co.za` DNS zone is on the same Cloudflare account as the `happyhome` Worker. Move it from the current host first if needed, keeping the email (MX, SPF, DKIM) records exactly as they are.
+3. Uncomment `routes` in `wrangler.jsonc` and deploy from the production branch with `SITE_ENV=production`. The build fails if any canonical still points at workers.dev.
+4. In the Cloudflare dashboard, add a redirect rule: `www.happyappliances.co.za/*` → `https://happyappliances.co.za/${1}` (301). Set SSL/TLS to Full (strict) and turn on Always Use HTTPS.
+5. Spot-check with `curl -I`: `http://`, `www.` and each old WordPress path should end on `https://happyappliances.co.za/…` with a 301.
+6. Verify the domain in Google Search Console as a Domain property (DNS TXT record), submit `/sitemap-index.xml`, and do the same in Bing Webmaster Tools.
+7. Update the website link in the Google Business Profile, social profiles and WhatsApp Business profile if any point elsewhere.
+8. Once nothing links to the workers.dev URL, set `"workers_dev": false` and `"preview_urls": true` in `wrangler.jsonc`.
+9. Keep the WordPress backup for 90 days.
+
 ## Business facts
 
 Every phone number, address, fee, guarantee and name the site shows comes from `src/data/business.json`, read through `src/lib/business.ts`. Never hard-code them in pages.

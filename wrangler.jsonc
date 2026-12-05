@@ -8,6 +8,15 @@
   // Lets `wrangler preview` (the dashboard's preview deploy command) create a preview for each branch.
   "previews": {},
   "compatibility_date": "2025-11-01",
+  // Custom domain (#40). Leave commented until cut-over day: the first deploy with these lines live takes
+  // happyappliances.co.za away from the WordPress site immediately. Steps are in README.md under "Going live".
+  // "routes": [
+  //   { "pattern": "happyappliances.co.za", "custom_domain": true },
+  //   { "pattern": "www.happyappliances.co.za", "custom_domain": true },
+  // ],
+  // Once every link points at the domain, turn off the old URL but keep branch previews:
+  // "workers_dev": false,
+  // "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
