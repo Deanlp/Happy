@@ -4,14 +4,7 @@ import TasteLayout from "../../components/taste/TasteLayout.astro";
 import PageHead from "../../components/taste/PageHead.astro";
 import Actions from "../../components/taste/Actions.astro";
 import { business } from "../../lib/business";
-import {
-  ALSO_COVERED,
-  FOCUS_REGIONS,
-  getSuburbs,
-  showJobs,
-  suburbPath,
-  suburbsInRegion,
-} from "../../lib/areas";
+import { FOCUS_REGIONS, getSuburbs, showJobs, suburbPath, suburbsInRegion } from "../../lib/areas";
 
 const all = await getSuburbs();
 const regions = FOCUS_REGIONS.map((r) => ({
@@ -22,7 +15,7 @@ const regions = FOCUS_REGIONS.map((r) => ({
 
 <TasteLayout
   title={pageTitle(`Areas we serve in ${business.address.city}`)}
-  description="Appliance repairs, servicing and deep cleaning on the Atlantic Seaboard, in Constantia and around, and across the Southern Suburbs."
+  description="Appliance repairs and deep cleaning on the Atlantic Seaboard, in Constantia, the Southern Suburbs, Milnerton, Century City, Bellville and Durbanville."
   action="Book a repair"
   actionHref="/book/"
   moments={[]}
@@ -38,8 +31,8 @@ const regions = FOCUS_REGIONS.map((r) => ({
     }}
   >
     <Fragment slot="lead">
-      We concentrate on the Atlantic Seaboard, Constantia and its neighbours, and the Southern
-      Suburbs, so we are close by when you need us.
+      We cover the Atlantic Seaboard, Constantia and its neighbours, the Southern Suburbs, Milnerton
+      and Century City, and Bellville and Durbanville in the Northern Suburbs.
     </Fragment>
     <ul class="pills" aria-label="Regions">
       {regions.map((r) => (
@@ -80,6 +73,11 @@ const regions = FOCUS_REGIONS.map((r) => ({
             );
           })}
         </div>
+        {r.also.length > 0 && (
+          <p class="also">
+            <span class="muted">Also nearby:</span> {r.also.join(", ")}.
+          </p>
+        )}
       </div>
     </section>
   ))}
@@ -87,8 +85,8 @@ const regions = FOCUS_REGIONS.map((r) => ({
   <section class="section" aria-labelledby="also-h">
     <div class="wrap grid grid--top">
       <div class="span-7 section-head">
-        <h2 id="also-h">Also covered</h2>
-        <p>{ALSO_COVERED.join(", ")}. Don't see your suburb? Ask us when you book.</p>
+        <h2 id="also-h">Don't see your suburb?</h2>
+        <p>Ask us when you book. If we can get to you, we'll confirm a time.</p>
         <Actions position="areas-footer" />
       </div>
     </div>

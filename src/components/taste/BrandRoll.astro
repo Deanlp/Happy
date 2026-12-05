@@ -1,0 +1,122 @@
+---
+/**
+ * "SMEG in warranty and out. Out of warranty: [Bosch]." The brand is a blank like the hero
+ * sentence's, written in the logo blue. When the line scrolls into view the brands roll through
+ * once, one every 1.4 s, and it settles on "all other major brands". The blank ends its line, so
+ * nothing after it moves as the word changes. Brands come from
+ * business.brandsServiced (owner, 5 Dec 2026), always as out-of-warranty work, never as authorised.
+ * Screen readers get the whole list in one sentence; the rolling word is hidden from them.
+ */
+interface Props {
+  brands: string[];
+}
+const { brands } = Astro.props;
+const FINAL = "all other major brands";
+const list = brands.length
+  ? `${brands.join(", ")} and all other major brands`
+  : "All other major brands";
+---
+
+<div class="br" data-brands={JSON.stringify([...brands, FINAL])}>
+  <p class="br__line">
+    <span class="sr-only">SMEG in warranty and out. Out of warranty: {list}.</span>
+    <span aria-hidden="true">
+      <span class="br__l1">SMEG in warranty and out.</span>
+      <span class="br__l2">
+        Out of warranty:{" "}
+        <span class="br__slot">
+          <span class="br__in">{FINAL}</span>
+        </span>
+        .
+      </span>
+    </span>
+  </p>
+</div>
+
+<script is:inline type="module">
+  const root = document.querySelector(".br[data-brands]");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  if (root && !reduce.matches) {
+    const names = JSON.parse(root.dataset.brands);
+    const slot = root.querySelector(".br__slot");
+    const SETTLE = "cubic-bezier(.2,1.25,.3,1)";
+    const show = (text) => {
+      const old = slot.querySelector(".br__in:not(.is-leaving)");
+      const next = old.cloneNode();
+      next.textContent = text;
+      old.classList.add("is-leaving");
+      slot.prepend(next);
+      next.animate([{ transform: "translateY(105%)" }, { transform: "translateY(0)" }], {
+        duration: 460,
+        delay: 90,
+        easing: SETTLE,
+        fill: "backwards",
+      });
+      old
+        .animate([{ transform: "translateY(0)" }, { transform: "translateY(-105%)" }], {
+          duration: 260,
+          easing: "cubic-bezier(.4,0,1,1)",
+          fill: "forwards",
+        })
+        .finished.then(
+          () => old.remove(),
+          () => old.remove(),
+        );
+    };
+    // Start on the first brand; roll through once when the line is on screen, then settle.
+    slot.querySelector(".br__in").textContent = names[0];
+    let i = 0;
+    let timer = 0;
+    let paused = false;
+    const tick = () => {
+      if (paused || document.hidden) return;
+      i += 1;
+      show(names[i]);
+      if (i >= names.length - 1) clearInterval(timer);
+    };
+    root.addEventListener("pointerenter", () => (paused = true));
+    root.addEventListener("pointerleave", () => (paused = false));
+    new IntersectionObserver(
+      ([e], io) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        timer = setInterval(tick, 1400);
+      },
+      { threshold: 0.6 },
+    ).observe(root);
+  }
+</script>
+
+<style>
+  .br {
+    margin: 0 0 var(--s-8);
+  }
+  .br__line {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(30px, 3vw + 18px, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .br__l1,
+  .br__l2 {
+    display: block;
+  }
+  .br__l1 {
+    color: var(--muted);
+  }
+  .br__slot {
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding: 0.02em 0 0.1em;
+    color: var(--blank, #264b96);
+    background: linear-gradient(currentColor, currentColor) left bottom / 100% 0.045em no-repeat;
+  }
+  .br__in {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+</style>

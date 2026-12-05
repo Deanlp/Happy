@@ -41,6 +41,7 @@ export interface Business {
   foundedYear: string | number;
   technicianCount: string | number;
   smeg: { authorisedSince: string; authLabel: string; logoApproved: boolean };
+  /** Brands named on the site, only as out-of-warranty repairs (owner, 5 Dec 2026). Never as authorised. */
   brandsServiced: string[];
   /** We repair every brand once the manufacturer's warranty has ended (owner, 5 Dec 2026). */
   allBrandsOutOfWarranty: boolean;
