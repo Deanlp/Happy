@@ -11,6 +11,7 @@ import {
   business,
   callOutFeeText,
   isPlaceholder,
+  allBrandsLine,
   smegAuthPhrase,
   whatsappHref,
   zar,
@@ -55,7 +56,16 @@ const careRows = [
 ];
 const careFrom = Math.min(...careRows.map((r) => r.price.fromZar));
 
+const allBrands = allBrandsLine();
 const faqs = [
+  ...(allBrands
+    ? [
+        {
+          q: "Do you repair all brands?",
+          a: "Yes, once the appliance is out of its manufacturer's warranty. While it is still under warranty, the claim goes through the manufacturer or the shop that sold it. SMEG is the exception: we handle SMEG warranty claims for you.",
+        },
+      ]
+    : []),
   {
     q: "How do I book a repair?",
     a: "Use the form on this page, call us or send a WhatsApp. Tell us the appliance, the brand and your suburb, and we'll confirm a time with you.",
@@ -150,7 +160,7 @@ const schema = {
           </h1>
           <p class="hero__lead">
             {smegSentence
-              ? `${smegSentence}We repair your appliances in your home.`
+              ? `${smegSentence}${allBrands ? "We repair all brands in your home once they're out of warranty." : "We repair your appliances in your home."}`
               : "We repair washing machines, dryers, fridges, stoves, ovens, microwaves and dishwashers in your home."}
             {fee && ` The call-out is ${fee}, and you get a quote before any repair work.`}
           </p>
@@ -190,7 +200,13 @@ const schema = {
       <div class="span-6">
         <div class="section-head">
           <h2 id="repairs-h">The appliances we repair</h2>
-          <p>Repaired on-site. Something else? Ask us.</p>
+          <p>
+            Repaired on-site.
+            {allBrands
+              ? " All brands once they're out of warranty, and SMEG in warranty too."
+              : ""}{" "}
+            Something else? Ask us.
+          </p>
         </div>
         <ul class="rows">
           {appliances.map((a) => (
