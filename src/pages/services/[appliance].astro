@@ -6,7 +6,7 @@ import PageHead from "../../components/taste/PageHead.astro";
 import Actions from "../../components/taste/Actions.astro";
 import Faqs from "../../components/taste/Faqs.astro";
 import photos from "../../data/photos.json";
-import { business, callOutFeeText, isPlaceholder } from "../../lib/business";
+import { business, callOutFeeText, isPlaceholder, allBrandsLine } from "../../lib/business";
 import { getFaqs } from "../../lib/faqs";
 import { getSuburbs, suburbPath } from "../../lib/areas";
 import { bookHref } from "../../lib/cta";
@@ -34,6 +34,7 @@ const fee = callOutFeeText();
 const deducted = business.callOutFee.deductedFromRepair === true;
 type PhotoSlot = Exclude<keyof typeof photos, "$comment">;
 const photo = d.heroImage && d.heroImage in photos ? photos[d.heroImage as PhotoSlot] : undefined;
+const allBrands = allBrandsLine();
 const smegLabel = isPlaceholder(business.smeg.authLabel) ? "" : business.smeg.authLabel;
 const book = bookHref({ appliance: d.applianceName });
 const schema = {
@@ -66,7 +67,7 @@ const schema = {
     title={d.title}
     photo={photo ? { name: photo.file, alt: photo.alt } : undefined}
   >
-    <Fragment slot="lead">{d.summary}</Fragment>
+    <Fragment slot="lead">{allBrands ? `${d.summary} ${allBrands}` : d.summary}</Fragment>
     <Actions href={book} appliance={name} position="service-hero" />
   </PageHead>
 

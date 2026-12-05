@@ -42,6 +42,8 @@ export interface Business {
   technicianCount: string | number;
   smeg: { authorisedSince: string; authLabel: string; logoApproved: boolean };
   brandsServiced: string[];
+  /** We repair every brand once the manufacturer's warranty has ended (owner, 5 Dec 2026). */
+  allBrandsOutOfWarranty: boolean;
   informationOfficer: { name: string; email: string };
   googleBusinessProfileUrl: string;
   surgeReport: { feeZar: string | number; turnaround: string };
@@ -131,4 +133,11 @@ export function smegAuthPhrase(): string {
   const label = business.smeg.authLabel;
   if (isPlaceholder(label)) return "";
   return label.charAt(0).toLowerCase() + label.slice(1);
+}
+
+/** "As well as SMEG, we repair all other major brands once they're out of warranty." Empty if not confirmed. */
+export function allBrandsLine(): string {
+  return business.allBrandsOutOfWarranty
+    ? "As well as SMEG, we repair all other major brands once they're out of warranty."
+    : "";
 }
