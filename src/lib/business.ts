@@ -135,9 +135,9 @@ export function smegAuthPhrase(): string {
   return label.charAt(0).toLowerCase() + label.slice(1);
 }
 
-/** "We repair all brands once they're out of warranty." Empty if the owner hasn't confirmed it. */
+/** "As well as SMEG, we repair all other major brands once they're out of warranty." Empty if not confirmed. */
 export function allBrandsLine(): string {
   return business.allBrandsOutOfWarranty
-    ? "We repair all brands once they're out of warranty."
+    ? "As well as SMEG, we repair all other major brands once they're out of warranty."
     : "";
 }

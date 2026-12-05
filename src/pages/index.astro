@@ -61,8 +61,8 @@ const faqs = [
   ...(allBrands
     ? [
         {
-          q: "Do you repair all brands?",
-          a: "Yes, once the appliance is out of its manufacturer's warranty. While it is still under warranty, the claim goes through the manufacturer or the shop that sold it. SMEG is the exception: we handle SMEG warranty claims for you.",
+          q: "Do you repair other brands?",
+          a: "Yes. We repair all other major brands once the appliance is out of its manufacturer's warranty. While it is still under warranty, the claim goes through the manufacturer or the shop that sold it. SMEG is the exception: we handle SMEG warranty claims for you.",
         },
       ]
     : []),
@@ -160,7 +160,7 @@ const schema = {
           </h1>
           <p class="hero__lead">
             {smegSentence
-              ? `${smegSentence}${allBrands ? "We repair all brands in your home once they're out of warranty." : "We repair your appliances in your home."}`
+              ? `${smegSentence}${allBrands ? "We repair all other major brands in your home once they're out of warranty." : "We repair your appliances in your home."}`
               : "We repair washing machines, dryers, fridges, stoves, ovens, microwaves and dishwashers in your home."}
             {fee && ` The call-out is ${fee}, and you get a quote before any repair work.`}
           </p>
@@ -203,7 +203,7 @@ const schema = {
           <p>
             Repaired on-site.
             {allBrands
-              ? " All brands once they're out of warranty, and SMEG in warranty too."
+              ? " SMEG in warranty and out, and all other major brands once they're out of warranty."
               : ""}{" "}
             Something else? Ask us.
           </p>
