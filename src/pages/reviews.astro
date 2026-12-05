@@ -1,4 +1,5 @@
 ---
+import { pageTitle } from "../lib/seo";
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
 import ReviewCards from "../components/taste/ReviewCards.astro";
@@ -14,7 +15,7 @@ const asOf = new Date(googleRating.asOf).toLocaleDateString("en-ZA", {
   month: "long",
   year: "numeric",
 });
-const title = `Customer reviews | ${business.tradingName}`;
+const title = pageTitle(`Customer reviews`);
 const description = `Google reviews of ${business.tradingName}, appliance repairs in ${business.address.city}: ${googleRating.value} out of 5 from ${googleRating.count} reviews.`;
 ---
 

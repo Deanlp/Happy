@@ -1,6 +1,6 @@
 ---
+import { pageTitle } from "../lib/seo";
 import Layout from "../layouts/Layout.astro";
-import { business } from "../lib/business";
 
 const colours = [
   ["--brand", "Brand"],
@@ -23,7 +23,7 @@ const spaces = [1, 2, 3, 4, 5, 6, 7, 8];
 ---
 
 <Layout
-  title={`Style guide | ${business.tradingName}`}
+  title={pageTitle(`Style guide`)}
   description="Internal style guide: colours, type, buttons and form fields."
   noindex
 >

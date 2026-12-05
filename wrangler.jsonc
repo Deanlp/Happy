@@ -11,5 +11,7 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
+    // Every page lives at a URL ending in "/" (astro.config.mjs trailingSlash "always"); /faq redirects to /faq/.
+    "html_handling": "force-trailing-slash",
   },
 }

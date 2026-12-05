@@ -1,4 +1,5 @@
 ---
+import { pageTitle } from "../lib/seo";
 // 404, on the same shell as the homepage and /appliance-care/.
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import TImg from "../components/taste/TImg.astro";
@@ -10,7 +11,7 @@ const sizes = "(max-width: 639px) 190vw, 100vw";
 ---
 
 <TasteLayout
-  title={`Page not found | ${business.tradingName}`}
+  title={pageTitle(`Page not found`)}
   description="We couldn't find that page. Book a repair, see appliance care or get in touch."
   action={ACTION}
   actionHref="/#book"

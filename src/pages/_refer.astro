@@ -1,4 +1,5 @@
 ---
+import { pageTitle } from "../lib/seo";
 /**
  * Customer referral page (issue #52). NOT PUBLISHED: Astro skips files that start with "_".
  * Before publishing: a lawyer approves the offer terms (CPA s38, POPIA direct marketing), the owner
@@ -19,7 +20,7 @@ const referrer = amount(business.referral.referrerRewardZar);
 ---
 
 <TasteLayout
-  title={`Refer a friend | ${business.tradingName}`}
+  title={pageTitle(`Refer a friend`)}
   description={`Know someone with an appliance that needs a repair or a clean? Refer them to ${business.tradingName}.`}
   action="Refer a friend"
   actionHref="#refer"

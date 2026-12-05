@@ -1,4 +1,5 @@
 ---
+import { fitDescription, homeTitle } from "../lib/seo";
 // Homepage, redesigned with the taste kit (public/assets/). Shell: src/components/taste/TasteLayout.astro.
 // Plan: service | hero photo, #repairs, statement (word-highlight), #how (photo-chapters), #care,
 // #faq, #book, footer close-type. Facts come from src/data/business.json.
@@ -94,8 +95,12 @@ const ratingDate = new Date(googleRating.asOf).toLocaleDateString("en-ZA", {
   year: "numeric",
 });
 
-const title = `Appliance repairs in ${business.address.city} | ${business.tradingName}`;
-const description = `${business.tradingName} repairs washing machines, tumble dryers, fridges, stoves, ovens, microwaves and dishwashers in homes across ${business.address.city}.${fee ? ` Call-out ${fee}.` : ""}`;
+const title = homeTitle();
+const description = fitDescription(
+  smegLabel &&
+    `Appliance repairs in ${business.address.city} homes by an independent company, ${smegAuthPhrase()}. Washing machines, fridges, ovens and more.${fee ? ` Call-out ${fee}.` : ""}`,
+  `${business.tradingName} repairs washing machines, tumble dryers, fridges, stoves, ovens, microwaves and dishwashers in homes across ${business.address.city}.${fee ? ` Call-out ${fee}.` : ""}`,
+);
 
 const schema = {
   "@context": "https://schema.org",
