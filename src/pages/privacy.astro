@@ -1,4 +1,5 @@
 ---
+import { pageTitle } from "../lib/seo";
 /**
  * POPIA privacy notice (issue #34): the s18 items, the Information Officer, operators, cross-border
  * transfers (s72), retention, data-subject rights and the Information Regulator. A draft for the
@@ -27,7 +28,7 @@ const updated = new Date(CONSENT_VERSION).toLocaleDateString("en-ZA", {
 ---
 
 <TasteLayout
-  title={`Privacy notice | ${business.tradingName}`}
+  title={pageTitle(`Privacy notice`)}
   description={`How ${business.legalName} collects, uses and protects your personal information under the Protection of Personal Information Act (POPIA).`}
   action="Book a repair"
   actionHref="/book/"

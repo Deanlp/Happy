@@ -1,0 +1,15 @@
+# Permanent redirects from the old WordPress site on happyappliances.co.za (#40), so links and rankings
+# built up since 2023 carry over. Cloudflare reads this file from the built site; one rule per line:
+#   <old path> <new path> <status>
+# /about/ is not listed: the new site has a page at the same address.
+
+/services/              /#repairs            301
+/contact/               /book/               301
+/request-a-quote/       /book/               301
+/request-a-quote-ads/   /book/               301
+/contact-page-form/     /book/               301
+/thank-you/             /                    301
+/category/*             /                    301
+/author/*               /                    301
+/elementskit-content/*  /                    301
+/wp-sitemap.xml         /sitemap-index.xml   301

@@ -5,7 +5,7 @@ import Actions from "../components/taste/Actions.astro";
 import Faqs from "../components/taste/Faqs.astro";
 import ReviewCards from "../components/taste/ReviewCards.astro";
 import { getReviews } from "../lib/reviews";
-import { business } from "../lib/business";
+import { business, smegAuthPhrase } from "../lib/business";
 import { getFaqs } from "../lib/faqs";
 import { bookHref } from "../lib/cta";
 import smegLogo from "../assets/brand/smeg-logo.svg?url";
@@ -15,7 +15,7 @@ const faqs = await getFaqs({ topic: "smeg" });
 const smegReviews = getReviews({ smeg: true });
 const book = bookHref();
 const title = `SMEG repairs in Cape Town | ${label}`;
-const description = `${business.tradingName} is a ${label} in Cape Town. We log SMEG warranty claims for you, manage the repair, and repair out-of-warranty SMEG appliances.`;
+const description = `${business.tradingName} is an independent Cape Town company, ${smegAuthPhrase()}. We log SMEG warranty claims for you and repair SMEG appliances.`;
 const points = [
   {
     title: "Warranty claims handled for you",
@@ -61,7 +61,7 @@ const steps = [
   <PageHead
     crumbs={[{ label }]}
     label={label}
-    title="SMEG repairs in Cape Town, by an authorised agent"
+    title={`SMEG repairs in Cape Town, ${smegAuthPhrase()}`}
     photo={{
       name: "ha-hero-3",
       alt: "A gas hob and built-in oven under an extractor hood in late afternoon light",

@@ -1,4 +1,5 @@
 ---
+import { pageTitle } from "../lib/seo";
 import { getCollection } from "astro:content";
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
@@ -13,7 +14,7 @@ const fee = callOutFeeText();
 ---
 
 <TasteLayout
-  title={`Book an appliance repair | ${business.tradingName}`}
+  title={pageTitle(`Book an appliance repair`)}
   description={`Book an appliance repair or service in ${business.address.city}. Tell us the appliance, the brand and your suburb, and we confirm a time with you.`}
   action="Book a repair"
   actionHref="#booking"

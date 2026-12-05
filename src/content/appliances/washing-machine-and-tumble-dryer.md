@@ -28,7 +28,7 @@ order: 5
 
 When the washing machine stops with water inside, or the dryer runs for hours and leaves everything damp, the laundry backs up fast. Tell us the brand, what the machine is doing and your suburb, and we'll tell you the next available visit.
 
-We repair front-loading and top-loading washing machines, washer-dryers, and vented, condenser and heat-pump tumble dryers. Most repairs are done where the machine stands, in your laundry or kitchen.
+We repair front-loading and top-loading washing machines, washer-dryers, and vented, condenser and heat-pump tumble dryers. Most repairs are done on-site, in your laundry or kitchen.
 
 **If it has stopped with water inside:** switch the machine off at the wall and don't force the door. Put towels down before the door is opened, because water may come out.
 

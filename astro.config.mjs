@@ -8,8 +8,9 @@ const EXCLUDED = ["/thank-you/", "/styleguide/", "/404"];
 const builtAt = new Date();
 
 export default defineConfig({
-  // Replaced with the custom .co.za domain in #40. Set SITE_URL in the build environment to override.
-  site: process.env.SITE_URL ?? "https://happyhome.workers.dev",
+  // The one canonical host (apex, HTTPS) for canonicals, Open Graph, the sitemap and robots.txt (#40).
+  // Set SITE_URL in the build environment only to override it, e.g. for a staging domain.
+  site: process.env.SITE_URL ?? "https://happyappliances.co.za",
   output: "static",
   trailingSlash: "always",
   build: { format: "directory" },

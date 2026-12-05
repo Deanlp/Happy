@@ -1,4 +1,5 @@
 ---
+import { pageTitle } from "../lib/seo";
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
 import Actions from "../components/taste/Actions.astro";
@@ -12,7 +13,7 @@ const faqs = (await getFaqs({ topic: "pricing" })).filter((f) =>
 ---
 
 <TasteLayout
-  title={`Repair or replace your appliance? | ${business.tradingName}`}
+  title={pageTitle(`Repair or replace your appliance?`)}
   description="Not sure whether to repair or replace? We look at the age and the fault and tell you plainly."
   action="Book a repair"
   actionHref="/book/"

@@ -122,3 +122,13 @@ export function yearsInBusiness(now: Date = new Date()): string {
 export function notVatRegistered(): boolean {
   return business.vatNumber === "";
 }
+
+/**
+ * The approved SMEG wording (issue #2) for use inside a sentence: "authorised by Smeg South Africa".
+ * Empty while the wording has not been supplied.
+ */
+export function smegAuthPhrase(): string {
+  const label = business.smeg.authLabel;
+  if (isPlaceholder(label)) return "";
+  return label.charAt(0).toLowerCase() + label.slice(1);
+}

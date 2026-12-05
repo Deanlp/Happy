@@ -1,4 +1,5 @@
 ---
+import { fitDescription, homeTitle } from "../lib/seo";
 // Homepage, redesigned with the taste kit (public/assets/). Shell: src/components/taste/TasteLayout.astro.
 // Plan: service | hero photo, #repairs, statement (word-highlight), #how (photo-chapters), #care,
 // #faq, #book, footer close-type. Facts come from src/data/business.json.
@@ -6,7 +7,14 @@ import TasteLayout from "../components/taste/TasteLayout.astro";
 import TImg from "../components/taste/TImg.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
 import { CARE } from "../components/sites/happyappliances/site";
-import { business, callOutFeeText, isPlaceholder, whatsappHref, zar } from "../lib/business";
+import {
+  business,
+  callOutFeeText,
+  isPlaceholder,
+  smegAuthPhrase,
+  whatsappHref,
+  zar,
+} from "../lib/business";
 import { getReviews, googleRating, reviewMonth } from "../lib/reviews";
 import smegLogo from "../assets/brand/smeg-logo.svg?url";
 
@@ -70,6 +78,13 @@ const faqs = [
 
 // SMEG section: only with the approved wording (issue #2). Reviews: real Google reviews, word for word.
 const smegLabel = isPlaceholder(business.smeg.authLabel) ? "" : business.smeg.authLabel;
+const smegSince = isPlaceholder(business.smeg.authorisedSince)
+  ? ""
+  : String(business.smeg.authorisedSince);
+// "Happy Appliances is an independent company, authorised by Smeg South Africa since 2024." (#8)
+const smegSentence = smegLabel
+  ? `${business.tradingName} is an independent company, ${smegAuthPhrase()}${smegSince ? ` since ${smegSince}` : ""}. `
+  : "";
 const reviews = getReviews().slice(0, 3);
 const gbp = isPlaceholder(business.googleBusinessProfileUrl)
   ? ""
@@ -80,8 +95,12 @@ const ratingDate = new Date(googleRating.asOf).toLocaleDateString("en-ZA", {
   year: "numeric",
 });
 
-const title = `Appliance repairs in ${business.address.city} | ${business.tradingName}`;
-const description = `${business.tradingName} repairs washing machines, tumble dryers, fridges, stoves, ovens, microwaves and dishwashers in homes across ${business.address.city}.${fee ? ` Call-out ${fee}.` : ""}`;
+const title = homeTitle();
+const description = fitDescription(
+  smegLabel &&
+    `Appliance repairs in ${business.address.city} homes by an independent company, ${smegAuthPhrase()}. Washing machines, fridges, ovens and more.${fee ? ` Call-out ${fee}.` : ""}`,
+  `${business.tradingName} repairs washing machines, tumble dryers, fridges, stoves, ovens, microwaves and dishwashers in homes across ${business.address.city}.${fee ? ` Call-out ${fee}.` : ""}`,
+);
 
 const schema = {
   "@context": "https://schema.org",
@@ -125,10 +144,14 @@ const schema = {
     <div class="wrap">
       <div class="hero-text">
         <div class="hero__text">
-          <h1 id="hero-h">Appliance repairs in {business.address.city}</h1>
+          <h1 id="hero-h">
+            Appliance repairs in {business.address.city}
+            {smegLabel && <span class="hero__auth">{smegLabel}</span>}
+          </h1>
           <p class="hero__lead">
-            We repair washing machines, dryers, fridges, stoves, ovens, microwaves and dishwashers
-            in your home.
+            {smegSentence
+              ? `${smegSentence}We repair your appliances in your home.`
+              : "We repair washing machines, dryers, fridges, stoves, ovens, microwaves and dishwashers in your home."}
             {fee && ` The call-out is ${fee}, and you get a quote before any repair work.`}
           </p>
           <div class="btn-row">
@@ -167,7 +190,7 @@ const schema = {
       <div class="span-6">
         <div class="section-head">
           <h2 id="repairs-h">The appliances we repair</h2>
-          <p>Repaired where they stand. Something else? Ask us.</p>
+          <p>Repaired on-site. Something else? Ask us.</p>
         </div>
         <ul class="rows">
           {appliances.map((a) => (
@@ -203,8 +226,8 @@ const schema = {
     <div class="wrap">
       <p class="t-label">Repairs at home</p>
       <p class="mo-wh__text" role="group">
-        Your appliance is repaired where it stands, in your kitchen or laundry. It goes to the
-        workshop only when the repair needs it, and we tell you <strong>before</strong> it leaves.
+        Your appliance is repaired on-site, in your kitchen or laundry. It goes to the workshop only
+        when the repair needs it, and we tell you <strong>before</strong> it leaves.
       </p>
     </div>
   </section>
@@ -461,6 +484,14 @@ const schema = {
 </TasteLayout>
 
 <style is:global>
+  /* Hero (#8): the approved SMEG line sits inside the H1, on its own line, in the brand blue. */
+  .hero h1 .hero__auth {
+    display: block;
+    margin-top: 0.2em;
+    font-size: 0.46em;
+    line-height: 1.15;
+    color: var(--accent, var(--ink));
+  }
   /* Each appliance row links to its service page; the whole row is the click target. */
   #repairs .rows > li {
     position: relative;

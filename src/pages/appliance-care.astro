@@ -1,4 +1,5 @@
 ---
+import { pageTitle } from "../lib/seo";
 // Appliance Care, redesigned with the taste kit (public/assets/). Shell: src/components/taste/TasteLayout.astro.
 // Plan: service | hero photo, #services, statement (word-highlight), #pricing, #plans, #faq, #book.
 // Prices, times and notes come from business.json (carePricing).
@@ -107,7 +108,7 @@ const schema = {
 };
 
 const from = Math.min(...services.map((s) => s.price.fromZar));
-const title = `Appliance cleaning and care in ${business.address.city} | ${business.tradingName}`;
+const title = pageTitle(`Appliance cleaning and care in ${business.address.city}`);
 const description = `Oven deep cleans, dishwasher, washing machine and tumble dryer services in ${business.address.city} homes, from ${zar(from)}. Yearly care plans from ${zar(care.plans.essentials.fromZar)}.`;
 ---
 
