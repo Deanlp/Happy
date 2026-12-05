@@ -13,3 +13,6 @@
 /author/*               /                    301
 /elementskit-content/*  /                    301
 /wp-sitemap.xml         /sitemap-index.xml   301
+
+# Hout Bay is no longer an area we list (owner, 5 Dec 2026).
+/areas-we-serve/hout-bay/  /areas-we-serve/  301

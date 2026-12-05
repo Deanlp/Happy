@@ -20,10 +20,14 @@ const { Content } = await render(suburb);
 const d = suburb.data;
 const jobs = showJobs(suburb);
 const all = await getSuburbs();
-const nearby = d.neighbours.map((name) => ({
-  name,
-  entry: all.find((s) => s.data.name === name),
-}));
+// Neighbours first, then every other suburb page in the same region, so each suburb is linked from its region.
+const nearby = [
+  ...d.neighbours.map((name) => ({ name, entry: all.find((s) => s.data.name === name) })),
+  ...all
+    .filter((s) => s.data.region === d.region && s.id !== suburb.id)
+    .filter((s) => !d.neighbours.includes(s.data.name))
+    .map((s) => ({ name: s.data.name, entry: s })),
+];
 const faqs = await getFaqs({ topic: "areas" });
 const book = bookHref({ suburb: d.name });
 const title = pageTitle(`Appliance repairs in ${d.name}`);

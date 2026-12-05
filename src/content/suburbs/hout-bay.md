@@ -15,6 +15,7 @@ neighbours:
   - "Camps Bay"
   - "Constantia"
 jobsCompleted: 12
+draft: true
 order: 7
 ---
 
