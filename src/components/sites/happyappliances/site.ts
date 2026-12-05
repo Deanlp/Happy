@@ -29,8 +29,6 @@ export const nav = [
 export const footerServices = [
   "Tumble Dryers",
   "Washing Machines",
-  "Fridges",
-  "Freezers",
   "Stoves",
   "Ovens",
   "Microwaves",

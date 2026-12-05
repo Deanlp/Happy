@@ -153,7 +153,7 @@ const label = topic === "appliance" ? "Appliance" : "Service";
 </form>
 
 <script type="module" is:inline>
-  // The homepage sentence ("My fridge isn't cooling. I'm in Sea Point.") fills in the form: on the
+  // The homepage sentence ("My oven won't heat up. I'm in Constantia.") fills in the form: on the
   // same page by an event, from another page by the query string (/book/?appliance=…).
   const prefill = (form, { match = [], suburb = "", note = "" }) => {
     const pick = form.querySelector("select");
@@ -171,7 +171,7 @@ const label = topic === "appliance" ? "Appliance" : "Service";
   if (q.get("appliance")) {
     const a = q.get("appliance").toLowerCase();
     const first = a.split(" ")[0];
-    const match = a === "freezer" ? ["freezer", "fridge"] : [a, first];
+    const match = [a, first];
     const fault = q.get("fault");
     document.querySelectorAll("form.form[data-wa]").forEach((form) =>
       prefill(form, {
