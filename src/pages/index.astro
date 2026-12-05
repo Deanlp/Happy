@@ -6,6 +6,8 @@ import { fitDescription, homeTitle } from "../lib/seo";
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import TImg from "../components/taste/TImg.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
+import SentenceForm from "../components/taste/SentenceForm.astro";
+import { getSuburbs } from "../lib/areas";
 import { CARE } from "../components/sites/happyappliances/site";
 import {
   business,
@@ -47,6 +49,71 @@ const appliances = [
     note: "Not draining, leaking or not cleaning",
   },
 ];
+
+// The hero sentence (DESIGN.md). Faults are the symptoms a customer would say, from the faults
+// each service page lists; suburbs are the published suburb pages.
+const sentenceAppliances = [
+  {
+    word: "washing machine",
+    match: ["washing"],
+    photo: "laundry-folded",
+    faults: ["won't drain", "won't spin", "is leaking", "stops mid-cycle", "won't start"],
+  },
+  {
+    word: "tumble dryer",
+    match: ["tumble", "dryer"],
+    photo: "laundry-folded",
+    faults: ["won't heat", "won't turn", "stops mid-cycle", "won't start"],
+  },
+  {
+    word: "fridge",
+    match: ["fridge"],
+    photo: "fridge-stocked",
+    faults: ["isn't cooling", "is icing up", "is leaking", "door won't seal"],
+  },
+  {
+    word: "freezer",
+    match: ["freezer", "fridge"],
+    photo: "fridge-stocked",
+    faults: ["isn't freezing", "is icing up", "is leaking", "door won't seal"],
+  },
+  {
+    word: "oven",
+    match: ["oven"],
+    photo: "oven-sunday-lunch",
+    faults: ["won't heat up", "won't switch on", "trips the power"],
+  },
+  {
+    word: "stove",
+    match: ["stove", "oven"],
+    photo: "hero-family-kitchen",
+    faults: ["won't light", "won't heat up", "trips the power"],
+  },
+  {
+    word: "microwave",
+    match: ["microwave"],
+    photo: "ha-kitchen",
+    faults: ["is sparking", "won't heat", "door won't close", "won't start"],
+  },
+  {
+    word: "dishwasher",
+    match: ["dishwasher"],
+    photo: "dishwasher-clean",
+    faults: ["won't drain", "is leaking", "isn't cleaning", "won't start"],
+  },
+];
+const suburbNames = (await getSuburbs()).map((s) => s.data.name);
+const sentenceExamples: [string, string, string][] = (
+  [
+    ["washing machine", "won't drain", "Claremont"],
+    ["fridge", "isn't cooling", "Sea Point"],
+    ["oven", "won't heat up", "Constantia"],
+    ["dishwasher", "is leaking", "Rondebosch"],
+    ["stove", "won't light", "Camps Bay"],
+    ["tumble dryer", "won't heat", "Newlands"],
+    ["microwave", "is sparking", "Green Point"],
+  ] as [string, string, string][]
+).filter(([, , s]) => suburbNames.includes(s));
 
 const careRows = [
   { name: "Oven deep clean", price: care.oven },
@@ -136,100 +203,66 @@ const schema = {
   description={description}
   action={ACTION}
   actionHref="#book"
-  hero={{ name: "hero-family-kitchen", sizes: "(max-width: 639px) 190vw, 100vw" }}
+  hero={{ name: "laundry-folded", sizes: "(max-width: 639px) 100vw, 42vw" }}
   moments={["photo-chapters", "word-highlight"]}
   close={false}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-    <TImg
-      name="hero-family-kitchen"
-      class="hero__bg"
-      alt="Dinner cooking on the hob in a warm family kitchen"
-      subject="kitchen"
-      style="--ly-pos: 50% 50%; --ly-pos-phone: 62% 50%"
-      sizes="(max-width: 639px) 190vw, 100vw"
-      eager
-    />
+  <section class="hero hero--sentence" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="hero-text">
-        <div class="hero__text">
-          <h1 id="hero-h">
-            Appliance repairs in {business.address.city}
-            {smegLabel && <span class="hero__auth">{smegLabel}</span>}
-          </h1>
-          <p class="hero__lead">
-            {smegSentence
-              ? `${smegSentence}${allBrands ? "We repair all other major brands in your home once they're out of warranty." : "We repair your appliances in your home."}`
-              : "We repair washing machines, dryers, fridges, stoves, ovens, microwaves and dishwashers in your home."}
-            {fee && ` The call-out is ${fee}, and you get a quote before any repair work.`}
+        <h1 id="hero-h" class="hs__h1 has-mark">
+          Appliance repairs in {business.address.city}
+          {smegLabel && <span class="hero__auth">{smegLabel}</span>}
+        </h1>
+        <SentenceForm
+          appliances={sentenceAppliances}
+          suburbs={suburbNames}
+          examples={sentenceExamples}
+          button="Book this repair"
+        >
+          <p slot="aside" class="hs__call">
+            or call{" "}
+            <a class="link" href={`tel:${business.phone.e164}`}>
+              {business.phone.display}
+            </a>
           </p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#book">
-              {ACTION}
-            </a>
-            <a class="btn btn--secondary" href="#repairs">
-              See the appliances
-            </a>
-          </div>
-        </div>
-        <dl class="hero__facts">
-          {fee && (
-            <div>
-              <dt>Call-out</dt>
-              <dd>{fee}</dd>
-            </div>
-          )}
-          <div>
-            <dt>Weekdays</dt>
-            <dd>
-              {business.hours[0]?.opens} to {business.hours[0]?.closes}
-            </dd>
-          </div>
-          <div>
-            <dt>Phone</dt>
-            <dd>{business.phone.display}</dd>
-          </div>
-        </dl>
+        </SentenceForm>
+        <p class="hs__lead">
+          {smegSentence
+            ? `${smegSentence}${allBrands ? "We repair all other major brands in your home once they're out of warranty." : "We repair your appliances in your home."}`
+            : "We repair washing machines, dryers, fridges, stoves, ovens, microwaves and dishwashers in your home."}
+          {fee && ` The call-out is ${fee}, and you get a quote before any repair work.`}
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="section t2" id="repairs" aria-labelledby="repairs-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="repairs-h">The appliances we repair</h2>
-          <p>
-            Repaired on-site.
-            {allBrands
-              ? " SMEG in warranty and out, and all other major brands once they're out of warranty."
-              : ""}{" "}
-            Something else? Ask us.
-          </p>
-        </div>
-        <ul class="rows">
-          {appliances.map((a) => (
-            <li>
-              <a class="rows__name rows__link" href={a.href}>
-                {a.name}
-                <small>{a.note}</small>
-              </a>
-              <span class="rows__value rows__arrow" aria-hidden="true">
-                &rarr;
-              </span>
-            </li>
-          ))}
-        </ul>
+  <section class="section" id="repairs" aria-labelledby="repairs-h">
+    <div class="wrap">
+      <div class="section-head idx__head">
+        <h2 id="repairs-h">The appliances we repair</h2>
+        <p>
+          Repaired on-site.
+          {allBrands
+            ? " SMEG in warranty and out, and all other major brands once they're out of warranty."
+            : ""}{" "}
+          Something else? Ask us.
+        </p>
       </div>
-      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .9">
-        <TImg
-          name="laundry-folded"
-          alt="Folded washing in a bright laundry room"
-          subject="kitchen"
-          sizes="(min-width: 1024px) 90vw, (max-width: 639px) 180vw, 100vw"
-        />
-      </figure>
+      <ul class="idx">
+        {appliances.map((a) => (
+          <li>
+            <a class="idx__row" href={a.href}>
+              <span class="idx__name">{a.name}</span>
+              <span class="idx__note">{a.note}</span>
+              <svg class="idx__arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path d="M1 6h8M4.5 2.5 8 6l-3.5 3.5" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -398,8 +431,8 @@ const schema = {
             {ratingDate}. Quoted word for word.
           </p>
         </div>
-        {reviews.map((r) => (
-          <figure class="card span-4 review">
+        {reviews.map((r, i) => (
+          <figure class:list={["review", i === 0 ? "review--lead span-7" : "span-5 start-8"]}>
             <blockquote>
               <p>{r.text}</p>
             </blockquote>
@@ -500,69 +533,135 @@ const schema = {
 </TasteLayout>
 
 <style is:global>
-  /* Hero (#8): the approved SMEG line sits inside the H1, on its own line, in the brand blue. */
-  .hero h1 .hero__auth {
+  /* Hero (DESIGN.md): the H1 at heading size over the sentence form, the photo beside it. */
+  main > .hero.hero--sentence {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: calc(var(--nav) + var(--hgap)) 0 var(--s-8);
+  }
+  .hero--sentence > .wrap {
     display: block;
-    margin-top: 0.2em;
-    font-size: 0.46em;
-    line-height: 1.15;
-    color: var(--accent, var(--ink));
+    height: auto;
   }
-  /* Each appliance row links to its service page; the whole row is the click target. */
-  #repairs .rows > li {
-    position: relative;
-  }
-  #repairs .rows__link {
+  .hero--sentence .hero-text {
     display: grid;
-    color: inherit;
-    text-decoration: none;
+    gap: var(--s-6);
   }
-  #repairs .rows__link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+  .hero--sentence h1.hs__h1 {
+    margin: 0;
+    font-family: var(--font-text);
+    font-weight: 500;
+    font-size: clamp(17px, 0.4vw + 15.5px, 21px);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    color: var(--ink);
   }
-  #repairs .rows__arrow {
+  .hero--sentence h1.hs__h1 .hero__auth {
+    font-size: inherit;
+    margin: 0;
+    display: block;
+    color: var(--accent);
+  }
+  .hs__call {
+    margin: 0;
     color: var(--muted);
-    transition: transform var(--dur) var(--ease);
   }
-  #repairs .rows > li:hover .rows__link,
-  #repairs .rows > li:hover .rows__arrow {
-    color: var(--action);
+  .hs__lead {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: var(--t-body);
+    line-height: 1.55;
   }
-  #repairs .rows > li:hover .rows__arrow {
-    transform: translateX(3px);
+  @media (min-width: 900px) {
+    .hero--sentence .hero-text {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--gutter);
+      row-gap: var(--s-6);
+      min-height: calc(100svh - var(--nav) - var(--hgap) - var(--s-8));
+      grid-template-rows: auto 1fr auto;
+    }
+    .hero--sentence .hs__h1 {
+      grid-column: 1;
+    }
+    .hero--sentence .hero-text > .ss {
+      display: contents;
+    }
+    .hero--sentence .ss__form {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: center;
+    }
+    .hero--sentence .ss__pics {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
+    .hero--sentence .hs__lead {
+      grid-column: 1;
+      grid-row: 3;
+      max-width: 52ch;
+    }
   }
-  #repairs .rows__link:focus-visible {
-    outline: 2px solid var(--action);
-    outline-offset: 4px;
+
+  /* Sections below the hero take the height of their content, so no screen stands half empty. */
+  main > section.section:is(#repairs, #smeg, #care, #reviews, #faq, #book) {
+    height: auto;
+    min-height: 0;
+    padding: clamp(80px, 7vw + 40px, 144px) 0;
   }
+  main > section.section:is(#repairs, #smeg, #care, #reviews, #faq, #book) > .wrap {
+    height: auto;
+  }
+
   .smeg-mark {
     display: block;
     width: 120px;
     height: auto;
     margin-bottom: var(--s-4);
   }
+
+  /* Reviews: one quote large, the others beside it. */
   #reviews .review {
     margin: 0;
-    justify-content: space-between;
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+    padding: var(--s-6) 0;
+    border-top: 1px solid var(--line, #ddd8cd);
   }
   #reviews .review blockquote {
     margin: 0;
   }
+  #reviews .review blockquote p {
+    font-size: var(--t-lead);
+    line-height: 1.5;
+  }
+  #reviews .review--lead blockquote p {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(24px, 1.3vw + 19px, 36px);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+  #reviews .review--lead blockquote p::before {
+    content: "\201C";
+    color: #264b96;
+  }
+  #reviews .review--lead blockquote p::after {
+    content: "\201D";
+    color: #264b96;
+  }
+  @media (min-width: 1024px) {
+    #reviews .review--lead {
+      grid-row: span 2;
+      padding-right: var(--s-7);
+    }
+  }
   #reviews .btn-row {
     align-items: center;
   }
-  /* Phones: these sections take the height of their content instead of two full screens,
-     so there is no empty band around the photo. Desktop keeps one section per screen. */
   @media (max-width: 639px) {
-    main > #repairs,
-    main > #care,
-    main > #book {
-      height: auto;
-    }
-    main > #repairs > .wrap,
-    main > #care > .wrap,
     main > #book > .wrap {
       row-gap: var(--s-6);
     }

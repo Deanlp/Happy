@@ -153,6 +153,38 @@ const label = topic === "appliance" ? "Appliance" : "Service";
 </form>
 
 <script type="module" is:inline>
+  // The homepage sentence ("My fridge isn't cooling. I'm in Sea Point.") fills in the form: on the
+  // same page by an event, from another page by the query string (/book/?appliance=…).
+  const prefill = (form, { match = [], suburb = "", note = "" }) => {
+    const pick = form.querySelector("select");
+    const opt = match
+      .map((m) =>
+        [...(pick?.options ?? [])].find((o) => o.value && o.text.toLowerCase().includes(m)),
+      )
+      .find(Boolean);
+    if (opt) pick.value = opt.value || opt.text;
+    if (suburb && form.elements.suburb) form.elements.suburb.value = suburb;
+    if (note && form.elements.note && !form.elements.note.value.trim())
+      form.elements.note.value = note;
+  };
+  const q = new URLSearchParams(location.search);
+  if (q.get("appliance")) {
+    const a = q.get("appliance").toLowerCase();
+    const first = a.split(" ")[0];
+    const match = a === "freezer" ? ["freezer", "fridge"] : [a, first];
+    const fault = q.get("fault");
+    document.querySelectorAll("form.form[data-wa]").forEach((form) =>
+      prefill(form, {
+        match,
+        suburb: q.get("suburb") ?? "",
+        note: fault ? `My ${a} ${fault}.` : "",
+      }),
+    );
+  }
+  window.addEventListener("booking:prefill", (e) => {
+    document.querySelectorAll("form.form[data-wa]").forEach((form) => prefill(form, e.detail));
+  });
+
   // system.js shows the errors; this only sends a form whose fields all pass.
   document.querySelectorAll("form.form[data-wa]").forEach((form) => {
     form.addEventListener("submit", (e) => {

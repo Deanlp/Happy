@@ -20,6 +20,7 @@ import {
 import { CARE } from "../sites/happyappliances/site";
 import { sources } from "./images";
 import "./flow.css";
+import "./award.css";
 
 interface Props {
   title: string;
@@ -137,10 +138,6 @@ const year = new Date().getFullYear();
       /* a soft cross-fade between the site's own pages instead of a hard cut */
       @view-transition {
         navigation: auto;
-      }
-      ::view-transition-old(root),
-      ::view-transition-new(root) {
-        animation-duration: 220ms;
       }
       @media (prefers-reduced-motion: reduce) {
         @view-transition {

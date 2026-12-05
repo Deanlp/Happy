@@ -1,0 +1,493 @@
+---
+/**
+ * The homepage's signature (DESIGN.md): "My [washing machine] [won't drain]. I'm in [Claremont]."
+ * The three blanks are real <select>s, so the sentence is a working form with scripts off (it sends
+ * the answers to /book/ as a query). With scripts on, the blanks cycle through real examples while
+ * the visitor does nothing, the photograph follows the appliance, and the button fills in the
+ * booking form on the same page.
+ */
+import { sources } from "./images";
+
+interface Appliance {
+  /** The word in the sentence. */
+  word: string;
+  /** Lowercase pieces of the booking form's option text that mean this appliance, best first. */
+  match: string[];
+  /** Photo in src/assets/lifestyle/. */
+  photo: string;
+  faults: string[];
+}
+
+interface Props {
+  appliances: Appliance[];
+  suburbs: string[];
+  /** Examples the idle cycle shows, as [appliance word, fault, suburb]. */
+  examples: [string, string, string][];
+  /** Where the form goes without scripts. */
+  action?: string;
+  button: string;
+}
+
+const { appliances, suburbs, examples, action = "/book/", button } = Astro.props;
+const lead = appliances[0];
+if (!lead) throw new Error("SentenceForm needs at least one appliance");
+const first = examples[0] ?? [lead.word, lead.faults[0] ?? "", suburbs[0] ?? ""];
+const firstAppliance = appliances.find((a) => a.word === first[0]) ?? lead;
+const photoNames = [...new Set(appliances.map((a) => a.photo))];
+const photos = await Promise.all(photoNames.map(async (n) => ({ name: n, img: await sources(n) })));
+const OTHER_SUBURB = "another suburb";
+const data = {
+  appliances: appliances.map(({ word, match, photo, faults }) => ({ word, match, photo, faults })),
+  examples,
+};
+---
+
+<div class="ss" data-sentence>
+  <form class="ss__form" action={action} method="get" data-sentence-form>
+    <p class="ss__line">
+      <span class="ss__w">My</span>{" "}
+      <span class="slot" data-slot="appliance">
+        <span class="slot__word" aria-hidden="true">
+          <span class="slot__in">{firstAppliance.word}</span>
+          <svg class="slot__chev" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M3 4.5l3 3 3-3"></path>
+          </svg>
+        </span>
+        <select name="appliance" aria-label="Appliance">
+          {appliances.map((a) => (
+            <option selected={a === firstAppliance}>{a.word}</option>
+          ))}
+        </select>
+      </span>{" "}
+      <span class="slot" data-slot="fault">
+        <span class="slot__word" aria-hidden="true">
+          <span class="slot__in">{first[1]}</span>
+          <svg class="slot__chev" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M3 4.5l3 3 3-3"></path>
+          </svg>
+        </span>
+        <select name="fault" aria-label="What's wrong">
+          {appliances.map((a) => (
+            <optgroup label={a.word}>
+              {a.faults.map((f) => (
+                <option selected={a === firstAppliance && f === first[1]}>{f}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </span>
+      <span class="ss__w">.</span>
+      <span class="ss__br" aria-hidden="true"></span>
+      <span class="ss__w">I'm in</span>{" "}
+      <span class="slot" data-slot="suburb">
+        <span class="slot__word" aria-hidden="true">
+          <span class="slot__in">{first[2]}</span>
+          <svg class="slot__chev" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M3 4.5l3 3 3-3"></path>
+          </svg>
+        </span>
+        <select name="suburb" aria-label="Your suburb">
+          {suburbs.map((s) => (
+            <option selected={s === first[2]}>{s}</option>
+          ))}
+          <option value="">{OTHER_SUBURB}</option>
+        </select>
+      </span>
+      <span class="ss__w">.</span>
+    </p>
+    <div class="ss__act">
+      <button class="btn btn--primary btn--xl ss__go" type="submit">
+        {button}
+        <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+          <path class="m-arrow__stem" d="M1 6h8"></path>
+          <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path>
+        </svg>
+      </button>
+      <slot name="aside" />
+    </div>
+  </form>
+  <div class="ss__pics" aria-hidden="true">
+    {photos.map((p) => (
+      <img
+        class:list={["ss__pic", { "is-on is-first": p.name === firstAppliance.photo }]}
+        data-photo={p.name}
+        src={p.img.src}
+        srcset={p.img.srcset}
+        sizes="(max-width: 639px) 100vw, 42vw"
+        width={p.img.width}
+        height={p.img.height}
+        alt=""
+        loading={p.name === firstAppliance.photo ? "eager" : "lazy"}
+        fetchpriority={p.name === firstAppliance.photo ? "high" : undefined}
+        decoding="async"
+        data-source="client"
+        data-subject="kitchen"
+      />
+    ))}
+  </div>
+  <script type="application/json" data-sentence-data set:html={JSON.stringify(data)} />
+</div>
+
+<script is:inline type="module">
+  const root = document.querySelector("[data-sentence]");
+  if (root) {
+    const data = JSON.parse(root.querySelector("[data-sentence-data]").textContent);
+    const form = root.querySelector("[data-sentence-form]");
+    const sel = (n) => form.elements[n];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const SETTLE = "cubic-bezier(.2,1.25,.3,1)";
+    const OUT = "cubic-bezier(.4,0,1,1)";
+
+    // Roll a blank's word: the old word leaves upwards, the new one rises and seats.
+    const show = (name, text, delay = 0) => {
+      const word = root.querySelector(`[data-slot="${name}"] .slot__word`);
+      const old = word.querySelector(".slot__in");
+      if (old.textContent === text) return;
+      const next = old.cloneNode();
+      next.textContent = text;
+      if (reduce.matches) {
+        old.replaceWith(next);
+        return;
+      }
+      old.classList.add("is-leaving");
+      word.prepend(next);
+      next.animate([{ transform: "translateY(105%)" }, { transform: "translateY(0)" }], {
+        duration: 460,
+        delay: delay + 90,
+        easing: SETTLE,
+        fill: "backwards",
+      });
+      old
+        .animate([{ transform: "translateY(0)" }, { transform: "translateY(-105%)" }], {
+          duration: 260,
+          delay,
+          easing: OUT,
+          fill: "forwards",
+        })
+        .finished.then(
+          () => old.remove(),
+          () => old.remove(),
+        );
+    };
+
+    // The photo follows the appliance: the new one is uncovered from its foot over the last.
+    const photo = (name) => {
+      const imgs = [...root.querySelectorAll(".ss__pic")];
+      const on = imgs.find((i) => i.dataset.photo === name);
+      const was = imgs.find((i) => i.classList.contains("is-on"));
+      if (!on || on === was) return;
+      imgs.forEach((i) => i.classList.remove("is-top"));
+      on.classList.add("is-on", "is-top");
+      if (!reduce.matches) {
+        on.animate(
+          [
+            { clipPath: "inset(100% 0 0 0)", transform: "scale(1.08)" },
+            { clipPath: "inset(0 0 0 0)", transform: "scale(1)" },
+          ],
+          { duration: 820, easing: "cubic-bezier(.2,.8,.2,1)" },
+        ).finished.then(
+          () => was?.classList.remove("is-on"),
+          () => {},
+        );
+      } else was?.classList.remove("is-on");
+    };
+
+    const applianceOf = (word) =>
+      data.appliances.find((a) => a.word === word) ?? data.appliances[0];
+    const setFaults = (a, chosen) => {
+      const f = sel("fault");
+      f.replaceChildren(...a.faults.map((t) => new Option(t, t, false, t === chosen)));
+      show("fault", f.value, 60);
+    };
+
+    // With scripts on, the fault list holds only the faults of the appliance shown.
+    {
+      const a = applianceOf(sel("appliance").value);
+      const f = sel("fault");
+      const keep = f.value;
+      f.replaceChildren(...a.faults.map((t) => new Option(t, t, false, t === keep)));
+    }
+
+    // What the visitor picks.
+    form.addEventListener("change", (e) => {
+      stop();
+      const t = e.target;
+      if (t.name === "appliance") {
+        const a = applianceOf(t.value);
+        show("appliance", a.word);
+        setFaults(a, a.faults[0]);
+        photo(a.photo);
+      } else {
+        show(t.name, t.selectedOptions[0].textContent);
+      }
+    });
+
+    // The idle cycle: real examples, one every 3.6 s, until the visitor touches a blank.
+    let i = 0;
+    let timer = 0;
+    let stopped = reduce.matches;
+    let visible = true;
+    let hovering = false;
+    const step = () => {
+      if (stopped || !visible || hovering || document.hidden) return;
+      i = (i + 1) % data.examples.length;
+      const [w, f, s] = data.examples[i];
+      const a = applianceOf(w);
+      sel("appliance").value = a.word;
+      show("appliance", a.word);
+      setFaults(a, f);
+      sel("suburb").value = s;
+      show("suburb", s, 120);
+      photo(a.photo);
+    };
+    const start = () => {
+      if (!stopped && !timer) timer = setInterval(step, 3600);
+    };
+    function stop() {
+      stopped = true;
+      clearInterval(timer);
+      timer = 0;
+      root.classList.add("is-yours");
+    }
+    form.addEventListener("focusin", stop);
+    form.addEventListener("pointerdown", stop);
+    form.addEventListener("pointerenter", () => (hovering = true));
+    form.addEventListener("pointerleave", () => (hovering = false));
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(form);
+    reduce.addEventListener("change", () => reduce.matches && stop());
+    start();
+
+    // "Book this repair": fill in the booking form on this page, or open /book/ with the answers.
+    form.addEventListener("submit", (e) => {
+      const book = document.querySelector("#book form.form");
+      if (!book) return;
+      e.preventDefault();
+      const a = applianceOf(sel("appliance").value);
+      const fault = sel("fault").value;
+      window.dispatchEvent(
+        new CustomEvent("booking:prefill", {
+          detail: { match: a.match, suburb: sel("suburb").value, note: `My ${a.word} ${fault}.` },
+        }),
+      );
+      const target = document.querySelector("#book");
+      target.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+      setTimeout(
+        () => book.querySelector("input[name=name]")?.focus({ preventScroll: true }),
+        reduce.matches ? 0 : 700,
+      );
+    });
+  }
+</script>
+
+<style>
+  .ss {
+    --blank: #264b96;
+    --settle: cubic-bezier(0.2, 1.25, 0.3, 1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+  @media (min-width: 900px) {
+    .ss {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: var(--gutter, 24px);
+      align-items: stretch;
+    }
+  }
+  .ss__form {
+    display: grid;
+    gap: var(--s-7);
+    align-content: start;
+  }
+  .ss__line {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(33px, 4.4vw + 16px, 80px);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    text-wrap: balance;
+    max-width: 14ch;
+  }
+  @media (min-width: 900px) {
+    .ss__line {
+      max-width: none;
+    }
+  }
+  .ss__br {
+    display: block;
+    height: 0.14em;
+  }
+  /* a blank: the word in the logo blue on an underline, the real select laid over it */
+  .slot {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    color: var(--blank);
+    vertical-align: bottom;
+  }
+  .slot__word {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: 0.12em;
+    overflow: hidden;
+    padding: 0.02em 0 0.1em;
+    background: linear-gradient(currentColor, currentColor) left bottom / 100% 0.045em no-repeat;
+    transition: background-size var(--dur) var(--ease);
+  }
+  .slot__in {
+    grid-area: 1 / 1;
+    display: block;
+  }
+  .slot__in.is-leaving {
+    pointer-events: none;
+  }
+  .slot__chev {
+    grid-area: 1 / 2;
+    width: 0.36em;
+    height: 0.36em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: translateY(0.06em);
+    transition: transform var(--dur) var(--ease);
+  }
+  /* without scripts the select itself shows, in the sentence's type */
+  .slot select {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-bottom: 0.06em solid currentColor;
+    padding: 0;
+    max-width: 100%;
+  }
+  .slot__word {
+    display: none;
+  }
+  :global(html.mo-js) .slot__word {
+    display: inline-grid;
+  }
+  :global(html.mo-js) .slot select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px;
+    appearance: none;
+    border: 0;
+  }
+  .slot:hover .slot__word {
+    background-size: 100% 0.09em;
+  }
+  .slot:hover .slot__chev {
+    transform: translateY(0.14em);
+  }
+  .slot:has(select:focus-visible) .slot__word {
+    outline: 3px solid var(--blank);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  .slot:active .slot__word {
+    transform: translateY(1px);
+  }
+  .ss__act {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-4) var(--s-6);
+  }
+  .ss__go {
+    width: auto;
+    padding-inline: var(--s-7);
+  }
+  .ss__go .m-arrow {
+    width: 14px;
+    height: 14px;
+    margin-left: var(--s-2);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 320ms var(--settle);
+  }
+  .ss__go:hover .m-arrow,
+  .ss__go:focus-visible .m-arrow {
+    transform: translateX(4px);
+  }
+  .ss__go:active {
+    transform: scale(0.98);
+  }
+
+  /* the photographs: stacked, the one in use on top */
+  .ss__pics {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--surface);
+    isolation: isolate;
+  }
+  @media (min-width: 900px) {
+    .ss__pics {
+      aspect-ratio: auto;
+      min-height: 0;
+      height: 100%;
+    }
+  }
+  .ss__pic {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    visibility: hidden;
+  }
+  .ss__pic.is-on {
+    visibility: visible;
+  }
+  .ss__pic.is-top {
+    z-index: 1;
+  }
+
+  /* the first frame: the sentence rises into place line by line, the photograph is uncovered */
+  @media (prefers-reduced-motion: no-preference) {
+    .ss__line > * {
+      animation: ss-in 720ms var(--settle) both;
+    }
+    .ss__line > :nth-child(n + 5) {
+      animation-delay: 90ms;
+    }
+    .ss__act {
+      animation: ss-fade 600ms var(--ease) 240ms both;
+    }
+    .ss__pic.is-first {
+      animation: ss-settle 1400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+  }
+  @keyframes ss-in {
+    from {
+      transform: translateY(0.35em);
+    }
+  }
+  @keyframes ss-fade {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes ss-settle {
+    from {
+      transform: scale(1.06);
+    }
+  }
+</style>
