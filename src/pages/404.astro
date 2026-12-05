@@ -91,7 +91,14 @@ const ways = [
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .link-u:hover {
+  .link-u {
+    transition:
+      color var(--dur) var(--ease),
+      text-underline-offset var(--dur) var(--ease);
+  }
+  .link-u:hover,
+  .link-u:focus-visible {
     color: var(--blank);
+    text-underline-offset: 6px;
   }
 </style>
