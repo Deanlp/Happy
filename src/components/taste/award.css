@@ -232,7 +232,8 @@ figcaption a {
 }
 
 /* the closing button: its own width, the arrow travels */
-.closing__cta.close--type > .btn.close__go {
+.closing__cta.close--type > .btn.btn--xl.close__go {
+  align-self: flex-start;
   width: auto;
   min-width: min(100%, 360px);
   justify-content: space-between;

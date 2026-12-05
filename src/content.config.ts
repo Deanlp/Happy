@@ -40,6 +40,7 @@ const suburbs = defineCollection({
       "City Bowl",
       "Northern Suburbs",
       "West Coast",
+      "Milnerton & Blaauwberg",
       "Helderberg",
       "Deep South",
       "Winelands",
