@@ -12,7 +12,7 @@ This is the website for **Happy Appliances**, a SMEG-authorised appliance repair
 ## Brand and legal wording
 
 - Customers see **Happy Appliances**. Use the registered name only in legal text (footer disclosure, privacy notice, terms, PAIA manual), always as "Happy Appliances is a trading name of Happy Home Appliance Repairs (Pty) Ltd". Both names come from `business.json` (`tradingName`, `legalName`).
-- SMEG wording: describe the business as an independent company authorised by Smeg South Africa, and only with the wording approved in issue #2. Until then use the `smeg.authLabel` placeholder.
+- SMEG wording: the approved wording (issue #2, confirmed by the owner on 5 Dec 2026) is **"Authorised by Smeg South Africa"**, read from `smeg.authLabel` (in a sentence, `smegAuthPhrase()`). Describe the business as an independent company authorised by Smeg South Africa. Don't use other forms such as "SMEG Authorised Service Agent" or "authorised agent". The owner confirmed the wording may be used in page titles and ads.
   - Never put "SMEG" in the business name, domain, social handles or Google Business Profile name.
   - No SMEG logo unless `smeg.logoApproved` is `true`.
   - No SMEG product photos without permission, and no copying SMEG's visual style.

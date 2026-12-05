@@ -2,7 +2,7 @@
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
 import Actions from "../components/taste/Actions.astro";
-import { business, isPlaceholder, tradingAsLine } from "../lib/business";
+import { business, isPlaceholder, tradingAsLine, smegAuthPhrase } from "../lib/business";
 import { googleRating } from "../lib/reviews";
 import { FOCUS_REGIONS } from "../lib/areas";
 import smegLogo from "../assets/brand/smeg-logo.svg?url";
@@ -29,7 +29,7 @@ const facts = [
 
 <TasteLayout
   title={`About us | ${business.tradingName}`}
-  description={`Who we are: ${business.tradingName}, an appliance repair and care company in ${business.address.city}${founded ? `, founded in ${founded}` : ""}${smegLabel ? `, and a ${smegLabel}` : ""}.`}
+  description={`Who we are: ${business.tradingName}, an appliance repair and care company in ${business.address.city}${founded ? `, founded in ${founded}` : ""}${smegLabel ? `, ${smegAuthPhrase()}` : ""}.`}
   action="Book a repair"
   actionHref="/book/"
   moments={[]}

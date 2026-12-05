@@ -3,7 +3,7 @@ import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
 import Actions from "../components/taste/Actions.astro";
 import Faqs from "../components/taste/Faqs.astro";
-import { business, isPlaceholder } from "../lib/business";
+import { business, isPlaceholder, smegAuthPhrase } from "../lib/business";
 import { getFaqs } from "../lib/faqs";
 
 // A longer standard period is shown only once the owner supplies it in business.json.
@@ -103,7 +103,7 @@ const description =
             <tr>
               <th scope="row">How to use it</th>
               <td>
-                Contact us: as a {business.smeg.authLabel}, we log the claim with SMEG for you and
+                Contact us: as a company {smegAuthPhrase()}, we log the claim with SMEG for you and
                 manage the repair
               </td>
               <td>Contact us with your invoice number</td>
