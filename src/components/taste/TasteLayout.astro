@@ -20,6 +20,7 @@ import {
 import { CARE } from "../sites/happyappliances/site";
 import { sources } from "./images";
 import "./flow.css";
+import "./award.css";
 
 interface Props {
   title: string;
@@ -138,10 +139,6 @@ const year = new Date().getFullYear();
       @view-transition {
         navigation: auto;
       }
-      ::view-transition-old(root),
-      ::view-transition-new(root) {
-        animation-duration: 220ms;
-      }
       @media (prefers-reduced-motion: reduce) {
         @view-transition {
           navigation: none;
@@ -168,10 +165,10 @@ const year = new Date().getFullYear();
         margin-bottom: var(--s-2);
       }
       .nav__logo img {
-        transition: transform 200ms ease;
+        transition: transform 320ms cubic-bezier(0.2, 1.25, 0.3, 1);
       }
       .nav__logo:hover img {
-        transform: scale(1.04);
+        transform: translateX(3px) rotate(-2deg);
       }
       @media (prefers-reduced-motion: reduce) {
         .nav__logo:hover img {
@@ -433,7 +430,7 @@ const year = new Date().getFullYear();
                 Call {business.phone.display} or send us a WhatsApp. {hoursText()}.
               </p>
             </div>
-            <a class="btn btn--primary btn--xl btn--wide" href={actionHref}>
+            <a class="btn btn--primary btn--xl close__go" href={actionHref}>
               {action}
               <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
                 <path class="m-arrow__stem" d="M1 6h8"></path>
