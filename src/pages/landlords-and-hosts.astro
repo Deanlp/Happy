@@ -4,7 +4,7 @@ import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
 import { business, callOutFeeText, notVatRegistered, telHref, zar } from "../lib/business";
-import { carePlans } from "../lib/care";
+import { carePlans, planNote, planPriceText } from "../lib/care";
 
 const fee = callOutFeeText();
 const plan = carePlans.find((p) => p.id === "landlord");
@@ -33,7 +33,7 @@ const rates = [
   },
   plan && {
     name: "Landlord and Airbnb plan",
-    price: `from ${zar(plan.price.fromZar)} a year`,
+    price: planPriceText(plan.price),
     note: plan.price.note ?? "",
   },
 ].filter((r): r is { name: string; price: string; note: string } => Boolean(r && r.price));
@@ -47,7 +47,7 @@ const options = [
 
 <TasteLayout
   title={pageTitle(`Appliance repairs for landlords and Airbnb hosts`)}
-  description={`Appliance repairs, deep cleans and a yearly care plan for landlords, letting agents and short-term rental hosts in ${business.address.city}.`}
+  description={`Appliance repairs, deep cleans and a monthly care plan for landlords, letting agents and short-term rental hosts in ${business.address.city}.`}
   action="Ask about the plan"
   actionHref="#enquire"
   moments={[]}
@@ -81,8 +81,8 @@ const options = [
         <div class="span-5 section-head">
           <h2 id="plan-h">The {plan.name} plan</h2>
           <p>
-            From {zar(plan.price.fromZar)} a year. {plan.price.note} Tell us how many properties and
-            appliances you look after, and we send you a quote.
+            From {zar(plan.price.monthlyFromZar)} a month per property. {plan.price.note} Tell us
+            how many properties and appliances you look after, and we send you a quote.
           </p>
         </div>
         <div class="span-6 start-7 card">
@@ -92,6 +92,7 @@ const options = [
               <li>{i}</li>
             ))}
           </ul>
+          <p class="muted">{planNote}</p>
         </div>
       </div>
     </section>
