@@ -59,14 +59,18 @@
       }
     },
     "plans": {
+      "$comment": "Care plans are a monthly subscription (owner, 6 Dec 2026). monthlyFromZar is the owner's yearly price divided by 12, rounded up to the rand: owner to confirm. yearlyFromZar kept for reference only; pages show the monthly price.",
       "essentials": {
-        "fromZar": 1250
+        "monthlyFromZar": 105,
+        "yearlyFromZar": 1250
       },
       "family": {
-        "fromZar": 2100
+        "monthlyFromZar": 175,
+        "yearlyFromZar": 2100
       },
       "landlord": {
-        "fromZar": 2400,
+        "monthlyFromZar": 200,
+        "yearlyFromZar": 2400,
         "note": "Quoted based on portfolio size."
       }
     },
