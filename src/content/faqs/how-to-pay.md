@@ -4,4 +4,4 @@ topic: pricing
 order: 3
 ---
 
-By EFT or card on completion. Care plans can be paid annually upfront.
+By EFT or card on completion. Care plans are paid monthly.

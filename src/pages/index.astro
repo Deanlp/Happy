@@ -11,7 +11,15 @@ import {
   telHref,
   whatsappHref,
   whatsappNumber,
+  formatZar,
 } from "../lib/business";
+
+const carePlans = business.carePlans;
+const planTermsParts = [
+  isPlaceholder(carePlans.termsLine) ? "" : carePlans.termsLine,
+  carePlans.priceIncludesVat === true ? "Prices include VAT." : "",
+].filter(Boolean);
+const planTerms = planTermsParts.length ? planTermsParts.join(" ") : null;
 
 // Numbers come from src/data/business.json. A number that hasn't been supplied yet is left out.
 const stats = [
@@ -22,7 +30,7 @@ const stats = [
 
 const title = `${business.tradingName} | Cleaning & Maintenance in Cape Town`;
 const description =
-  "Professional appliance cleaning and maintenance in Cape Town. Oven deep cleans, dishwasher and washing machine services, fridge care and annual maintenance plans by trained technicians.";
+  "Professional appliance cleaning and maintenance in Cape Town. Oven deep cleans, dishwasher and washing machine services, fridge care and monthly care plans by trained technicians.";
 ---
 
 <Layout title={title} description={description}>
@@ -268,69 +276,81 @@ const description =
   </section>
 
   <!-- ============ CARE PLANS ============ -->
+  <!-- Plan names, inclusions, prices and terms come from business.json (carePlans). -->
   <section id="plans">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow">Annual care plans</span>
-        <h2>Set it and forget it</h2>
+        <span class="eyebrow">Monthly care plans</span>
+        <h2>Regular servicing for one monthly payment</h2>
         <p class="lead">
-          We remind you when a visit is due and book it in. Plan members get priority repair
-          bookings.
+          Pick a plan and pay monthly. We book your service visits when they're due, and members get
+          priority and a better rate if something needs repairing.
         </p>
       </div>
-      <!-- EDIT: set your own plan names, prices and inclusions -->
+
+      <ol class="plan-steps">
+        <li>
+          <strong>Choose a plan</strong>
+          <span>Based on how many appliances you want looked after.</span>
+        </li>
+        <li>
+          <strong>Pay monthly</strong>
+          <span>One fixed amount each month, so there's no big service bill.</span>
+        </li>
+        <li>
+          <strong>We book your visits</strong>
+          <span>We contact you when a visit is due and find a time that suits you.</span>
+        </li>
+      </ol>
+
       <div class="plans">
-        <div class="plan reveal">
-          <h3>Essentials</h3>
-          <p>For smaller homes and flats.</p>
-          <div class="amount">
-            Price on request <small>per year</small>
-          </div>
-          <ul>
-            <li>1 visit per year</li>
-            <li>Up to 2 appliances</li>
-            <li>Health report</li>
-            <li>10% off repairs</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost">
-            Choose Essentials
-          </a>
-        </div>
-        <div class="plan featured reveal">
-          <span class="tag">Most popular</span>
-          <h3>Family Home</h3>
-          <p>The full kitchen and laundry, covered.</p>
-          <div class="amount">
-            Price on request <small>per year</small>
-          </div>
-          <ul>
-            <li>2 visits per year</li>
-            <li>Up to 5 appliances</li>
-            <li>Health report and reminders</li>
-            <li>15% off repairs</li>
-            <li>Priority booking</li>
-          </ul>
-          <a href="#contact" class="btn btn-primary">
-            Choose Family Home
-          </a>
-        </div>
-        <div class="plan reveal">
-          <h3>Landlord &amp; Airbnb</h3>
-          <p>For rentals and holiday lets.</p>
-          <div class="amount">
-            Price on request <small>per year</small>
-          </div>
-          <ul>
-            <li>Visits between guests or tenants</li>
-            <li>Multiple properties</li>
-            <li>Photo report for your records</li>
-            <li>Priority repair callouts</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost">
-            Get a quote
-          </a>
-        </div>
+        {carePlans.plans.map((plan) => {
+          const price = formatZar(plan.monthlyPriceZar);
+          const discount = isPlaceholder(plan.repairDiscountPercent)
+            ? null
+            : `${plan.repairDiscountPercent}% off repairs`;
+          return (
+            <div class:list={["plan", "reveal", { featured: plan.featured }]}>
+              {plan.featured && <span class="tag">Most popular</span>}
+              <h3>{plan.name}</h3>
+              <p>{plan.forWho}</p>
+              <div class="amount">
+                {price ? (
+                  <>
+                    {price} <small>{plan.priceUnit ?? "per month"}</small>
+                  </>
+                ) : (
+                  <>
+                    Price on request <small>{plan.priceUnit ?? "per month"}</small>
+                  </>
+                )}
+              </div>
+              <ul>
+                {plan.includes.map((item) => (
+                  <li>{item}</li>
+                ))}
+                <li>{discount ?? "Member rate on repairs"}</li>
+              </ul>
+              <a
+                href={whatsappHref(
+                  `Hi ${business.tradingName}, I'd like to join the ${plan.name} care plan.`,
+                )}
+                target="_blank"
+                rel="noopener"
+                class:list={["btn", plan.featured ? "btn-primary" : "btn-ghost"]}
+              >
+                Join {plan.name}
+              </a>
+            </div>
+          );
+        })}
       </div>
+
+      <p class="plan-note">
+        A care plan pays for scheduled servicing. It is not insurance or an extended warranty.
+        Repairs are quoted first and paid for separately, at the member rate.
+        {planTerms && <> {planTerms}</>}
+      </p>
     </div>
   </section>
 
@@ -462,7 +482,14 @@ const description =
         </details>
         <details>
           <summary>How do I pay?</summary>
-          <p>By EFT or card on completion. Care plans can be paid annually upfront.</p>
+          <p>By EFT or card on completion. Care plans are paid monthly.</p>
+        </details>
+        <details>
+          <summary>Is a care plan insurance?</summary>
+          <p>
+            No. A care plan is a monthly payment for scheduled servicing. If something breaks, we
+            quote for the repair first and you pay for it separately, at the member rate.
+          </p>
         </details>
       </div>
     </div>
@@ -534,7 +561,7 @@ const description =
                 <option>Fridge &amp; freezer care</option>
                 <option>Extractor hood degrease</option>
                 <option>Tumble dryer safety clean</option>
-                <option>Annual care plan</option>
+                <option>Monthly care plan</option>
                 <option>Several appliances</option>
               </select>
             </label>

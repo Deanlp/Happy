@@ -483,3 +483,49 @@ footer .foot-brand {
 .plan .amount {
   font-size: var(--text-xl);
 }
+
+/* ---------- Care plans: how it works and the small print ---------- */
+.plan-steps {
+  list-style: none;
+  counter-reset: plan-step;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 960px;
+  margin: 40px auto 0;
+  padding: 0;
+}
+.plan-steps li {
+  counter-increment: plan-step;
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.plan-steps li::before {
+  content: counter(plan-step);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+  color: var(--brand);
+}
+.plan .amount small {
+  display: block;
+  margin-top: 4px;
+}
+.plan-steps span {
+  color: var(--muted);
+}
+.plan-note {
+  max-width: 68ch;
+  margin: 32px auto 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+  .plan-steps {
+    grid-template-columns: 1fr;
+  }
+}

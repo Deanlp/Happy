@@ -53,5 +53,55 @@
     "email": "{{INFORMATION_OFFICER_EMAIL}}"
   },
   "googleBusinessProfileUrl": "{{GOOGLE_BUSINESS_PROFILE_URL}}",
-  "sameAs": []
+  "sameAs": [],
+  "carePlans": {
+    "$comment": "Monthly care plans. Plan design (visits, appliance counts) is the owner's draft from the old annual plans: confirm before launch. Prices, repair discount and terms stay hidden until supplied. See reports/Care plan council review.md.",
+    "billing": "monthly",
+    "priceIncludesVat": "{{CARE_PLAN_PRICES_INCLUDE_VAT true|false}}",
+    "termsLine": "{{CARE_PLAN_TERMS_LINE e.g. Month to month. Cancel any time with one month's notice.}}",
+    "plans": [
+      {
+        "id": "essentials",
+        "name": "Essentials",
+        "forWho": "For flats and smaller homes.",
+        "monthlyPriceZar": "{{CARE_PLAN_ESSENTIALS_MONTHLY_ZAR}}",
+        "repairDiscountPercent": "{{CARE_PLAN_ESSENTIALS_REPAIR_DISCOUNT_PERCENT}}",
+        "featured": false,
+        "includes": [
+          "1 service visit a year, for up to 2 appliances",
+          "A written condition report after each visit",
+          "We remind you when a visit is due"
+        ]
+      },
+      {
+        "id": "family-home",
+        "name": "Family Home",
+        "forWho": "For a full kitchen and laundry.",
+        "monthlyPriceZar": "{{CARE_PLAN_FAMILY_HOME_MONTHLY_ZAR}}",
+        "repairDiscountPercent": "{{CARE_PLAN_FAMILY_HOME_REPAIR_DISCOUNT_PERCENT}}",
+        "featured": true,
+        "includes": [
+          "2 service visits a year, for up to 5 appliances",
+          "A written condition report after each visit",
+          "We remind you when a visit is due",
+          "Priority booking if something needs repairing"
+        ]
+      },
+      {
+        "id": "landlord",
+        "name": "Landlord & Airbnb",
+        "forWho": "For rentals and holiday lets.",
+        "monthlyPriceZar": "{{CARE_PLAN_LANDLORD_MONTHLY_ZAR_PER_PROPERTY}}",
+        "priceUnit": "per property, per month",
+        "repairDiscountPercent": "{{CARE_PLAN_LANDLORD_REPAIR_DISCOUNT_PERCENT}}",
+        "featured": false,
+        "includes": [
+          "Service visits timed around guest or tenant changeovers",
+          "Several properties on one plan",
+          "A photo condition report for your records",
+          "Priority booking if something needs repairing"
+        ]
+      }
+    ]
+  }
 }

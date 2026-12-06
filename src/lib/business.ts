@@ -44,6 +44,25 @@ export interface Business {
   informationOfficer: { name: string; email: string };
   googleBusinessProfileUrl: string;
   sameAs: string[];
+  carePlans: CarePlans;
+}
+
+export interface CarePlan {
+  id: string;
+  name: string;
+  forWho: string;
+  monthlyPriceZar: string | number;
+  priceUnit?: string;
+  repairDiscountPercent: string | number;
+  featured: boolean;
+  includes: string[];
+}
+
+export interface CarePlans {
+  billing: string;
+  priceIncludesVat: string | boolean;
+  termsLine: string;
+  plans: CarePlan[];
 }
 
 export const business: Business = data;
@@ -89,4 +108,14 @@ export function yearsInBusiness(now: Date = new Date()): string {
     return String(business.foundedYear);
   }
   return `${now.getFullYear() - year}+`;
+}
+
+/** "R 1 250" for a supplied amount, or null while the owner has not set it. */
+export function formatZar(value: string | number): string | null {
+  if (isPlaceholder(value)) return null;
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return `R ${Math.round(n)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, " ")}`;
 }
