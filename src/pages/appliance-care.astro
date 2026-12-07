@@ -1,13 +1,12 @@
 ---
 import { pageTitle } from "../lib/seo";
 // Appliance Care, redesigned with the taste kit (public/assets/). Shell: src/components/taste/TasteLayout.astro.
-// Plan: service | hero photo, #services, statement (word-highlight), #pricing, #plans, #faq, #book.
+// Plan: service | hero photo, #services, statement (word-highlight), #pricing, #visit, #faq, #book.
 // Prices, times and notes come from business.json (carePricing).
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import TImg from "../components/taste/TImg.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
 import { business, callOutFeeText, whatsappHref, zar } from "../lib/business";
-import { carePlans, planNote, planPriceText, planSteps } from "../lib/care";
 
 const ACTION = "Book a service";
 const fee = callOutFeeText();
@@ -60,7 +59,20 @@ const pick = (...titles: string[]) => services.filter((s) => titles.includes(s.t
 const kitchen = pick("Oven deep clean", "Dishwasher service");
 const laundry = pick("Washing machine care", "Tumble dryer safety clean");
 
-const plans = carePlans;
+const visitSteps = [
+  {
+    title: "Tell us which appliances",
+    text: "Choose from oven, dishwasher, washing machine and tumble dryer. Book one or several.",
+  },
+  {
+    title: "We clean and service them",
+    text: "All in one visit, at a time that suits you.",
+  },
+  {
+    title: "You get a condition report",
+    text: "A short written report on each appliance and anything to watch.",
+  },
+];
 
 const faqs = [
   {
@@ -81,11 +93,7 @@ const faqs = [
   },
   {
     q: "How do I pay?",
-    a: "By EFT or card on completion. Care plans are paid monthly.",
-  },
-  {
-    q: "Is a care plan insurance?",
-    a: "No. A care plan is a monthly payment for scheduled servicing. If something breaks, we quote for the repair first and you pay for it separately, at the member rate.",
+    a: "By EFT or card on completion.",
   },
 ];
 
@@ -113,7 +121,7 @@ const schema = {
 
 const from = Math.min(...services.map((s) => s.price.fromZar));
 const title = pageTitle(`Appliance cleaning and care in ${business.address.city}`);
-const description = `Oven deep cleans, dishwasher, washing machine and tumble dryer services in ${business.address.city} homes, from ${zar(from)}. Monthly care plans from ${zar(care.plans.essentials.monthlyFromZar)} a month.`;
+const description = `Oven deep cleans, dishwasher, washing machine and tumble dryer services in ${business.address.city} homes, from ${zar(from)}. Several appliances in one visit.`;
 ---
 
 <TasteLayout
@@ -156,10 +164,6 @@ const description = `Oven deep cleans, dishwasher, washing machine and tumble dr
           <div>
             <dt>Oven deep clean</dt>
             <dd>from {zar(care.services.oven.fromZar)}</dd>
-          </div>
-          <div>
-            <dt>Care plans</dt>
-            <dd>{planPriceText(care.plans.essentials)}</dd>
           </div>
           {fee && (
             <div>
@@ -293,17 +297,17 @@ const description = `Oven deep cleans, dishwasher, washing machine and tumble dr
     </div>
   </section>
 
-  <section class="section m2" id="plans" aria-labelledby="plans-h">
-    <div class="wrap stack-6">
-      <div class="section-head">
-        <h2 id="plans-h">Monthly care plans</h2>
+  <section class="section" id="visit" aria-labelledby="visit-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="visit-h">One cleaning and service visit</h2>
         <p>
-          Regular servicing for one monthly payment. We book your visits when they're due, and
-          members get priority and a better rate if something needs repairing.
+          Book one appliance or several. We clean and service them in the same visit, and you pay
+          the price for each appliance you choose.
         </p>
       </div>
-      <ol class="rows plan-steps">
-        {planSteps.map((st, i) => (
+      <ol class="rows span-6 start-7">
+        {visitSteps.map((st, i) => (
           <li>
             <span class="rows__name">
               {i + 1}. {st.title}
@@ -312,37 +316,6 @@ const description = `Oven deep cleans, dishwasher, washing machine and tumble dr
           </li>
         ))}
       </ol>
-      <div class="grid">
-        {plans.map((p) => (
-          <article
-            class:list={["card", "card--plan", "span-4", "c3", { "is-featured": p.featured }]}
-          >
-            <h3>
-              {p.name}
-              {p.featured && <span class="badge">Most homes</span>}
-            </h3>
-            <p class="muted">{p.blurb}</p>
-            <p class="price">
-              <span class="muted">from</span>
-              <span class="t-stat">{zar(p.price.monthlyFromZar)}</span>
-              <span class="muted">{p.id === "landlord" ? "a month per property" : "a month"}</span>
-            </p>
-            <a
-              class:list={["btn", p.featured ? "btn--primary" : "btn--secondary"]}
-              href={whatsappHref(`Hi, I'd like to join the ${p.name} care plan.`)}
-              rel="noopener"
-            >
-              Join {p.name}
-            </a>
-            <ul class="checks">
-              {p.items.map((i) => (
-                <li>{i}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
-      <p class="muted plan-note">{planNote}</p>
     </div>
   </section>
 
@@ -421,19 +394,10 @@ const description = `Oven deep cleans, dishwasher, washing machine and tumble dr
         <BookingForm
           button="Send the booking"
           topic="service"
-          options={[...services.map((s) => s.title), "A monthly care plan", "Several appliances"]}
+          options={[...services.map((s) => s.title), "Several appliances"]}
           intro="Hi, I'd like to book an appliance care service."
         />
       </div>
     </div>
   </section>
 </TasteLayout>
-
-<style>
-  .plan-steps {
-    max-width: 72ch;
-  }
-  .plan-note {
-    max-width: 72ch;
-  }
-</style>

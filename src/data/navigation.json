@@ -8,11 +8,6 @@
       "dropdown": "services"
     },
     {
-      "label": "Care plans",
-      "href": "/appliance-care/#plans",
-      "enabled": true
-    },
-    {
       "label": "SMEG repairs",
       "href": "/smeg-authorised-service-agent/",
       "enabled": true
