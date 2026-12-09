@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "My Bosch is dead and I'm home most of the week, so if they answer on WhatsApp quickly and can come today or tomorrow, I'll book them. R700 for a proper diagnosis isn't what decides it for me; speed is.",
+  "objection": "They're authorised by Smeg, not Bosch, so for my machine they're just another independent repairer. And nothing here says how soon they can actually come out.",
+  "would_change_my_mind": "If they took hours to reply on WhatsApp or couldn't come within a day or two, I'd book whoever answers first, or Bosch's own service.",
+  "price_too_cheap": 300,
+  "price_cheap": 450,
+  "price_expensive": 950,
+  "price_too_expensive": 1400
+}

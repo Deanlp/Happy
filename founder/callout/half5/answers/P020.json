@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R700 just to be told what's wrong, then R990 labour plus parts, and my Bosch is getting on anyway. I'd rather put that money towards a new machine delivered this week than gamble on a diagnosis.",
+  "objection": "Paying R700 for a visit that might end with 'it's not worth fixing', and nothing in the ad says they can come today.",
+  "would_change_my_mind": "A same-day or next-morning slot confirmed on WhatsApp, with the call-out fully credited if I go ahead with the repair.",
+  "price_too_cheap": 250,
+  "price_cheap": 400,
+  "price_expensive": 650,
+  "price_too_expensive": 900
+}

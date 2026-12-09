@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "I'd post in the Sea Point WhatsApp group first and book whoever the neighbours vouch for. Smeg-authorised counts for something, but R 700 to walk in the door with only half knocked off feels stingy next to the guys who take off the whole call-out.",
+  "objection": "R 700 just to look, and if I go ahead I'm still out R 350 for the visit. The others I know deduct the full call-out when you approve the repair.",
+  "would_change_my_mind": "A couple of neighbours in the group recommending them, or the full R 700 coming off when I go ahead with the repair.",
+  "price_too_cheap": 200,
+  "price_cheap": 350,
+  "price_expensive": 600,
+  "price_too_expensive": 900
+}

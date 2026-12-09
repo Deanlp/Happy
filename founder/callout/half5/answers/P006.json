@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "They're Smeg people and my oven is a Bosch, I've never heard of them and they have hardly any Google reviews. I'll get my three quotes, and at R 700 just to walk in the door they'd have to beat the Bosch service agent or someone a friend recommends.",
+  "objection": "I don't know this company, it has few reviews, and R 700 is a lot to pay before I even know what's wrong, when the R 350 back only counts if I agree to their repair price.",
+  "would_change_my_mind": "A friend or neighbour vouching for them, or a solid page of recent Google reviews from people with Bosch or Siemens machines.",
+  "price_too_cheap": 250,
+  "price_cheap": 400,
+  "price_expensive": 650,
+  "price_too_expensive": 900
+}

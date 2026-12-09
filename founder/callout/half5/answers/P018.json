@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "When my LG washer packs up I ask the WhatsApp group first, and someone always has a fellow they trust who comes out for less. A company I've never heard of, charging R700 just to look at a mid-range machine, isn't going to beat a neighbour's recommendation.",
+  "objection": "They say they're authorised, but that's for Smeg, not my LG or Defy, so it doesn't mean much for me. And R700 before they've even fixed anything, plus R990 labour, is a lot for a machine that might be cheaper to replace.",
+  "would_change_my_mind": "A couple of people in my neighbourhood group saying they used them and were happy with the price and the work.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 500,
+  "price_too_expensive": 700
+}

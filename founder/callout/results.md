@@ -71,3 +71,57 @@ A common middle path is to credit the call-out only if the customer approves the
 - 20 simulated buyers per arm. A 25% vs 60% gap is directional, not a forecast. Treat 60% as a ceiling.
 - The buyers only saw the pitch. They did not see your reviews, Google profile or response time, all of which they said would change their minds.
 - Raw answers: `separate/answers/`, `credited/answers/`. Per-group tallies: `separate/results.md`, `credited/results.md`.
+
+---
+
+# Arm 3: 50% credit if the quote is approved within 5 days, labour R 990
+
+Pitch line tested (`half5/`): "Call-out fee: R 700 for the visit and diagnosis. If you approve the repair quote within 5 days of receiving it, R 350 (half the call-out) comes off the repair. Repair labour: R 990 per repair, plus parts." The same 20 buyers were used.
+
+| | Separate (today) | Full credit | 50% within 5 days + R 990 labour |
+|---|---:|---:|---:|
+| Would book | 5 / 20 | 12 / 20 | **5 / 20** |
+| Passed on price | 7 | 3 | 6 |
+| Passed on trust | 8 | 5 | 6 |
+| Passed on habit (go with the WhatsApp group's pick) | 0 | 0 | 3 |
+| Smeg owners who book | 4 / 6 | 6 / 6 | 3 / 6 |
+| Acceptable call-out range | R 300 to R 799 | R 301 to R 899 | R 302 to R 850 |
+
+- **The 50% credit lands back where "separate" was.**
+  - 7 of the 12 full-credit buyers drop out: P001, P002, P008, P010, P012, P013 and P020.
+  - Their words: "only R 350 of it comes off", "the ones I know take the whole call-out off when you go ahead".
+  - A half credit invites a comparison with competitors who credit in full. It doesn't read as a gift.
+- **The visible R 990 labour line adds sticker shock.** Buyers add it up: R 700 + R 990 = R 1 690 before parts. Mid-market owners compare that with the price of a new machine (P013, P020).
+- **Caveat:** this arm changed two things at once, the credit and showing the labour price. The full-credit arm did not show labour. Some of the drop is the labour line, not the 50%.
+- **Noise:** P004 and P012 swapped answers between near-identical arms. Treat differences of 1 to 2 buyers as noise.
+
+## Economics, from Zoho Books (1 Jun to 9 Dec 2026)
+- 294 "Assessment Fee" invoices (R 700, billed on their own, upfront).
+- 250 repair invoices with "Labour Fee" R 590 × 1. Average repair invoice: R 2 546 (R 636 386 / 250).
+- Prices are VAT-inclusive. Some repair invoices are zero-rated and others are at 15%. The VAT inconsistency flagged in `cfo.md` is still live.
+
+What a repaired job earns before parts:
+
+| Option | Customer pays | vs today |
+|---|---:|---:|
+| Today: R 700 + R 590 labour | R 1 290 | — |
+| Your proposal, approved within 5 days: R 700 − R 350 + R 990 | R 1 340 | +R 50 |
+| Your proposal, approved after 5 days: R 700 + R 990 | R 1 690 | +R 400 |
+| Full credit within 5 days + R 990 labour | R 990 | −R 300 |
+| Full credit within 5 days + R 1 290 labour | R 1 290 | R 0 |
+
+- **Your proposal is mainly a price rise.** On about 250 repairs per 6 months (about 40 a month), it adds R 2 000 to R 16 000 a month, depending on how many approve within 5 days. The panel says it neither wins nor loses bookings compared with today.
+- **Full credit with R 990 labour** gives up about R 12 000 a month (40 × R 300). It needs about 12 extra repaired jobs a month (+30%) to pay for itself. The panel suggests it could, but that is simulated.
+- **Full credit with labour around R 1 290** is revenue-neutral per job and keeps the "your R 700 counts" message. The risk is that a R 1 290 labour line looks steep on the quote.
+
+## Recommendation
+- Keep the 5-day condition. It protects you from people who only want a diagnosis and pushes decisions.
+- Make the credit **100%**, not 50%.
+- Raise labour to the level that covers it.
+- Show customers the total: "Repair from R X including the call-out". Don't show separate R 700 and R 990 lines.
+- Test it for real (see "A real test" above) before committing.
+
+Compliance:
+- Put the 5-day condition in writing on the booking message and on the quote, with the date the quote expires.
+- Show every price including VAT (CPA s23).
+- Sort out the VAT treatment first. Some invoices currently charge 0% and others 15%.

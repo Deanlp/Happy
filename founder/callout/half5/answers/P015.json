@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "They are authorised for Smeg, not for my LG or Samsung, and nothing here says they fit genuine parts, so I would phone the brand's own service centre first. R 700 just to look, then R 990 labour plus parts, is a lot to risk on a machine that might be written off.",
+  "objection": "I pay R 700 and get told it is not worth fixing, and the R 350 back only helps if I go ahead with the repair.",
+  "would_change_my_mind": "Proof they use genuine LG or Samsung parts, and the call-out fee waived or mostly refunded if they tell me the appliance is not worth repairing.",
+  "price_too_cheap": 200,
+  "price_cheap": 350,
+  "price_expensive": 550,
+  "price_too_expensive": 800
+}

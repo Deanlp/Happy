@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "I'll get three quotes like I always do, and R 700 just to walk in the door is likely to be the highest call-out on my list. Unless it's a Smeg and I can confirm they really are authorised, someone a friend recommends at a lower call-out gets the job.",
+  "objection": "R 700 to diagnose, then R 990 labour plus parts on top. And 'authorised by Smeg' is easy to claim, so I'd want to see it confirmed by Smeg itself before paying a premium for it.",
+  "would_change_my_mind": "If my broken appliance were a Smeg and Smeg South Africa's own site listed them as the authorised agent, I'd book them over cheaper guys, especially with a guest turnover coming up.",
+  "price_too_cheap": 250,
+  "price_cheap": 400,
+  "price_expensive": 650,
+  "price_too_expensive": 900
+}

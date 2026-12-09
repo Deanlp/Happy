@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R 700 just to walk in and look is steep when I can get two or three other quotes for a fraction of that. My oven is a Bosch and they say they're authorised by Smeg, so I'd rather phone Bosch's own service people or whoever my friends recommend first.",
+  "objection": "Paying R 700 before I even know what's wrong, and only getting half of it back if I go ahead with them. It ties me in before I've compared anyone.",
+  "would_change_my_mind": "If the call-out came off the repair in full when I approve the quote, or a friend I trust told me they were the best people for Bosch and Siemens.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 500,
+  "price_too_expensive": 700
+}

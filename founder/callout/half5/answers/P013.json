@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "My machines are Defy, LG and Samsung, so R 700 just to look plus R 990 labour before parts gets me close to half the price of a new one before anyone has even opened it. For the Airbnbs I'd rather call a cheaper local guy or just replace it the same day so the next guest isn't stuck.",
+  "objection": "I pay R 700 and get told it's not worth fixing, and the R 350 back only helps if I go ahead with a repair I probably won't approve.",
+  "would_change_my_mind": "If the call-out was waived or fully credited when the technician tells me it isn't worth repairing, or a rough price range per fault up front on WhatsApp so I can do the sums before booking.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 450,
+  "price_too_expensive": 650
+}

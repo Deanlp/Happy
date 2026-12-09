@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason": "Before I book anyone I ask the neighbourhood WhatsApp group, and the guy they recommend takes the whole call-out off if you go ahead. Smeg-authorised is nice for my built-in oven, but nobody I know has used this lot, and I'd still be R 350 down on the visit.",
+  "reason_code": "habit",
+  "objection": "R 700 just to walk in the door, and only half of it comes off the repair. Other repairers deduct the full call-out, so this feels like paying extra for nothing.",
+  "would_change_my_mind": "A couple of neighbours in the group saying they used them on a Smeg and it was sorted first time, or deducting the full call-out when I go ahead with the repair.",
+  "price_too_cheap": 250,
+  "price_cheap": 400,
+  "price_expensive": 650,
+  "price_too_expensive": 900
+}

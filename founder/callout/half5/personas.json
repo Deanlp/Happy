@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Omar",
+  "age": 30,
+  "segment": "Landlord or short-term rental host",
+  "income": 1867000,
+  "behaviour": "Gets three quotes",
+  "behaviour_how": "Compares call-out fees and asks friends before choosing.",
+  "objection": "Is it really authorised, or just saying so?",
+  "habit": "a domestic worker is home on weekdays and can let a technician in"
+ },
+ {
+  "id": "P002",
+  "name": "Raj",
+  "age": 46,
+  "segment": "Mid-market household (Defy, LG, Samsung)",
+  "income": 541000,
+  "behaviour": "Repair-or-replace calculator",
+  "behaviour_how": "Will replace the appliance if the repair looks like more than half the price of a new one.",
+  "objection": "Other repairers deduct the call-out if you go ahead with the repair",
+  "habit": "you renovated the kitchen five years ago with premium built-in appliances"
+ },
+ {
+  "id": "P003",
+  "name": "Emil",
+  "age": 64,
+  "segment": "Owner of another premium brand (Bosch, Siemens, AEG)",
+  "income": 1365000,
+  "behaviour": "Brand loyal",
+  "behaviour_how": "Wants an authorised technician and genuine parts for an expensive appliance.",
+  "objection": "Is it really authorised, or just saying so?",
+  "habit": "you are in a neighbourhood WhatsApp group of about 200 households"
+ },
+ {
+  "id": "P004",
+  "name": "Owen",
+  "age": 38,
+  "segment": "Landlord or short-term rental host",
+  "income": 2319000,
+  "behaviour": "Reads every review",
+  "behaviour_how": "Checks the Google rating and number of reviews first.",
+  "objection": "Is it really authorised, or just saying so?",
+  "habit": "you manage two Airbnb apartments in Sea Point"
+ },
+ {
+  "id": "P005",
+  "name": "Sana",
+  "age": 71,
+  "segment": "Owner of another premium brand (Bosch, Siemens, AEG)",
+  "income": 1917000,
+  "behaviour": "Gets three quotes",
+  "behaviour_how": "Compares call-out fees and asks friends before choosing.",
+  "objection": "R 700 just to look at it is a lot when the Gumtree guys charge R 200",
+  "habit": "you renovated the kitchen five years ago with premium built-in appliances"
+ },
+ {
+  "id": "P006",
+  "name": "Maya",
+  "age": 65,
+  "segment": "Owner of another premium brand (Bosch, Siemens, AEG)",
+  "income": 1406000,
+  "behaviour": "Gets three quotes",
+  "behaviour_how": "Compares call-out fees and asks friends before choosing.",
+  "objection": "I don't know this company and it has few Google reviews",
+  "habit": "you renovated the kitchen five years ago with premium built-in appliances"
+ },
+ {
+  "id": "P007",
+  "name": "Selin",
+  "age": 36,
+  "segment": "Landlord or short-term rental host",
+  "income": 1859000,
+  "behaviour": "Brand loyal",
+  "behaviour_how": "Wants an authorised technician and genuine parts for an expensive appliance.",
+  "objection": "I don't know this company and it has few Google reviews",
+  "habit": "you work from home three days a week"
+ },
+ {
+  "id": "P008",
+  "name": "Ruby",
+  "age": 42,
+  "segment": "SMEG owner, appliance out of warranty",
+  "income": 1041000,
+  "behaviour": "Asks the neighbourhood WhatsApp group",
+  "behaviour_how": "Goes with whoever neighbours recommend.",
+  "objection": "Other repairers deduct the call-out if you go ahead with the repair",
+  "habit": "you renovated the kitchen five years ago with premium built-in appliances"
+ },
+ {
+  "id": "P009",
+  "name": "Nora",
+  "age": 40,
+  "segment": "Mid-market household (Defy, LG, Samsung)",
+  "income": 455000,
+  "behaviour": "Gets three quotes",
+  "behaviour_how": "Compares call-out fees and asks friends before choosing.",
+  "objection": "Is it really authorised, or just saying so?",
+  "habit": "you work from home three days a week"
+ },
+ {
+  "id": "P010",
+  "name": "Fatima",
+  "age": 36,
+  "segment": "SMEG owner, appliance out of warranty",
+  "income": 900000,
+  "behaviour": "Asks the neighbourhood WhatsApp group",
+  "behaviour_how": "Goes with whoever neighbours recommend.",
+  "objection": "Other repairers deduct the call-out if you go ahead with the repair",
+  "habit": "you manage two Airbnb apartments in Sea Point"
+ },
+ {
+  "id": "P011",
+  "name": "Tariq",
+  "age": 36,
+  "segment": "Owner of another premium brand (Bosch, Siemens, AEG)",
+  "income": 2408000,
+  "behaviour": "Wants it fixed today",
+  "behaviour_how": "Calls the first business that answers on WhatsApp and can come soon.",
+  "objection": "Is it really authorised, or just saying so?",
+  "habit": "you work from home three days a week"
+ },
+ {
+  "id": "P012",
+  "name": "Felix",
+  "age": 34,
+  "segment": "SMEG owner, appliance out of warranty",
+  "income": 2736000,
+  "behaviour": "Reads every review",
+  "behaviour_how": "Checks the Google rating and number of reviews first.",
+  "objection": "Is it really authorised, or just saying so?",
+  "habit": "you renovated the kitchen five years ago with premium built-in appliances"
+ },
+ {
+  "id": "P013",
+  "name": "Zoe",
+  "age": 39,
+  "segment": "Mid-market household (Defy, LG, Samsung)",
+  "income": 717000,
+  "behaviour": "Repair-or-replace calculator",
+  "behaviour_how": "Will replace the appliance if the repair looks like more than half the price of a new one.",
+  "objection": "I might pay R 700 and then be told it is not worth fixing",
+  "habit": "you manage two Airbnb apartments in Sea Point"
+ },
+ {
+  "id": "P014",
+  "name": "Dev",
+  "age": 53,
+  "segment": "Owner of another premium brand (Bosch, Siemens, AEG)",
+  "income": 1553000,
+  "behaviour": "Reads every review",
+  "behaviour_how": "Checks the Google rating and number of reviews first.",
+  "objection": "R 700 just to look at it is a lot when the Gumtree guys charge R 200",
+  "habit": "you renovated the kitchen five years ago with premium built-in appliances"
+ },
+ {
+  "id": "P015",
+  "name": "Yusuf",
+  "age": 59,
+  "segment": "Mid-market household (Defy, LG, Samsung)",
+  "income": 640000,
+  "behaviour": "Brand loyal",
+  "behaviour_how": "Wants an authorised technician and genuine parts for an expensive appliance.",
+  "objection": "I might pay R 700 and then be told it is not worth fixing",
+  "habit": "you work from home three days a week"
+ },
+ {
+  "id": "P016",
+  "name": "Theo",
+  "age": 39,
+  "segment": "SMEG owner, appliance out of warranty",
+  "income": 1115000,
+  "behaviour": "Wants it fixed today",
+  "behaviour_how": "Calls the first business that answers on WhatsApp and can come soon.",
+  "objection": "I might pay R 700 and then be told it is not worth fixing",
+  "habit": "your last repairer did not show up on the agreed day"
+ },
+ {
+  "id": "P017",
+  "name": "Alma",
+  "age": 46,
+  "segment": "SMEG owner, appliance out of warranty",
+  "income": 1905000,
+  "behaviour": "Wants it fixed today",
+  "behaviour_how": "Calls the first business that answers on WhatsApp and can come soon.",
+  "objection": "Weekdays only means taking time off or arranging someone to be home",
+  "habit": "a domestic worker is home on weekdays and can let a technician in"
+ },
+ {
+  "id": "P018",
+  "name": "Freya",
+  "age": 63,
+  "segment": "Mid-market household (Defy, LG, Samsung)",
+  "income": 412000,
+  "behaviour": "Asks the neighbourhood WhatsApp group",
+  "behaviour_how": "Goes with whoever neighbours recommend.",
+  "objection": "Is it really authorised, or just saying so?",
+  "habit": "you are in a neighbourhood WhatsApp group of about 200 households"
+ },
+ {
+  "id": "P019",
+  "name": "Harper",
+  "age": 39,
+  "segment": "SMEG owner, appliance out of warranty",
+  "income": 2349000,
+  "behaviour": "Repair-or-replace calculator",
+  "behaviour_how": "Will replace the appliance if the repair looks like more than half the price of a new one.",
+  "objection": "R 700 just to look at it is a lot when the Gumtree guys charge R 200",
+  "habit": "you manage two Airbnb apartments in Sea Point"
+ },
+ {
+  "id": "P020",
+  "name": "Emma",
+  "age": 49,
+  "segment": "Owner of another premium brand (Bosch, Siemens, AEG)",
+  "income": 2461000,
+  "behaviour": "Wants it fixed today",
+  "behaviour_how": "Calls the first business that answers on WhatsApp and can come soon.",
+  "objection": "I'd rather replace an old appliance than pay for a diagnosis",
+  "habit": "you work from home three days a week"
+ }
+]

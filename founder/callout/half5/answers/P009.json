@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "My machines are LG and Defy, so the Smeg badge doesn't really do anything for me. R 700 just to walk in the door is more than the other quotes I'd get, and R 990 labour on top makes it a pricey repair for a mid-range appliance.",
+  "objection": "R 700 call-out is steep, and the R 350 back only counts if I go ahead with their quote. Their whole pitch is Smeg, and I don't own a Smeg.",
+  "would_change_my_mind": "A call-out around R 450 that's fully credited against the repair, or a friend telling me they used them on an LG or Defy and it was worth it.",
+  "price_too_cheap": 250,
+  "price_cheap": 400,
+  "price_expensive": 550,
+  "price_too_expensive": 750
+}
