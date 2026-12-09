@@ -13,7 +13,7 @@ All amounts are rand. Revenue and parts come from Zoho Books. Fixed costs are th
 
 ## Update, 9 Dec 2026: the profit figure does not match the bank
 
-The owner confirmed he does **not** pay himself, so the R 30 000 (R 45 000 now) is the full payroll. On the inputs, that leaves about **R 1.16 million a year** in the company.
+The owner confirmed they take **no** salary, so the R 30 000 (R 45 000 now) is the full payroll. On the inputs, that leaves about **R 1.16 million a year** in the company.
 
 The bank says otherwise. In Zoho Books on 9 Dec 2026, the business bank account's feed balance is **−R 86 296 (overdrawn)**, against a ledger balance of −R 95 200. There are **4 009 uncategorised bank transactions**. A business earning R 95 000 a month above its costs, with nobody drawing a salary, should be building cash, not running an overdraft.
 
