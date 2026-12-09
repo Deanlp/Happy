@@ -1,12 +1,15 @@
 ---
 type: review
 area: business/website
-status: owner-decisions-open
+status: on-hold
 date: 2026-12-06
 tags: [care-plans, pricing, compliance, website]
 ---
 
 # Care plan council review: monthly subscription
+
+> [!note] On hold, 7 Dec 2026
+> The owner dropped the care plans from the website and now offers a one-off cleaning and service visit. A monthly subscription is being reworked; this review is kept as input for that.
 
 The care plans on the homepage (`/#plans`) were reviewed by a five-seat council, each seat reading the section as a different stakeholder would. The owner's brief: make the messaging clearer and move the plans to a **monthly subscription**. This note records what each seat found, what was changed on the site, and what the owner still has to decide before prices go live.
 

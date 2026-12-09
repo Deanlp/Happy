@@ -4,4 +4,4 @@ topic: pricing
 order: 3
 ---
 
-By EFT or card on completion. Care plans are paid monthly.
+By EFT or card on completion.

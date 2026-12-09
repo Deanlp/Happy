@@ -6,7 +6,7 @@
  */
 import { business } from "./business";
 
-export const CONSENT_VERSION = "2026-12-04";
+export const CONSENT_VERSION = "2026-12-07";
 
 /** Required: lets us use the details to answer this request. */
 export const privacyConsent = {
@@ -19,7 +19,7 @@ export const privacyConsent = {
 /** Optional and unticked: electronic direct marketing under POPIA s69. */
 export const marketingConsent = {
   legend: "Service reminders and offers (optional)",
-  text: `Yes, ${business.legalName} may send me appliance service reminders, maintenance tips and offers on its own repair, cleaning and care-plan services by:`,
+  text: `Yes, ${business.legalName} may send me appliance service reminders, maintenance tips and offers on its own repair, cleaning and service visits by:`,
   channels: ["WhatsApp", "SMS", "Email", "Phone"],
   optOut: "I can opt out at any time by replying STOP.",
 };

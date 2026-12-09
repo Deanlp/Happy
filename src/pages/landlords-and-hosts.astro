@@ -4,10 +4,8 @@ import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
 import { business, callOutFeeText, notVatRegistered, telHref, zar } from "../lib/business";
-import { carePlans, planNote, planPriceText } from "../lib/care";
 
 const fee = callOutFeeText();
-const plan = carePlans.find((p) => p.id === "landlord");
 const services = business.carePricing.services;
 const rates = [
   { name: "Repair call-out and diagnosis", price: fee, note: "Repairs quoted before any work" },
@@ -31,14 +29,15 @@ const rates = [
     price: `from ${zar(services.dryer.fromZar)}`,
     note: `About ${services.dryer.time}`,
   },
-  plan && {
-    name: "Landlord and Airbnb plan",
-    price: planPriceText(plan.price),
-    note: plan.price.note ?? "",
-  },
-].filter((r): r is { name: string; price: string; note: string } => Boolean(r && r.price));
+].filter((r) => Boolean(r.price));
+const visitItems = [
+  "Cleaning and service visits timed around guest or tenant changeovers",
+  "Several properties booked together",
+  "A photo report on each appliance for your records",
+  "Repairs quoted before any work",
+];
 const options = [
-  "Landlord and Airbnb plan",
+  "A cleaning and service visit",
   "A repair at a rental",
   "Deep cleans between guests or tenants",
   "Something else",
@@ -47,8 +46,8 @@ const options = [
 
 <TasteLayout
   title={pageTitle(`Appliance repairs for landlords and Airbnb hosts`)}
-  description={`Appliance repairs, deep cleans and a monthly care plan for landlords, letting agents and short-term rental hosts in ${business.address.city}.`}
-  action="Ask about the plan"
+  description={`Appliance repairs, cleaning and service visits for landlords, letting agents and short-term rental hosts in ${business.address.city}.`}
+  action="Ask for a quote"
   actionHref="#enquire"
   moments={[]}
   close={false}
@@ -67,7 +66,7 @@ const options = [
     </Fragment>
     <div class="btn-row">
       <a class="btn btn--primary" href="#enquire">
-        Ask about the plan
+        Ask for a quote
       </a>
       <a class="link" href={telHref()}>
         Call {business.phone.display}
@@ -75,28 +74,25 @@ const options = [
     </div>
   </PageHead>
 
-  {plan && (
-    <section class="section ground-surface" aria-labelledby="plan-h">
-      <div class="wrap grid grid--top">
-        <div class="span-5 section-head">
-          <h2 id="plan-h">The {plan.name} plan</h2>
-          <p>
-            From {zar(plan.price.monthlyFromZar)} a month per property. {plan.price.note} Tell us
-            how many properties and appliances you look after, and we send you a quote.
-          </p>
-        </div>
-        <div class="span-6 start-7 card">
-          <h3>What it includes</h3>
-          <ul class="checks">
-            {plan.items.map((i) => (
-              <li>{i}</li>
-            ))}
-          </ul>
-          <p class="muted">{planNote}</p>
-        </div>
+  <section class="section ground-surface" aria-labelledby="visits-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="visits-h">Cleaning and service visits</h2>
+        <p>
+          Tell us how many properties and appliances you look after, and we send you a quote for
+          each visit.
+        </p>
       </div>
-    </section>
-  )}
+      <div class="span-6 start-7 card">
+        <h3>What we offer</h3>
+        <ul class="checks">
+          {visitItems.map((i) => (
+            <li>{i}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="rates-h">
     <div class="wrap grid grid--top">

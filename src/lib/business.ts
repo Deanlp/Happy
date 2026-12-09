@@ -61,10 +61,6 @@ export interface CareServicePrice {
 
 export interface CarePricing {
   services: Record<"oven" | "dishwasher" | "washer" | "dryer", CareServicePrice>;
-  plans: Record<
-    "essentials" | "family" | "landlord",
-    { monthlyFromZar: number; yearlyFromZar: number; note?: string }
-  >;
   notes: string[];
 }
 
