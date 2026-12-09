@@ -28,6 +28,30 @@ So money is leaving the account that this note doesn't know about. Until those 4
 **Next step:** have the bookkeeper or accountant code the bank feed for at least the last 3 months, then pull a real profit-and-loss statement from Zoho Books. That one report replaces most of the estimates here. Also ask the accountant how a director who takes no salary from a profitable company should be paid (salary, dividends or a loan account), and how the company's income tax is provided for.
 
 
+## Update, 9 Dec 2026: parts margin
+
+The owner says parts carry about a **25% margin**, so parts cost about **75% of what the customer pays for them**. (If it is a 25% *markup* instead, cost is 80% of the selling price, which is slightly worse.)
+
+Zoho Books records **R 279 677** of parts cost for Jan to Nov 2026. At a 25% margin, that is only about **R 373 000 of parts sold, 19% of revenue**. That fits only if most invoices are mainly labour and call-outs. The one repair invoice checked (INV-004739) was **82% parts** (R 2 613 parts, R 590 labour). If that is typical, parts cost is under-recorded in Zoho Books, and this is probably a large part of the missing money.
+
+The CFO tool, re-run at a 25% parts margin, for different parts shares of revenue:
+
+| Parts as % of revenue | Parts cost per invoice | Year profit | Margin | Break-even a day | Parts cost missing from Books, per year |
+|---|---|---|---|---|---|
+| 19% (what Books implies) | R 211 | R 1 150 496 | 52% | 2.3 | about R 11 000 |
+| 30% | R 333 | R 967 654 | 44% | 2.5 | about R 194 000 |
+| 40% | R 444 | R 801 427 | 36% | 2.8 | about R 360 000 |
+| 50% | R 555 | R 635 200 | 29% | 3.1 | about R 526 000 |
+| 60% | R 666 | R 468 973 | 21% | 3.5 | about R 692 000 |
+
+Even at 60% parts, the business is profitable on these inputs. **Parts alone probably don't explain an overdraft**, but they could explain several hundred thousand rand of it. The bank feed coding remains the real answer.
+
+**What the 25% margin means for pricing:** on parts, the business keeps R 25 of every R 100. Labour and call-outs keep nearly all of it. A R 2 613 part earns about R 650; the R 590 labour line on the same invoice earns almost all of its R 590. So labour rate, call-out conversion and job volume move profit far more than parts do, and a low labour line on a big parts job (as on INV-004739) is where margin is thinnest.
+
+**To pin the parts share down:** run Zoho Books' *Sales by Item* report for the last 12 months, or ask the bookkeeper to split "Labour Fee" from parts lines. One report gives the real share.
+
+## The CFO's note (first run, parts at 14% of revenue)
+
 **The margin.** Each invoice brings in **R 1 481** on average, and parts cost **R 208** of that. That leaves **R 1 273 (86%)** towards fixed costs. Fixed costs are **R 62 500 a month** from January (R 77 500 at today's R 45 000 salaries). If next year repeats this year's invoice volume, the business makes an operating profit of about **R 1.16 million on R 2.2 million**, a **52% margin**. At today's salaries it is **R 976 000 (44%)**.
 
 **Treat that margin as a ceiling, not a result.** It is high for a two-vehicle repair trade, and the inputs leave out:
