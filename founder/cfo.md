@@ -3,7 +3,7 @@ type: finance
 area: business/strategy
 date: 2026-12-09
 source: founder-cfo skill; Zoho Books (live, read only) for Dec 2025 to Nov 2026; owner's monthly cost figures given 9 Dec 2026
-status: run, with gaps (owner pay, tax and VAT not in the inputs)
+status: run, but not reliable until the bank feed is coded (account overdrawn; 4 009 uncategorised transactions)
 tags: [founder-pack, cfo, unit-economics]
 ---
 
@@ -11,7 +11,22 @@ tags: [founder-pack, cfo, unit-economics]
 
 All amounts are rand. Revenue and parts come from Zoho Books. Fixed costs are the owner's own monthly figures. The tool's full output is in `cfo-tool-output.md`, with its inputs in `numbers.json`. Not financial, tax or legal advice: have your accountant check the structure, payroll, tax and VAT before acting.
 
-## The CFO's note
+## Update, 9 Dec 2026: the profit figure does not match the bank
+
+The owner confirmed he does **not** pay himself, so the R 30 000 (R 45 000 now) is the full payroll. On the inputs, that leaves about **R 1.16 million a year** in the company.
+
+The bank says otherwise. In Zoho Books on 9 Dec 2026, the business bank account's feed balance is **−R 86 296 (overdrawn)**, against a ledger balance of −R 95 200. There are **4 009 uncategorised bank transactions**. A business earning R 95 000 a month above its costs, with nobody drawing a salary, should be building cash, not running an overdraft.
+
+So money is leaving the account that this note doesn't know about. Until those 4 009 transactions are coded, the profit, margin and what-if figures below are **not reliable**. They show what the business *would* make if the given costs were the only costs. Likely places for the gap (to check, not conclusions):
+
+- Parts paid for but not recorded as cost of goods sold (the 14% may be too low).
+- Wages, casual labour or the plumber paid outside the R 45 000.
+- Vehicle, fuel or other costs higher than the round monthly figures.
+- Loan or asset repayments, or SARS payments.
+- Personal spending through the company account. If so, it is a loan to or from the director, and SARS treats that in specific ways.
+
+**Next step:** have the bookkeeper or accountant code the bank feed for at least the last 3 months, then pull a real profit-and-loss statement from Zoho Books. That one report replaces most of the estimates here. Also ask the accountant how a director who takes no salary from a profitable company should be paid (salary, dividends or a loan account), and how the company's income tax is provided for.
+
 
 **The margin.** Each invoice brings in **R 1 481** on average, and parts cost **R 208** of that. That leaves **R 1 273 (86%)** towards fixed costs. Fixed costs are **R 62 500 a month** from January (R 77 500 at today's R 45 000 salaries). If next year repeats this year's invoice volume, the business makes an operating profit of about **R 1.16 million on R 2.2 million**, a **52% margin**. At today's salaries it is **R 976 000 (44%)**.
 
