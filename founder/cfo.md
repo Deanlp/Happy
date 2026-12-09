@@ -2,16 +2,53 @@
 type: finance
 area: business/strategy
 date: 2026-12-09
-source: founder-cfo skill; Zoho Books (live, read only) for Dec 2025 to Nov 2026
-status: incomplete (fixed costs and parts cost need the owner)
+source: founder-cfo skill; Zoho Books (live, read only) for Dec 2025 to Nov 2026; owner's monthly cost figures given 9 Dec 2026
+status: run, with gaps (owner pay, tax and VAT not in the inputs)
 tags: [founder-pack, cfo, unit-economics]
 ---
 
 # CFO: Happy Appliances
 
-**Status: incomplete.** Revenue comes from Zoho Books and is real. Costs are not complete enough in Zoho Books to compute a margin, break-even or profit, so the pack's `unit_economics.py` tool has **not** been run. It refuses to guess a missing input, and so does this note. The figures still needed are listed at the end.
+All amounts are rand. Revenue and parts come from Zoho Books. Fixed costs are the owner's own monthly figures. The tool's full output is in `cfo-tool-output.md`, with its inputs in `numbers.json`. Not financial, tax or legal advice: have your accountant check the structure, payroll, tax and VAT before acting.
 
-All amounts are rand. Invoices are zero-rated (the business is treated as not VAT-registered on each invoice), so invoice totals are revenue. Not financial, tax or legal advice: have your accountant check the structure, payroll and tax before acting.
+## The CFO's note
+
+**The margin.** Each invoice brings in **R 1 481** on average, and parts cost **R 208** of that. That leaves **R 1 273 (86%)** towards fixed costs. Fixed costs are **R 62 500 a month** from January (R 77 500 at today's R 45 000 salaries). If next year repeats this year's invoice volume, the business makes an operating profit of about **R 1.16 million on R 2.2 million**, a **52% margin**. At today's salaries it is **R 976 000 (44%)**.
+
+**Treat that margin as a ceiling, not a result.** It is high for a two-vehicle repair trade, and the inputs leave out:
+
+- **The owner's own pay.** R 30 000 a month in salaries (R 45 000 now) can't cover two technicians, two office staff whose names appear on invoices, and the plumber, so the owner's draw is probably excluded. Confirm whether it is. Whatever the owner takes comes straight off the R 1.16 million.
+- **VAT.** If the business must register (see flag 1) and keeps today's prices, 15/115 of every invoice goes to SARS. Profit falls to about **R 866 000 (45%)**. The R 290 000 difference is the VAT.
+- **Income tax.** Company income tax on the profit.
+- **Smaller costs not given:** card or payment fees, bank charges, cleaning consumables, tools, UIF and SDL on wages, and public liability insurance (if the R 3 500 doesn't already include it).
+
+**Break-even: 2.3 invoices a working day (about 49 a month).** The quietest months this year (April and August) had 85 invoices. Even the worst month cleared break-even comfortably, so the business is not fragile on volume.
+
+**The line to watch: SMEG warranty calls at R 450.** At this year's volume, fixed costs come to **R 501 per invoice**. A warranty call paying R 450 earns less than its share of fixed costs before any fuel. The tool's what-if at R 450 a unit shows that a business made only of warranty calls would lose about **R 387 000 a year**. Warranty work pays only if it converts: into out-of-warranty repairs, cleans, plans and reviews from the same households. Measure that conversion (see below).
+
+**Cash.** No start-up spend, and every month this year was above break-even, so the tool shows **R 0** extra cash needed. The real cash risk is the **R 97 281 unpaid**, not operations.
+
+**Three ways to improve the margin, each run in the tool:**
+
+| Change | Year profit | Change |
+|---|---|---|
+| Base (repeat of last 12 months, R 30 000 salaries) | R 1 155 585 | — |
+| Salaries stay at R 45 000 | R 975 585 | −R 180 000 |
+| Volume 20% lower | R 774 468 | −R 381 117 |
+| Price 10% lower | R 933 959 | −R 221 626 |
+| Must register for VAT, prices unchanged | R 866 496 | −R 289 089 |
+
+Read the other way round: **volume is the biggest lever.** Each 10% more invoices is worth about **R 190 000 a year**, because 86% of each invoice is contribution. Second come price (10% up is worth about R 220 000) and turning the R 700-only call-outs into repairs. Cost cuts matter least: all non-salary fixed costs together are R 32 500 a month.
+
+**The board's money conditions (`board.md`):**
+
+- [x] Revenue and average ticket: R 2.2 million, R 1 481 an invoice.
+- [x] Margin on parts and labour: parts are 14% of revenue, so contribution is 86%.
+- [x] Break-even: 2.3 invoices a working day; every month this year cleared it.
+- [ ] SMEG ticket share: what SMEG pays per call is known (R 450), but not how many calls there are. Count them in Bigin (deal names with a "T." ticket number, if that is SMEG's).
+- [ ] Owner's pay and tax: add both before treating any profit figure as real.
+- [ ] Cost to deliver one plan visit: about **R 501** of fixed cost per visit at today's volume, plus consumables. The Essentials plan at R 1 260 a year for one visit covers it. Check the Family plan (2 visits, up to 5 appliances, R 2 100 a year) against the actual visit time.
+- [ ] Cost to win a customer: no ad spend yet. Measure it from the first ad test.
 
 ## Revenue: the last 12 months (Zoho Books invoices by invoice date)
 
@@ -41,7 +78,7 @@ The figures include 4 draft invoices worth R 7 838. There are no void invoices.
 - **R 97 281 was still unpaid** on these invoices on 9 Dec 2026, 4.4% of the year's invoicing. R 30 367 of it dates from July and R 21 452 from January, so collect those first.
 - **One invoice can be one job, or one job can have two invoices** (the call-out, then the repair). Treat invoices as a ceiling on job count, not the job count.
 
-## Costs: what Zoho Books shows, and why it can't be used yet
+## Costs: what Zoho Books shows
 
 Expense account balances for **1 Jan to 9 Dec 2026**:
 
@@ -62,21 +99,27 @@ Expense account balances for **1 Jan to 9 Dec 2026**:
 
 On R 1 994 876 invoiced from January to November, **parts were 14% of revenue**. That is plausible for labour-heavy repair work. But it may also mean SMEG parts or some supplier bills are not captured in Zoho Books, so check it.
 
-**Salaries of R 34 829 for the year cannot be the full payroll** for a business invoicing about R 2 million with an office team (invoices are created by at least two staff) and technicians. Payroll, vehicles, insurance, phones and rent are clearly paid and recorded somewhere else, or not recorded. **No margin, break-even or profit figure is given here until they are added.** Putting a number on it now would be a guess.
+**Salaries of R 34 829 for the year cannot be the full payroll** for a business invoicing about R 2 million with an office team (invoices are created by at least two staff) and technicians. Payroll, vehicles, insurance, phones and rent are clearly paid and recorded somewhere else, or not recorded. The owner's monthly figures (9 Dec 2026) are used below instead.
 
-## What the CFO tool needs from you (`numbers.json`)
+## The inputs (`numbers.json`)
 
-| Input | What to give | Why |
+| Input | Value | Source |
 |---|---|---|
-| Monthly payroll | Every salary, wage and owner draw, plus UIF and SDL, per month | The biggest fixed cost; decides the break-even |
-| Vehicles | Instalments, insurance, tracking, services, per vehicle per month (fuel is in Books) | Second biggest fixed cost for a mobile trade |
-| Other fixed costs | Premises if any, phones, software (Zoho, Bigin, website), insurance (public liability), accountant | Completes the monthly fixed cost |
-| Parts cost check | Are all SMEG and supplier parts invoices in Zoho Books? | Confirms the 14% parts share |
-| SMEG warranty pay | What SMEG pays per warranty ticket, and how it is paid (invoice to SMEG? credit note?) | Splits SMEG work from direct work |
-| Jobs | Completed jobs per month from Bigin, or confirmation that one invoice ≈ one job | Turns revenue into "per job" economics |
-| Capacity | Technicians, and the most jobs each can do in a day | Tests whether break-even fits capacity |
+| Unit | One invoice (a job, or one part of a job) | Zoho Books |
+| Price | R 1 480.64 | R 2 216 516 ÷ 1 497 invoices, Dec 2025 to Nov 2026 |
+| Parts per invoice | R 207.59 (14.0%) | Zoho Books cost of goods sold ÷ revenue, Jan to Nov 2026 |
+| Salaries | R 30 000 a month (R 45 000 until Dec 2026) | Owner |
+| Fuel | R 13 000 a month (R 3 000 a week × 52 ÷ 12) | Owner |
+| Vehicles (two) | R 8 000 a month | Owner |
+| Insurance | R 3 500 a month | Owner |
+| Software | R 3 000 a month | Owner |
+| Accounting | R 2 500 a month | Owner |
+| Phones | R 2 500 a month | Owner |
+| Working days | 21.7 a month (Mon to Fri) | Business hours |
+| Volume | This year's invoices per month, repeated (85 to 171 a month) | Zoho Books |
+| SMEG warranty call | R 450 | Owner |
 
-Once these are in, the tool reports the contribution per job, monthly break-even in jobs a day, the margin, the year month by month, and what happens if prices fall 10%, volume falls 20% or costs rise 15%.
+Fuel is treated as a fixed cost because it was given per week. In practice it rises and falls with the number of jobs.
 
 ## Flags found in the books (act on these whatever the CFO result)
 
@@ -85,10 +128,3 @@ Once these are in, the tool reports the contribution per job, monthly break-even
 3. **R 97 281 is unpaid**, including R 30 367 from July 2026 and R 21 452 from January 2026.
 4. **Bookkeeping categories:** "Uncategorised" and zero-balance standard accounts (rent, advertising, insurance) suggest costs are not coded consistently. That makes the profit-and-loss statement unreliable for decisions or for SARS.
 
-## The board's money conditions (`board.md`)
-
-- [x] Revenue and average ticket for the last 12 months: **done above.**
-- [ ] Margin on parts and labour: blocked on the full cost inputs.
-- [ ] SMEG ticket share and pay per ticket: blocked on the owner.
-- [ ] Cost to deliver one plan visit: blocked on payroll and vehicle costs.
-- [ ] Cost to win a customer: no advertising spend recorded. Measure it from the first ad test.

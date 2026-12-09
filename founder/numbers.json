@@ -1,0 +1,58 @@
+{
+  "business": "Happy Appliances (actuals Dec 2025 to Nov 2026, repeated as the next 12 months)",
+  "unit": "invoice (a job, or one part of a job)",
+  "price": 1480.64,
+  "variable": [
+    {
+      "label": "Parts (14.0% of revenue, Zoho Books COGS Jan to Nov 2026)",
+      "cost": 207.59
+    }
+  ],
+  "fixed_monthly": [
+    {
+      "label": "Salaries (owner, from Jan 2027)",
+      "cost": 30000
+    },
+    {
+      "label": "Fuel (owner: R 3 000 a week x 52 / 12)",
+      "cost": 13000
+    },
+    {
+      "label": "Vehicles, two (owner)",
+      "cost": 8000
+    },
+    {
+      "label": "Insurance (owner)",
+      "cost": 3500
+    },
+    {
+      "label": "Software (owner)",
+      "cost": 3000
+    },
+    {
+      "label": "Accounting (owner)",
+      "cost": 2500
+    },
+    {
+      "label": "Phones (owner)",
+      "cost": 2500
+    }
+  ],
+  "startup": [],
+  "days_per_month": 21.7,
+  "plan_per_day": 5.75,
+  "ramp_per_day": [
+    7.47,
+    7.88,
+    6.68,
+    6.08,
+    3.92,
+    6.31,
+    4.65,
+    6.45,
+    3.92,
+    5.76,
+    5.3,
+    4.56
+  ]
+}
