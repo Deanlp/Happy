@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "My oven is a Bosch, and these people are authorised for Smeg, not Bosch. I'd get my three quotes and ask my friends first, and a company I've never heard of with hardly any Google reviews won't win against a firm someone I know has used, especially at R 700 just to walk in the door.",
+  "objection": "I don't know this company, it has few reviews, and R 700 is a lot to risk if their quote turns out too high and I end up paying for nothing but a diagnosis.",
+  "would_change_my_mind": "A neighbour or friend in my area telling me they did a good job on their Bosch or Siemens, or a solid set of genuine Google reviews from people in Constantia or the Southern Suburbs.",
+  "price_too_cheap": 250,
+  "price_cheap": 400,
+  "price_expensive": 650,
+  "price_too_expensive": 900
+}

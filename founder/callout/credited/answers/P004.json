@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "A dead dishwasher or washer in an Airbnb costs me bookings and bad reviews, so I need someone in fast. R 700 credited against the repair is fair for Sea Point, but I'd only book after I'd checked their Google rating and seen a decent number of reviews.",
+  "objection": "Anyone can write 'authorised by Smeg' on an ad. With nothing here about their reviews or proof of the authorisation, I'm wary I pay R 700 to hear the repair costs more than a new machine.",
+  "would_change_my_mind": "If their Google rating came up under 4.5 or with only a handful of reviews, I'd book someone else instead.",
+  "price_too_cheap": 250,
+  "price_cheap": 450,
+  "price_expensive": 900,
+  "price_too_expensive": 1300
+}

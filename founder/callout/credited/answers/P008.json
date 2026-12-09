@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "quality",
+  "reason": "My oven is a Smeg and they're Smeg-authorised, which matters more to me than anyone the group throws up. The R 700 comes off the repair if I go ahead, so it's no worse than the others. I'd still ask the WhatsApp group if anyone has used them before I book.",
+  "objection": "Nobody in my neighbourhood group has mentioned them yet, and if the repair is too pricey and I say no, I've paid R 700 just to be told my oven is broken.",
+  "would_change_my_mind": "A neighbour in the WhatsApp group saying they had a bad experience with them, or the repair quote coming in close to the cost of a new appliance.",
+  "price_too_cheap": 250,
+  "price_cheap": 450,
+  "price_expensive": 850,
+  "price_too_expensive": 1200
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R 700 just to walk in the door, with the repair charged on top, is steep when the repairers my WhatsApp group recommends knock the call-out off if you go ahead. With two Airbnb flats I call someone out often, so that adds up fast.",
+  "objection": "Paying R 700 that isn't credited against the repair, so I'm paying twice for the same visit.",
+  "would_change_my_mind": "Deduct the call-out from the repair if I go ahead, or a couple of neighbours in the group vouching for them, especially for the Smeg.",
+  "price_too_cheap": 200,
+  "price_cheap": 350,
+  "price_expensive": 550,
+  "price_too_expensive": 750
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "price",
+  "reason": "A broken appliance in a rental costs me guests and reviews, and if the R 700 goes against the repair it is basically free when I go ahead. I'd still get two other quotes first, but a credited call-out beats most of the ones I've seen, and my domestic worker can let them in on a weekday.",
+  "objection": "Is it really Smeg-authorised, or just saying so? And R 700 is steep if they find it's not worth fixing and I'm out the fee for a diagnosis.",
+  "would_change_my_mind": "If a friend or another host had a bad experience with them, or I couldn't verify the Smeg authorisation on Smeg's own site, I'd go with someone else.",
+  "price_too_cheap": 250,
+  "price_cheap": 450,
+  "price_expensive": 750,
+  "price_too_expensive": 1100
+}

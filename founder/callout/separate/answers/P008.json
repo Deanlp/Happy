@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I'd post in the neighbourhood WhatsApp group first and book whoever my neighbours vouch for. R 700 just to walk in the door, with the repair charged on top, is steep when other repairers knock the call-out off if you go ahead.",
+  "objection": "Paying R 700 on top of the repair feels like double-charging, and I've never heard a neighbour mention this company.",
+  "would_change_my_mind": "A couple of neighbours in the group recommending them, plus the call-out being deducted from the repair if I go ahead.",
+  "price_too_cheap": 200,
+  "price_cheap": 350,
+  "price_expensive": 550,
+  "price_too_expensive": 800
+}

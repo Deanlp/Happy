@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "The R 700 isn't the issue, but I've never heard of this company and it barely has any Google reviews. With an expensive machine I'd rather phone the brand's own service agent, unless it happens to be my Smeg.",
+  "objection": "Is \"authorised by Smeg\" checkable, and for my Bosch or Siemens will they fit genuine parts or just whatever's cheapest? With so few reviews I can't tell.",
+  "would_change_my_mind": "Seeing them listed on Smeg South Africa's own website as an authorised agent, plus a decent number of recent Google reviews from people in my area, and a written promise that they fit only genuine parts.",
+  "price_too_cheap": 300,
+  "price_cheap": 500,
+  "price_expensive": 900,
+  "price_too_expensive": 1300
+}

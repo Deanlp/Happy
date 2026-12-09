@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "My Smeg is dead and my last guy never pitched, so an authorised Smeg technician I can book on WhatsApp is exactly what I want. R 700 stings a bit but I'd rather pay it to someone who actually comes than wait another week.",
+  "objection": "I pay R 700 just for them to walk in, and then they tell me the repair costs more than the machine is worth, so I'm out R 700 with nothing fixed. Nothing here says they'll actually come today either.",
+  "would_change_my_mind": "If they couldn't give me a firm slot within a day or two on WhatsApp, I'd call someone else.",
+  "price_too_cheap": 250,
+  "price_cheap": 450,
+  "price_expensive": 800,
+  "price_too_expensive": 1200
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "They're authorised for Smeg, not for my LG, Samsung or Defy, so for my machines they're just another independent repairer. I'd phone the brand's own service agent first, and R 700 just to have someone look at it, with the repair on top, is steep for a mid-range appliance.",
+  "objection": "I might pay R 700 and then be told it is not worth fixing, by someone who isn't even authorised for my brand and can't promise me genuine parts.",
+  "would_change_my_mind": "If they were an authorised agent for my brand using genuine parts, or if the R 700 came off the repair price when I go ahead with it.",
+  "price_too_cheap": 200,
+  "price_cheap": 350,
+  "price_expensive": 550,
+  "price_too_expensive": 800
+}

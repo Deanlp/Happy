@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R 700 just to walk in the door, before any repair, is steep for my LG washer. I'd get my three quotes and someone will come out for less, and the Smeg authorisation doesn't help me since I don't own a Smeg.",
+  "objection": "Paying R 700 on top of the repair when other call-outs I'll be quoted are cheaper, and I can't check whether the 'authorised' claim means anything for my brands.",
+  "would_change_my_mind": "If the R 700 was deducted from the repair cost when I go ahead, or a friend recommended them for an LG or Samsung job.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 500,
+  "price_too_expensive": 700
+}

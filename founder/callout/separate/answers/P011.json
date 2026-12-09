@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "convenience",
+  "reason": "My Bosch dishwasher is out of warranty and I just want it fixed this week. If they reply on WhatsApp quickly and can come today or tomorrow while I'm working from home, R 700 to get a proper diagnosis is fine.",
+  "objection": "They're authorised by Smeg, not Bosch, so 'we also repair Bosch' could mean anything. And the R 700 is only the visit, so I don't know what I'm really in for until the tech is standing in my kitchen.",
+  "would_change_my_mind": "If they took more than a few hours to answer on WhatsApp or couldn't come out within a day or two, I'd book whoever could.",
+  "price_too_cheap": 250,
+  "price_cheap": 450,
+  "price_expensive": 900,
+  "price_too_expensive": 1400
+}

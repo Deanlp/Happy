@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "quality",
+  "reason": "My Smeg is out of warranty and I want someone who actually knows the brand, not a general handyman guessing at a built-in oven. R 700 to get a proper diagnosis is fine for me, but I'd only book after checking their Google rating and reading the reviews.",
+  "objection": "Is it really authorised by Smeg South Africa, or are they just saying so? The ad shows no reviews or rating, and if the Google page is thin or patchy I'm not letting them near a built-in appliance.",
+  "would_change_my_mind": "A weak Google rating or only a handful of reviews, or Smeg South Africa not listing them as an authorised agent, would make me go elsewhere.",
+  "price_too_cheap": 250,
+  "price_cheap": 450,
+  "price_expensive": 950,
+  "price_too_expensive": 1500
+}

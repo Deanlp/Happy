@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "My machines are LG and Defy, so the Smeg authorisation does nothing for me, and R 700 just to walk in the door is more than the other two quotes I'd get. The credit only helps if I go ahead, and I won't know if that's worth it until they've already charged me.",
+  "objection": "R 700 is a lot for a call-out on a mid-range washing machine, and 'authorised by Smeg' doesn't tell me they're any better with my LG than the guy my neighbour uses.",
+  "would_change_my_mind": "A call-out closer to R 400, or a friend vouching that they fixed their LG or Defy properly the first time.",
+  "price_too_cheap": 200,
+  "price_cheap": 350,
+  "price_expensive": 550,
+  "price_too_expensive": 750
+}

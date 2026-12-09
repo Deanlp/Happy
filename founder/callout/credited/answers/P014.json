@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R 700 just to walk in the door is steep when I can get someone off Gumtree for R 200, and the credit only helps if I end up repairing with them. Before I hand over that kind of money I'd want to see their Google rating, and nothing here tells me what it is.",
+  "objection": "If the quote comes back silly, or the oven isn't worth fixing, I've paid R 700 for someone to tell me it's broken. That's what I already know.",
+  "would_change_my_mind": "A Google rating of 4.5 or higher from a few hundred reviews, with people saying they fixed Bosch built-ins properly the first time.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 500,
+  "price_too_expensive": 750
+}

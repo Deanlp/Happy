@@ -1,0 +1,179 @@
+{
+ "business": "Happy Appliances, Cape Town appliance repairs (authorised by Smeg South Africa; other brands once out of warranty)",
+ "seed": 7,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 12,
+ "passes": 8,
+ "buy_rate": 0.6,
+ "by_segment": [
+  [
+   "SMEG owner, appliance out of warranty",
+   6,
+   1.0
+  ],
+  [
+   "Landlord or short-term rental host",
+   3,
+   0.6666666666666666
+  ],
+  [
+   "Mid-market household (Defy, LG, Samsung)",
+   5,
+   0.4
+  ],
+  [
+   "Owner of another premium brand (Bosch, Siemens, AEG)",
+   6,
+   0.3333333333333333
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Repair-or-replace calculator",
+   3,
+   1.0
+  ],
+  [
+   "Wants it fixed today",
+   4,
+   1.0
+  ],
+  [
+   "Reads every review",
+   3,
+   0.6666666666666666
+  ],
+  [
+   "Asks the neighbourhood WhatsApp group",
+   3,
+   0.6666666666666666
+  ],
+  [
+   "Gets three quotes",
+   4,
+   0.25
+  ],
+  [
+   "Brand loyal",
+   3,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$1,905,000 and up",
+   7,
+   0.8571428571428571
+  ],
+  [
+   "under $1,041,000",
+   6,
+   0.5
+  ],
+  [
+   "$1,041,000 to $1,905,000",
+   7,
+   0.42857142857142855
+  ]
+ ],
+ "why_not": [
+  [
+   "trust",
+   5,
+   [
+    "They're authorised by Smeg, not by Bosch or Siemens, so for my Bosch dishwasher they're just another independent repairer. I'd rather phone the brand's own service centre and get a factory-trained technician with genuine parts, even if I wait a day or two longer.",
+    "My oven is a Bosch, and these people are authorised for Smeg, not Bosch. I'd get my three quotes and ask my friends first, and a company I've never heard of with hardly any Google reviews won't win against a firm someone I know has used, especially at R 700 just to walk in the door."
+   ],
+   [
+    "P003",
+    "P006"
+   ]
+  ],
+  [
+   "price",
+   3,
+   [
+    "I get three quotes before anyone touches my Bosch, and R 700 just to walk in the door is the highest of the lot. I'd ask my friends who they use and phone Bosch's own service first; this lot are authorised for Smeg, not for my brand.",
+    "My machines are LG and Defy, so the Smeg authorisation does nothing for me, and R 700 just to walk in the door is more than the other two quotes I'd get. The credit only helps if I go ahead, and I won't know if that's worth it until they've already charged me."
+   ],
+   [
+    "P005",
+    "P009"
+   ]
+  ]
+ ],
+ "why_yes": [
+  [
+   "need",
+   4,
+   [
+    "My built-in oven or dishwasher costs a lot to replace and refit, so a diagnosis is worth it, and they credit the call-out like any decent repairer should. R 700 is steep for a visit, but if I go ahead with the repair it costs me nothing extra.",
+    "A dead dishwasher or washer in an Airbnb costs me bookings and bad reviews, so I need someone in fast. R 700 credited against the repair is fair for Sea Point, but I'd only book after I'd checked their Google rating and seen a decent number of reviews."
+   ],
+   [
+    "P002",
+    "P004"
+   ]
+  ],
+  [
+   "trust",
+   3,
+   [
+    "My Smeg is out of warranty and built in, so I want someone who actually knows the brand rather than a general handyman, and Smeg authorisation is exactly that. I'd book, but only after I've checked their Google rating and that Smeg South Africa lists them.",
+    "It's a Smeg, and these guys are Smeg-authorised, which beats gambling on another random repairer after the last one never showed up. I can book on WhatsApp and the R 700 comes off the repair, so if they can come this week I'll book."
+   ],
+   [
+    "P012",
+    "P016"
+   ]
+  ],
+  [
+   "quality",
+   2,
+   [
+    "My oven is a Smeg and they're Smeg-authorised, which matters more to me than anyone the group throws up. The R 700 comes off the repair if I go ahead, so it's no worse than the others. I'd still ask the WhatsApp group if anyone has used them before I book.",
+    "It's a Smeg in a guest apartment and every day it's broken costs me bookings and bad reviews, so I want someone Smeg actually authorises, not a Gumtree guy guessing. The R 700 stings less because it comes off the repair if I go ahead."
+   ],
+   [
+    "P008",
+    "P019"
+   ]
+  ],
+  [
+   "convenience",
+   2,
+   [
+    "My Bosch is out of warranty and I just want it working this week. If they answer on WhatsApp quickly and can come today or tomorrow, I'll book them, and R 700 is fine when it goes towards the repair anyway.",
+    "They're on WhatsApp and they fix Bosch and Siemens, so I'd message them first. R 700 that gets credited if I go ahead is fine for me, as long as someone can come today or tomorrow."
+   ],
+   [
+    "P011",
+    "P020"
+   ]
+  ],
+  [
+   "price",
+   1,
+   [
+    "A broken appliance in a rental costs me guests and reviews, and if the R 700 goes against the repair it is basically free when I go ahead. I'd still get two other quotes first, but a credited call-out beats most of the ones I've seen, and my domestic worker can let them in on a weekday."
+   ],
+   [
+    "P001"
+   ]
+  ]
+ ],
+ "flip": [
+  "Proof they are an approved service agent for Bosch/Siemens too, or written confirmation they use genuine OEM parts, backed by a recommendation from someone in my neighbourhood group.",
+  "A friend in my area telling me they fixed her Bosch or Siemens properly, or the call-out coming down to around R 450.",
+  "A neighbour or friend in my area telling me they did a good job on their Bosch or Siemens, or a solid set of genuine Google reviews from people in Constantia or the Southern Suburbs.",
+  "If the appliance were a Smeg, or if they were authorised by the brand I actually own and had a solid run of recent Google reviews.",
+  "A call-out closer to R 400, or a friend vouching that they fixed their LG or Defy properly the first time.",
+  "A Google rating of 4.5 or higher from a few hundred reviews, with people saying they fixed Bosch built-ins properly the first time.",
+  "If they were an approved service agent for LG or Samsung and promised genuine parts in writing.",
+  "A couple of neighbours in my WhatsApp group recommending them by name after a good repair."
+ ],
+ "purchases_first_month_per_buyer": 1.0,
+ "price_answers": 20
+}

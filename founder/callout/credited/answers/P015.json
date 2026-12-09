@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "My appliances are LG, Samsung and Defy, and they say they're authorised for Smeg, not for my brands. For my brands I'd phone the manufacturer's own service agent so I know it's an approved technician fitting genuine parts.",
+  "objection": "I pay R 700 for someone who isn't authorised for my brand, and then I'm told the machine isn't worth fixing, or they fit a part I can't be sure is genuine.",
+  "would_change_my_mind": "If they were an approved service agent for LG or Samsung and promised genuine parts in writing.",
+  "price_too_cheap": 250,
+  "price_cheap": 400,
+  "price_expensive": 650,
+  "price_too_expensive": 950
+}

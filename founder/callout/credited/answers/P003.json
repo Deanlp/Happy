@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "They're authorised by Smeg, not by Bosch or Siemens, so for my Bosch dishwasher they're just another independent repairer. I'd rather phone the brand's own service centre and get a factory-trained technician with genuine parts, even if I wait a day or two longer.",
+  "objection": "Authorised for Smeg doesn't mean authorised for my brand. How do I know they'll fit genuine Bosch parts and not something generic?",
+  "would_change_my_mind": "Proof they are an approved service agent for Bosch/Siemens too, or written confirmation they use genuine OEM parts, backed by a recommendation from someone in my neighbourhood group.",
+  "price_too_cheap": 300,
+  "price_cheap": 500,
+  "price_expensive": 900,
+  "price_too_expensive": 1300
+}

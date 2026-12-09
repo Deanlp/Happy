@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R 700 just to walk in the door, and then the repair on top, eats straight into my repair-or-replace sum before I even know what's wrong. I'd phone two other repairers first who knock the call-out off if I go ahead.",
+  "objection": "The call-out isn't deducted from the repair. If the quote comes back high and I decide to replace instead, I've thrown away R 700, and if I do go ahead I'm paying for the same visit twice.",
+  "would_change_my_mind": "Deduct the R 700 from the repair if I go ahead with it.",
+  "price_too_cheap": 200,
+  "price_cheap": 350,
+  "price_expensive": 550,
+  "price_too_expensive": 750
+}
