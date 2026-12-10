@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dribble duel</title>
+<meta name="claude:search" content="A one-on-one football (soccer) match game. You control a quick winger who dribbles, does skill moves and shoots, while a computer defender tries to tackle you; win the ball back and defend your own goal. Top-down grass pitch with goalkeepers, a match clock and scoreboard, playable with keyboard or touch buttons.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;900&display=swap">
+<style>
+/* VOICE: loud, playful, stadium-night energy for a kid who loves football
+   IDEA: a floodlit match broadcast, scoreboard bug in the corner
+   PICTURE: the striped pitch itself, big, with two characterful players
+   COLOUR and TYPE: grass green, kit orange vs kit navy, floodlight white; Bungee + Nunito
+   LAYOUT: scoreboard strip, pitch, controls under it; touch pad on phones */
+:root{color-scheme:light dark;--bg:light-dark(#0f3d22,#08150d);--ink:#fff;--or:#ff7a1a;--nv:#1d3fae}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3c8a55 0,var(--bg) 60%);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+.wrap{max-width:1100px;margin:auto;padding:14px max(3vw,10px) 24px}
+h1{font:400 clamp(26px,5vw,40px)/1.05 Bungee,Impact,sans-serif;margin:0 0 8px;letter-spacing:.5px}
+.board{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#0b0f14;border-radius:12px;padding:8px 14px;box-shadow:0 6px 20px #0007;width:max-content;max-width:100%}
+.tm{display:flex;align-items:center;gap:8px;font-weight:900}
+.chip{width:14px;height:14px;border-radius:4px}
+.sc{font:400 26px Bungee,sans-serif;min-width:62px;text-align:center}
+.clk{font:700 15px Nunito;color:#b7ffcb;padding:2px 8px;border-radius:6px;background:#173323}
+.fig{position:relative;margin-top:12px;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px #000a;aspect-ratio:16/10}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#0009;padding:20px}
+.msg[hidden]{display:none}
+.msg h2{font:400 clamp(28px,6vw,54px)/1.05 Bungee,sans-serif;margin:0 0 8px}
+.msg p{margin:0 0 14px;max-width:46ch}
+button{font:900 16px Nunito,sans-serif;min-height:44px;padding:10px 20px;border-radius:12px;border:0;background:var(--or);color:#1a0b00;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.help{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px;color:#d6f5de}
+kbd{font:700 13px Nunito;background:#ffffff22;border-radius:5px;padding:1px 6px}
+.pad{display:none;justify-content:space-between;align-items:center;margin-top:12px;gap:12px}
+.joy{width:150px;height:150px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff44;position:relative;touch-action:none}
+.knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff8}
+.btns{display:grid;gap:10px}
+.btns button{width:120px;min-height:58px;touch-action:none}
+#bSkill{background:#ffd23f}
+@media (pointer:coarse){.pad{display:flex}.help{display:none}}
+@media(max-width:600px){.fig{aspect-ratio:auto;height:min(118vw,calc(100svh - 330px));min-height:300px}h1{font-size:24px}.joy{width:130px;height:130px}.btns button{min-height:52px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Dribble duel</h1>
+  <div class="board" aria-live="polite">
+    <span class="tm"><span class="chip" style="background:var(--or)"></span>You</span>
+    <span class="sc" id="score">0 – 0</span>
+    <span class="tm">CPU<span class="chip" style="background:var(--nv)"></span></span>
+    <span class="clk" id="clock">0'</span>
+  </div>
+  <div class="fig">
+    <canvas id="c"></canvas>
+    <div class="msg" id="msg">
+      <div>
+        <h2 id="mt">Kick-off!</h2>
+        <p id="mp">You're the orange winger. Dribble past the defender, use a skill move to dodge tackles, and score. Lose the ball? Chase him down and tackle to win it back. 90 minutes, about 3 real minutes.</p>
+        <button id="go">Play match</button>
+      </div>
+    </div>
+  </div>
+  <div class="help">
+    <span><kbd>←↑→↓</kbd> or <kbd>WASD</kbd> run</span>
+    <span><kbd>Space</kbd> skill move (with the ball) or tackle (without)</span>
+    <span><kbd>J</kbd> or <kbd>Enter</kbd> shoot</span>
+    <span><kbd>P</kbd> pause</span>
+  </div>
+  <div class="pad">
+    <div class="joy" id="joy"><div class="knob" id="knob"></div></div>
+    <div class="btns"><button id="bShoot">Shoot</button><button id="bSkill">Skill · Tackle</button></div>
+  </div>
+</div>
+<script>
+{
+const cv=document.getElementById('c'),cx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+let W=1000,H=625,portrait=false;
+// world is always 1000 x 625, attacking left/right; on tall screens we rotate the drawing
+const PW=1000,PH=625,GOAL=150,R=13;
+const keys={},joy={x:0,y:0};
+let me,cpu,ball,kpL,kpR,score=[0,0],time=0,running=false,paused=false,last=0,banner='',bannerT=0,shake=0;
+const MATCH=180; // real seconds for 90 minutes
+
+function player(x,y,kit,num){return{x,y,vx:0,vy:0,kit,num,face:1,fy:0,skill:0,cool:0,stun:0,tk:0}}
+function reset(kickoffMe){
+  me=player(PW/2-40,PH/2,'#ff7a1a',19);cpu=player(PW/2+120,PH/2,'#1d3fae',4);
+  kpL={x:22,y:PH/2,kit:'#2ec4b6'};kpR={x:PW-22,y:PH/2,kit:'#c9d22a'};
+  ball={x:PW/2,y:PH/2,vx:0,vy:0,owner:kickoffMe?me:cpu,shot:null};
+  if(!kickoffMe){cpu.x=PW/2+20;me.x=PW/2-130}
+}
+function size(){
+  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+  cv.width=r.width*d;cv.height=r.height*d;W=r.width;H=r.height;portrait=H>W;
+  cx.setTransform(d,0,0,d,0,0);
+}
+new ResizeObserver(size).observe(cv);
+function say(t){banner=t;bannerT=1.6}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function clampP(p){p.x=Math.max(R,Math.min(PW-R,p.x));p.y=Math.max(R,Math.min(PH-R,p.y))}
+
+function move(p,ix,iy,dt,speed){
+  const m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m}
+  if(p.stun>0){ix=iy=0}
+  const sp=speed*(p.skill>0?1.55:1)*(ball.owner===p?.92:1);
+  p.vx+=(ix*sp-p.vx)*Math.min(1,dt*9);p.vy+=(iy*sp-p.vy)*Math.min(1,dt*9);
+  p.x+=p.vx*dt;p.y+=p.vy*dt;clampP(p);
+  if(Math.abs(ix)+Math.abs(iy)>.1){p.face=ix;p.fy=iy}
+  p.skill=Math.max(0,p.skill-dt);p.cool=Math.max(0,p.cool-dt);p.stun=Math.max(0,p.stun-dt);p.tk=Math.max(0,p.tk-dt);
+}
+function skillOrTackle(p,o){
+  if(p.cool>0||p.stun>0)return;
+  if(ball.owner===p){p.skill=.45;p.cool=1.1;say(p===me?'Step-over!':'')}
+  else{p.tk=.3;p.cool=.9;
+    const a=Math.atan2(o.y-p.y,o.x-p.x);p.vx+=Math.cos(a)*260;p.vy+=Math.sin(a)*260;
+    if(ball.owner===o&&dist(p,o)<44){
+      if(o.skill>0){p.stun=.8;say(o===me?'Nutmeg! He bit on it':'He skinned you!')}
+      else if(Math.random()<(p===me?.8:.5)){ball.owner=p;o.stun=.5;shake=.25;say(p===me?'Clean tackle!':'Tackled!')}
+      else{p.stun=.5;say(p===me?'Missed him!':'')}
+    }
+  }
+}
+function shoot(p){
+  if(ball.owner!==p||p.stun>0)return;
+  const gx=p===me?PW:0;
+  const aimY=PH/2+(p.fy||0)*GOAL*.42+(Math.random()-.5)*GOAL*.5*(p===me?1:.8);
+  const a=Math.atan2(aimY-p.y,gx-p.x),dd=Math.abs(gx-p.x);
+  const pw=dd<380?720:560;
+  ball.owner=null;ball.shot=p;ball.vx=Math.cos(a)*pw;ball.vy=Math.sin(a)*pw;p.cool=.4;
+}
+function cpuAI(dt){
+  let ix=0,iy=0;
+  if(ball.owner===cpu){
+    ix=-1;iy=(PH/2-cpu.y)/200;
+    const d=dist(me,cpu);
+    if(d<90&&me.y<cpu.y)iy+=.9;else if(d<90)iy-=.9;
+    if(d<60&&cpu.cool===0&&Math.random()<dt*3)skillOrTackle(cpu,me);
+    if(cpu.x<330&&Math.random()<dt*2.2)shoot(cpu);
+  }else{
+    const t=ball.owner===me?{x:me.x+me.vx*.25,y:me.y+me.vy*.25}:ball;
+    const back=ball.owner===me&&me.x>cpu.x+20;
+    ix=(back?Math.min(PW-60,me.x+60):t.x)-cpu.x;iy=t.y-cpu.y;
+    if(ball.owner===me&&dist(me,cpu)<40&&cpu.cool===0&&Math.random()<dt*4.5)skillOrTackle(cpu,me);
+  }
+  move(cpu,ix,iy,dt,205);
+}
+function keeper(k,dt,left){
+  const want=ball.owner||ball;let ty=PH/2+(want.y-PH/2)*.75;
+  if(ball.shot){const t=(k.x-ball.x)/(ball.vx||1e-3);if(t>0)ty=ball.y+ball.vy*t}
+  ty=Math.max(PH/2-GOAL/2+8,Math.min(PH/2+GOAL/2-8,ty));
+  k.y+=Math.sign(ty-k.y)*Math.min(Math.abs(ty-k.y),230*dt);
+}
+function update(dt){
+  time+=dt;if(time>=MATCH){end();return}
+  const ix=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0)+joy.x;
+  const iy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0)+joy.y;
+  move(me,ix,iy,dt,215);cpuAI(dt);keeper(kpL,dt,true);keeper(kpR,dt,false);
+  // bump
+  const d=dist(me,cpu);if(d<R*2){const a=Math.atan2(cpu.y-me.y,cpu.x-me.x),o=(R*2-d)/2;me.x-=Math.cos(a)*o;me.y-=Math.sin(a)*o;cpu.x+=Math.cos(a)*o;cpu.y+=Math.sin(a)*o}
+  if(ball.owner){const p=ball.owner,f=Math.hypot(p.face,p.fy)||1;
+    ball.x=p.x+(p.face/f)*16;ball.y=p.y+(p.fy/f)*16+4;ball.vx=p.vx;ball.vy=p.vy;
+  }else{
+    ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;const fr=Math.pow(.38,dt);ball.vx*=fr;ball.vy*=fr;
+    if(ball.y<6||ball.y>PH-6){ball.vy*=-.7;ball.y=Math.max(6,Math.min(PH-6,ball.y))}
+    const inMouth=Math.abs(ball.y-PH/2)<GOAL/2;
+    if(ball.x>PW-4){if(inMouth)return goal(0);ball.vx*=-.6;ball.x=PW-4;ball.shot=null}
+    if(ball.x<4){if(inMouth)return goal(1);ball.vx*=-.6;ball.x=4;ball.shot=null}
+    for(const k of[kpL,kpR])if(Math.hypot(ball.x-k.x,ball.y-k.y)<24&&ball.shot){
+      ball.vx=-ball.vx*.5;ball.vy=(Math.random()-.5)*300;ball.shot=null;say(k===kpR?'Saved by the keeper!':'Your keeper saves it!');
+    }
+    if(Math.hypot(ball.vx,ball.vy)<380)ball.shot=null;
+    for(const p of[me,cpu])if(p.stun===0&&dist(p,ball)<R+8&&!(ball.shot===p&&Math.hypot(ball.vx,ball.vy)>250)){ball.owner=p;ball.shot=null;break}
+  }
+}
+function goal(side){
+  score[side]++;$('score').textContent=score[0]+' – '+score[1];shake=.5;
+  say(side===0?'GOOOAL!':'CPU scores');
+  reset(side===1);
+}
+function end(){
+  running=false;const[a,b]=score;
+  $('mt').textContent=a>b?'You win!':a<b?'CPU wins':'Draw!';
+  $('mp').textContent=`Full time: You ${a} – ${b} CPU. ${a>b?'Man of the match performance.':a<b?'Rematch? Try more skill moves near the defender.':'So close. One more?'}`;
+  $('go').textContent='Play again';$('msg').hidden=false;
+}
+
+// drawing
+function toScreen(){
+  if(portrait){const s=Math.min(W/PH,H/PW);cx.translate(W/2,H/2);cx.rotate(-Math.PI/2);cx.scale(s,s);cx.translate(-PW/2,-PH/2)}
+  else{const s=Math.min(W/PW,H/PH);cx.translate((W-PW*s)/2,(H-PH*s)/2);cx.scale(s,s)}
+}
+function pitch(){
+  for(let i=0;i<10;i++){cx.fillStyle=i%2?'#2f8f47':'#2a8241';cx.fillRect(i*PW/10,0,PW/10,PH)}
+  cx.strokeStyle='#ffffffd0';cx.lineWidth=3;cx.strokeRect(6,6,PW-12,PH-12);
+  cx.beginPath();cx.moveTo(PW/2,6);cx.lineTo(PW/2,PH-6);cx.stroke();
+  cx.beginPath();cx.arc(PW/2,PH/2,70,0,7);cx.stroke();
+  for(const x of[6,PW-6]){const s=x<PW/2?1:-1;cx.strokeRect(x,PH/2-130,s*130,260);cx.strokeRect(x,PH/2-65,s*50,130)}
+  for(const x of[0,PW]){cx.fillStyle='#ffffff30';cx.fillRect(x?PW-6:0,PH/2-GOAL/2,6,GOAL);
+    cx.strokeStyle='#fff';cx.lineWidth=5;cx.beginPath();cx.moveTo(x,PH/2-GOAL/2);cx.lineTo(x,PH/2+GOAL/2);cx.stroke()}
+}
+function body(p,k,num,glow){
+  cx.fillStyle='#0004';cx.beginPath();cx.ellipse(p.x+3,p.y+9,R,R*.55,0,0,7);cx.fill();
+  if(glow){cx.strokeStyle='#fff9';cx.lineWidth=2;cx.beginPath();cx.arc(p.x,p.y,R+6,0,7);cx.stroke()}
+  if(p.skill>0){cx.fillStyle='#ffd23f55';cx.beginPath();cx.arc(p.x,p.y,R+10,0,7);cx.fill()}
+  const g=cx.createRadialGradient(p.x-4,p.y-5,2,p.x,p.y,R);g.addColorStop(0,'#fff6');g.addColorStop(.3,k);g.addColorStop(1,k);
+  cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,R,0,7);cx.fill();
+  cx.fillStyle='#3b2416';cx.beginPath();cx.arc(p.x,p.y-1,6.5,0,7);cx.fill();
+  if(num){cx.fillStyle='#fff';cx.font='700 9px Nunito,sans-serif';cx.textAlign='center';cx.fillText(num,p.x,p.y+R+11)}
+  if(p.stun>0){cx.fillStyle='#ffd23f';cx.font='12px sans-serif';cx.fillText('✦ ✦',p.x,p.y-R-4)}
+}
+function draw(){
+  cx.save();cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);cx.clearRect(0,0,W,H);
+  if(shake>0)cx.translate((Math.random()-.5)*10*shake,(Math.random()-.5)*10*shake);
+  toScreen();pitch();
+  body(kpL,kpL.kit,1);body(kpR,kpR.kit,1);body(cpu,cpu.kit,cpu.num);body(me,me.kit,me.num,true);
+  cx.fillStyle='#0005';cx.beginPath();cx.ellipse(ball.x+2,ball.y+4,6,3,0,0,7);cx.fill();
+  cx.fillStyle='#fff';cx.beginPath();cx.arc(ball.x,ball.y,6,0,7);cx.fill();
+  cx.fillStyle='#222';cx.beginPath();cx.arc(ball.x+1,ball.y-1,2.2,0,7);cx.fill();
+  cx.restore();
+  if(bannerT>0&&banner){cx.save();cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    cx.globalAlpha=Math.min(1,bannerT*2);cx.font=`400 ${Math.max(22,W/22)}px Bungee,Impact,sans-serif`;cx.textAlign='center';
+    cx.lineWidth=6;cx.strokeStyle='#000a';cx.strokeText(banner,W/2,H*.2);cx.fillStyle='#fff';cx.fillText(banner,W/2,H*.2);cx.restore()}
+}
+function loop(t){
+  const dt=Math.min(.05,(t-last)/1000||0);last=t;
+  if(running&&!paused){update(dt);bannerT=Math.max(0,bannerT-dt);shake=Math.max(0,shake-dt)}
+  $('clock').textContent=Math.min(90,Math.floor(time/MATCH*90))+"'";
+  draw();requestAnimationFrame(loop);
+}
+function start(){score=[0,0];time=0;$('score').textContent='0 – 0';reset(true);running=true;paused=false;$('msg').hidden=true;say('Kick-off!')}
+
+// input
+addEventListener('keydown',e=>{
+  const k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=true;
+  if([' ','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();
+  if(!running)return;
+  if(k===' ')skillOrTackle(me,cpu);
+  if(k==='j'||k==='Enter')shoot(me);
+  if(k==='p'){paused=!paused;say(paused?'Paused':'')}
+});
+addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false});
+$('go').addEventListener('click',start);
+$('bShoot').addEventListener('pointerdown',e=>{e.preventDefault();if(running)shoot(me)});
+$('bSkill').addEventListener('pointerdown',e=>{e.preventDefault();if(running)skillOrTackle(me,cpu)});
+const jz=$('joy'),kn=$('knob');let jid=null;
+function jmove(e){const r=jz.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);
+  const m=Math.hypot(x,y);if(m>1){x/=m;y/=m}
+  kn.style.transform=`translate(${x*45}px,${y*45}px)`;
+  // the pitch is turned on tall screens: screen up = attacking right
+  if(portrait){joy.x=-y;joy.y=x}else{joy.x=x;joy.y=y}}
+jz.addEventListener('pointerdown',e=>{jid=e.pointerId;jz.setPointerCapture(jid);jmove(e)});
+jz.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
+const jup=()=>{jid=null;joy.x=joy.y=0;kn.style.transform=''};
+jz.addEventListener('pointerup',jup);jz.addEventListener('pointercancel',jup);
+
+reset(true);size();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
