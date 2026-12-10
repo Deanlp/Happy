@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "My machines are LG and Samsung, not Smeg, so the Smeg authorisation doesn't really help me. R550 just to walk in, then R850 labour before parts, puts a simple fix at well over R1,400. My other two quotes will almost certainly come in cheaper, so I'd book one of them.",
+  "objection": "The call-out fee is high when you add the fixed R850 labour on top, and they're only authorised for a brand I don't own. Is that badge even real, or is it just for show?",
+  "would_change_my_mind": "If the R550 call-out came off the bill when I go ahead with the repair, and a friend vouched for them, I'd consider it.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 450,
+  "price_too_expensive": 650
+}

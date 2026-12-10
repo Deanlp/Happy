@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R 550 just to walk in the door is steep when I'll be getting two other quotes, and they're Smeg people while my kitchen is Bosch and Siemens. I'd phone Bosch's own service and a technician a friend recommends before I paid that.",
+  "objection": "Paying R 550 for a diagnosis before I've even heard the repair price, then R 850 labour on top, from a company I've never heard of and that's authorised for a brand I don't own.",
+  "would_change_my_mind": "If the call-out fee came off the repair when I go ahead, or a friend told me they were good with Bosch and Siemens machines.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 450,
+  "price_too_expensive": 650
+}

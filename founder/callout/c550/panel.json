@@ -1,0 +1,97 @@
+{
+ "n": 20,
+ "seed": 7,
+ "customer": {
+  "business": "Happy Appliances, Cape Town appliance repairs (authorised by Smeg South Africa; other brands once out of warranty)",
+  "target": "Cape Town homeowners in premium suburbs (Atlantic Seaboard, City Bowl, Constantia, Southern Suburbs) with a broken oven, dishwasher, washing machine or tumble dryer",
+  "where": "Cape Town: Sea Point, Green Point, Camps Bay, Hout Bay, Gardens, Constantia, Claremont, Pinelands",
+  "age": [
+   30,
+   72
+  ],
+  "segments": [
+   {
+    "name": "SMEG owner, appliance out of warranty",
+    "share": 0.3,
+    "income": [
+     900000,
+     3000000
+    ]
+   },
+   {
+    "name": "Owner of another premium brand (Bosch, Siemens, AEG)",
+    "share": 0.3,
+    "income": [
+     700000,
+     2500000
+    ]
+   },
+   {
+    "name": "Mid-market household (Defy, LG, Samsung)",
+    "share": 0.25,
+    "income": [
+     400000,
+     900000
+    ]
+   },
+   {
+    "name": "Landlord or short-term rental host",
+    "share": 0.15,
+    "income": [
+     800000,
+     3000000
+    ]
+   }
+  ],
+  "behaviours": [
+   {
+    "name": "Wants it fixed today",
+    "share": 0.2,
+    "how": "Calls the first business that answers on WhatsApp and can come soon."
+   },
+   {
+    "name": "Gets three quotes",
+    "share": 0.2,
+    "how": "Compares call-out fees and asks friends before choosing."
+   },
+   {
+    "name": "Reads every review",
+    "share": 0.15,
+    "how": "Checks the Google rating and number of reviews first."
+   },
+   {
+    "name": "Asks the neighbourhood WhatsApp group",
+    "share": 0.15,
+    "how": "Goes with whoever neighbours recommend."
+   },
+   {
+    "name": "Brand loyal",
+    "share": 0.15,
+    "how": "Wants an authorised technician and genuine parts for an expensive appliance."
+   },
+   {
+    "name": "Repair-or-replace calculator",
+    "share": 0.15,
+    "how": "Will replace the appliance if the repair looks like more than half the price of a new one."
+   }
+  ],
+  "objections": [
+   "R 700 just to look at it is a lot when the Gumtree guys charge R 200",
+   "Other repairers deduct the call-out if you go ahead with the repair",
+   "I might pay R 700 and then be told it is not worth fixing",
+   "I don't know this company and it has few Google reviews",
+   "Is it really authorised, or just saying so?",
+   "Weekdays only means taking time off or arranging someone to be home",
+   "I'd rather replace an old appliance than pay for a diagnosis"
+  ],
+  "habits": [
+   "you work from home three days a week",
+   "a domestic worker is home on weekdays and can let a technician in",
+   "you are in a neighbourhood WhatsApp group of about 200 households",
+   "you renovated the kitchen five years ago with premium built-in appliances",
+   "you manage two Airbnb apartments in Sea Point",
+   "your last repairer did not show up on the agreed day"
+  ]
+ },
+ "pitch": "Happy Appliances: appliance repairs in your home, Cape Town. Authorised by Smeg South Africa; we also repair Bosch, Siemens, AEG, LG, Samsung, Defy and others once out of warranty.\nA technician visits Monday to Friday, 08:00 to 17:00, finds the fault and quotes the repair on the spot.\nCall-out fee: R 550 for the visit and diagnosis. If you go ahead, the repair is quoted separately: labour R 850 per repair, plus parts.\nRepairs carry at least 3 months on parts and labour, as the Consumer Protection Act requires.\nBook on WhatsApp."
+}

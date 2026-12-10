@@ -125,3 +125,40 @@ Compliance:
 - Put the 5-day condition in writing on the booking message and on the quote, with the date the quote expires.
 - Show every price including VAT (CPA s23).
 - Sort out the VAT treatment first. Some invoices currently charge 0% and others 15%.
+
+---
+
+# Arm 4: R 550 call-out (not credited) + R 850 labour
+
+Pitch line tested (`c550/`): "Call-out fee: R 550 for the visit and diagnosis. If you go ahead, the repair is quoted separately: labour R 850 per repair, plus parts." The same 20 buyers were used.
+
+| | Today R 700 separate | Full credit R 700 | 50% / 5 days + R 990 | **R 550 + R 850** |
+|---|---:|---:|---:|---:|
+| Would book | 5 / 20 | 12 / 20 | 5 / 20 | **6 / 20** |
+| Passed on price | 7 | 3 | 6 | 4 |
+| Passed on trust | 8 | 5 | 6 | 9 |
+| Smeg owners who book | 4 / 6 | 6 / 6 | 3 / 6 | 4 / 6 |
+| Acceptable call-out range | R 300 to R 799 | R 301 to R 899 | R 302 to R 850 | R 251 to R 750 |
+
+- **R 550 removes some price complaints, but doesn't win more bookings.** One more buyer than today is within noise. The objection that remains is the same as before: "the call-out isn't taken off the repair, other repairers deduct it" (P002, P008, P009, P013, P015, P020).
+- **Trust becomes the main reason for passing (9 of 14).** Once price is acceptable, what stops people is proof:
+  - a Google rating;
+  - a listing on Smeg SA's site;
+  - their own brand's agent.
+- **The price point no longer signals quality.** Buyers' "too cheap" point fell to R 250, and nobody called R 550 too cheap. So you lose nothing on perceived quality, but you gain little.
+
+## Economics vs today (Zoho, 1 Jun to 9 Dec 2026: about 47 call-outs and about 40 repairs a month)
+
+| Job type | Today | R 550 + R 850 | Change |
+|---|---:|---:|---:|
+| Repaired job (call-out + labour, before parts) | R 1 290 | R 1 400 | +R 110 |
+| Diagnosis only | R 700 | R 550 | −R 150 |
+| Per month (47 × −R 150 + 40 × +R 260) | | | **about +R 3 350** |
+
+This assumes most call-outs convert to a repair. If fewer convert than the Zoho counts suggest, the gain shrinks. At about 23 or fewer repairs a month from 47 call-outs, it turns negative.
+
+## Verdict
+- R 550 + R 850 is a small price rise that customers barely notice either way.
+- It is safer than R 700 + R 990, but it does not fix the main objection.
+- The bigger lever is still **crediting the call-out in full on approval within 5 days, with labour priced to cover it**. For example, R 550 credited and labour about R 1 400 earns the same R 1 400 per repaired job.
+- Put Google reviews and a Smeg-listing link in every quote. Trust is now the biggest objection.

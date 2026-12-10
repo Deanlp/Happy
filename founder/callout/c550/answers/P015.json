@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "My machines are LG and Samsung, and this lot is authorised by Smeg, not by my brands, so I'd phone the LG or Samsung service agent first. R 550 just to be told it's R 850 plus parts, or that it's not worth fixing, is a lot to gamble on a company I don't know.",
+  "objection": "They're not authorised for my brand, so I can't be sure they'll fit genuine parts, and I could pay R 550 only to hear the machine is a write-off.",
+  "would_change_my_mind": "Proof they use genuine LG/Samsung parts, plus the R 550 being taken off the repair bill if I go ahead.",
+  "price_too_cheap": 200,
+  "price_cheap": 350,
+  "price_expensive": 550,
+  "price_too_expensive": 800
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "R 550 just to walk in the door, and then a separate R 850 labour on top of parts, puts me at R 2,500 to R 3,500 before I know it. Other repairers I've used take the call-out off the bill if I go ahead, so I'd phone one of them first.",
+  "objection": "The call-out isn't deducted from the repair. I pay R 550 for a diagnosis and then pay full labour again, so the visit is pure cost whether I fix it or end up replacing the machine.",
+  "would_change_my_mind": "If the R 550 call-out were credited against the repair when I go ahead with it.",
+  "price_too_cheap": 150,
+  "price_cheap": 300,
+  "price_expensive": 450,
+  "price_too_expensive": 650
+}

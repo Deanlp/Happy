@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "My oven is a Bosch, and being authorised by Smeg doesn't tell me much about that. I'd ring three companies, ask my friends who they used, and go with whoever has the reviews and a recommendation behind them. R550 is about what the others charge, so the price wouldn't win me over either way.",
+  "objection": "I've never heard of them and they have hardly any Google reviews. I'm not letting a stranger loose on a built-in Bosch I paid a lot for, then paying R550 just to find out what's wrong.",
+  "would_change_my_mind": "A friend or neighbour telling me they used them on a Bosch or Siemens and were happy, or a good number of solid Google reviews from people in my area.",
+  "price_too_cheap": 250,
+  "price_cheap": 400,
+  "price_expensive": 650,
+  "price_too_expensive": 850
+}
