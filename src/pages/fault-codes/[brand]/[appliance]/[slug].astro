@@ -1,0 +1,243 @@
+---
+/**
+ * One fault code or symptom page (HH-028), e.g. /fault-codes/smeg/dishwasher/e5/.
+ * Content comes from src/data/fault-codes.json. Entries marked "to-verify" show here only on
+ * previews, with a warning and noindex; production builds leave them out.
+ */
+import TasteLayout from "../../../../components/taste/TasteLayout.astro";
+import PageHead from "../../../../components/taste/PageHead.astro";
+import FaultSafety from "../../../../components/faults/FaultSafety.astro";
+import FaultDisclaimer from "../../../../components/faults/FaultDisclaimer.astro";
+import FaultBook from "../../../../components/faults/FaultBook.astro";
+import { business } from "../../../../lib/business";
+import { fitDescription, pageTitle } from "../../../../lib/seo";
+import {
+  FIX_TEXT,
+  appliancePath,
+  applianceInfo,
+  brandName,
+  brandPath,
+  faultName,
+  faultPath,
+  publishedFaults,
+  type FaultEntry,
+} from "../../../../lib/faults";
+
+export function getStaticPaths() {
+  return publishedFaults().map((f) => ({
+    params: { brand: f.brand, appliance: f.appliance, slug: f.slug },
+    props: { fault: f },
+  }));
+}
+
+const { fault: f } = Astro.props as { fault: FaultEntry };
+const brand = brandName(f.brand);
+const app = applianceInfo(f.appliance);
+const Name = `${brand} ${app.name}`;
+const toVerify = f.status === "to-verify";
+const published = publishedFaults();
+const related = f.related
+  .map((slug) =>
+    published.find((o) => o.brand === f.brand && o.appliance === f.appliance && o.slug === slug),
+  )
+  .filter((o): o is FaultEntry => Boolean(o));
+
+const h1 = f.code ? `${Name} ${f.code}: ${f.headline}` : `${brand} ${f.headline}`;
+const title = f.code
+  ? pageTitle(`${Name} ${f.code} error: what it means`)
+  : pageTitle(`${brand} ${f.headline}: what to do`);
+const description = fitDescription(
+  f.code
+    ? `${f.code} on a ${Name} means ${f.headline}. Safe checks you can do at home, and when to book a technician in ${business.address.city}.`
+    : `${brand} ${f.headline}? Safe checks you can do at home, and when to book a technician in ${business.address.city}.`,
+  `${faultName(f)}: safe checks and when to book a technician in ${business.address.city}.`,
+);
+const faultLine = f.code ? `shows ${f.code} (${f.headline})` : (f.symptom ?? f.headline);
+
+const faq = [
+  {
+    q: f.code ? `What does ${f.code} mean on a ${Name}?` : `Why is my ${Name} ${f.symptom}?`,
+    a: f.meaning,
+  },
+  {
+    q: f.code ? `Can I fix ${f.code} myself?` : `What can I check myself?`,
+    a: `Switch off at the wall first. Then: ${f.checks.join(" ")}`,
+  },
+  { q: "When should I call a technician?", a: `${f.callWhen} ${FIX_TEXT[f.fix]}` },
+];
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((x) => ({
+      "@type": "Question",
+      name: x.q,
+      acceptedAnswer: { "@type": "Answer", text: x.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: f.code
+      ? `What to do when a ${Name} shows ${f.code}`
+      : `What to do when a ${Name} is ${f.symptom}`,
+    step: ["Switch the appliance off at the wall before any check.", ...f.checks].map(
+      (text, i) => ({ "@type": "HowToStep", position: i + 1, text }),
+    ),
+  },
+];
+---
+
+<TasteLayout
+  title={title}
+  description={description}
+  action="Book a technician"
+  actionHref="#book"
+  moments={[]}
+  flow
+  noindex={toVerify}
+>
+  {!toVerify && <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  <PageHead
+    crumbs={[
+      { label: "Fault codes", href: "/fault-codes/" },
+      { label: brand, href: brandPath(f.brand) },
+      {
+        label: app.name[0].toUpperCase() + app.name.slice(1),
+        href: appliancePath(f.brand, f.appliance),
+      },
+      { label: f.code ?? f.symptom ?? f.headline },
+    ]}
+    label={f.code ? `${Name} fault code` : `${Name} fault`}
+    title={h1}
+  >
+    <Fragment slot="before">
+      {toVerify && (
+        <p class="ff-verify" role="note">
+          <strong>TO VERIFY.</strong> Preview only. This page isn't on the live site until the owner
+          checks it.
+        </p>
+      )}
+    </Fragment>
+    <Fragment slot="lead">{f.meaning}</Fragment>
+  </PageHead>
+
+  <section class="section ground-surface" aria-labelledby="checks-h">
+    <div class="wrap grid grid--top">
+      <div class="span-7 stack-6">
+        <FaultSafety />
+        <h2 id="checks-h">Safe checks you can do</h2>
+        <ol class="ff-steps">
+          {f.checks.map((c) => (
+            <li>{c}</li>
+          ))}
+        </ol>
+        {f.aka.length > 0 && (
+          <p class="t-small muted">
+            Some {Name} models show this as {f.aka.join(", ")}.
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h">
+    <div class="wrap grid grid--top">
+      <div class="span-7 stack-6">
+        <h2 id="book-h">Still not working?</h2>
+        <p class="t-lead">{f.callWhen}</p>
+        <dl class="ff-facts">
+          <dt>Likely cause</dt>
+          <dd>{f.likelyCause}</dd>
+          <dt>Repair or part?</dt>
+          <dd>{FIX_TEXT[f.fix]}</dd>
+        </dl>
+        <FaultBook booking={app.booking} brand={brand} fault={faultLine} where="fault-page" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="faq-h">Questions about {f.code ?? f.symptom}</h2>
+      </div>
+      <div class="span-6 start-7 faq">
+        {faq.map((x) => (
+          <div class="faq__item">
+            <h3>{x.q}</h3>
+            <div class="faq__answer prose">
+              <p>{x.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-h">
+    <div class="wrap stack-6">
+      <h2 id="more-h">Related {Name} faults</h2>
+      {related.length > 0 && (
+        <ul class="pills">
+          {related.map((o) => (
+            <li>
+              <a class="pill" href={faultPath(o)}>
+                {o.code
+                  ? `${o.code}: ${o.headline}`
+                  : o.headline[0].toUpperCase() + o.headline.slice(1)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div class="btn-row">
+        <a class="link" href={appliancePath(f.brand, f.appliance)}>
+          All {Name} faults
+        </a>
+        <a class="link" href="/fault-finder/">
+          Try the fault finder
+        </a>
+      </div>
+      <FaultDisclaimer />
+    </div>
+  </section>
+</TasteLayout>
+
+<style>
+  .ff-steps {
+    list-style: decimal;
+    padding-left: 1.25em;
+    display: grid;
+    gap: var(--s-3);
+    max-width: 60ch;
+  }
+  .ff-steps li::marker {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .ff-facts {
+    display: grid;
+    gap: var(--s-2) var(--s-5);
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+    max-width: 60ch;
+  }
+  .ff-facts dt {
+    font-weight: 500;
+  }
+  @media (max-width: 520px) {
+    .ff-facts {
+      grid-template-columns: 1fr;
+    }
+    .ff-facts dd {
+      margin-bottom: var(--s-3);
+    }
+  }
+  .ff-verify {
+    display: inline-block;
+    padding: var(--s-2) var(--s-4);
+    border-radius: 8px;
+    background: #fde68a;
+    color: #0f1214;
+  }
+</style>

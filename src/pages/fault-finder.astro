@@ -1,0 +1,741 @@
+---
+/**
+ * Fault finder (HH-028): appliance -> brand -> symptom or error code -> safe checks and a booking
+ * button that carries the appliance, brand and fault into the booking form or WhatsApp.
+ * Collects no personal information. Counts five events, only after the visitor accepts analytics
+ * (CookieConsent.astro): fault_finder_start, fault_finder_appliance, fault_finder_result,
+ * fault_finder_fixed and fault_finder_book.
+ */
+import TasteLayout from "../components/taste/TasteLayout.astro";
+import PageHead from "../components/taste/PageHead.astro";
+import FaultSafety from "../components/faults/FaultSafety.astro";
+import FaultDisclaimer from "../components/faults/FaultDisclaimer.astro";
+import { business, callOutFeeText, telHref, whatsappNumber } from "../lib/business";
+import { pageTitle } from "../lib/seo";
+import {
+  FIX_TEXT,
+  applianceInfo,
+  faultPath,
+  finderBrands,
+  finderData,
+  library,
+  normaliseCode,
+  publishedFaults,
+} from "../lib/faults";
+
+const published = publishedFaults();
+// Error codes the library covers, keyed "brand/appliance" (brand as shown, e.g. "SMEG").
+const codes: Record<string, unknown[]> = {};
+for (const f of published) {
+  if (!f.code) continue;
+  const key = `${library.brands[f.brand].name}/${f.appliance}`;
+  (codes[key] ??= []).push({
+    keys: [f.code, ...f.aka].map(normaliseCode),
+    code: f.code,
+    headline: f.headline,
+    meaning: f.meaning,
+    checks: f.checks,
+    callWhen: f.callWhen,
+    cause: f.likelyCause,
+    fix: f.fix,
+    url: faultPath(f),
+  });
+}
+const pageSet = new Set(published.map((f) => `${f.brand}/${f.appliance}/${f.slug}`));
+const data = {
+  brands: finderBrands(),
+  appliances: finderData.appliances.map((a) => ({
+    ...a,
+    symptoms: a.symptoms.map((s) => ({
+      ...s,
+      // Keep only links to pages this build publishes.
+      pages: Object.fromEntries(
+        Object.entries(s.pages ?? {})
+          .filter(([b, p]) => pageSet.has(`${b}/${p}`))
+          .map(([b, p]) => [library.brands[b].name, `/fault-codes/${b}/${p}/`]),
+      ),
+    })),
+  })),
+  codes,
+  fixText: FIX_TEXT,
+  wa: whatsappNumber(),
+  trading: business.tradingName,
+};
+const fee = callOutFeeText();
+// Appliances the library has code pages for, for the "browse codes" links.
+const codeAppliances = [...new Set(published.filter((f) => f.code).map((f) => f.appliance))];
+---
+
+<TasteLayout
+  title={pageTitle("Appliance fault finder")}
+  description={`Find out what's wrong with your oven, dishwasher, washing machine or fridge, try safe checks, and book a technician in ${business.address.city} if needed.`}
+  action="Book a technician"
+  actionHref="/book/"
+  moments={[]}
+  flow
+>
+  <PageHead
+    crumbs={[{ label: "Fault finder" }]}
+    label="Fault finder"
+    title="What's wrong with your appliance?"
+  >
+    <Fragment slot="lead">
+      Answer three quick questions. We'll show you the safe checks to try first, and you can book a
+      technician if it's still not working.
+    </Fragment>
+  </PageHead>
+
+  <section class="section ground-surface" aria-label="Fault finder">
+    <div class="wrap grid grid--top">
+      <div class="span-8 stack-6">
+        <noscript>
+          <p class="note">
+            The fault finder needs JavaScript. You can still look up a code in our{" "}
+            <a href="/fault-codes/">fault code guide</a>, or <a href="/book/">book a technician</a>.
+          </p>
+        </noscript>
+
+        <form class="ff" id="ff" data-ff hidden novalidate>
+          <ol class="ff-progress" aria-label="Progress">
+            <li data-progress="1" aria-current="step">
+              Appliance
+            </li>
+            <li data-progress="2">Brand</li>
+            <li data-progress="3">Problem</li>
+            <li data-progress="4">What to do</li>
+          </ol>
+
+          <fieldset class="ff-step" data-step="1">
+            <legend tabindex="-1">
+              <span class="t-label">Step 1 of 3</span> Which appliance?
+            </legend>
+            <div class="ff-tiles" data-list="appliance"></div>
+          </fieldset>
+
+          <fieldset class="ff-step" data-step="2" hidden>
+            <legend tabindex="-1">
+              <span class="t-label">Step 2 of 3</span> Which brand?
+            </legend>
+            <div class="ff-tiles ff-tiles--small" data-list="brand"></div>
+            <button type="button" class="ff-back" data-back="1">
+              Back
+            </button>
+          </fieldset>
+
+          <fieldset class="ff-step" data-step="3" hidden>
+            <legend tabindex="-1">
+              <span class="t-label">Step 3 of 3</span> What's it doing?
+            </legend>
+            <div class="ff-tiles" data-list="symptom"></div>
+            <div class="ff-code stack-2" data-code-box hidden>
+              <label for="ff-code">Or type the error code on the display</label>
+              <div class="ff-code__row">
+                <input
+                  id="ff-code"
+                  name="code"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="8"
+                  placeholder="e.g. E5"
+                  aria-describedby="ff-code-hint"
+                />
+                <button type="button" class="btn btn--secondary" data-code-go>
+                  Look it up
+                </button>
+              </div>
+              <p class="t-small muted" id="ff-code-hint">
+                Type it as it shows, with or without spaces.
+              </p>
+            </div>
+            <button type="button" class="ff-back" data-back="2">
+              Back
+            </button>
+          </fieldset>
+
+          <div class="ff-step ff-result stack-6" data-step="4" hidden>
+            <h2 tabindex="-1" data-r-title></h2>
+            <p class="t-lead" data-r-meaning hidden></p>
+
+            <div class="ff-gas" data-r-gas hidden role="alert">
+              <p>
+                <strong>Switch off the gas now.</strong>
+              </p>
+              <ol class="ff-list">
+                <li>
+                  Turn off the appliance's gas tap, and the cylinder or main gas valve if it's safe
+                  to reach.
+                </li>
+                <li>Don't light a flame, smoke, or switch lights or appliances on or off.</li>
+                <li>Open doors and windows.</li>
+                <li>If the smell is strong, leave the house and call from outside.</li>
+                <li>
+                  Call a registered gas professional. Don't use the appliance until it has been
+                  checked.
+                </li>
+              </ol>
+            </div>
+
+            <div class="stack-4" data-r-checks-wrap>
+              <FaultSafety />
+              <h3>Safe checks to try first</h3>
+              <ol class="ff-list" data-r-checks></ol>
+              <div class="btn-row">
+                <button type="button" class="btn btn--secondary" data-fixed>
+                  I fixed it
+                </button>
+              </div>
+              <p class="ff-thanks" data-fixed-msg hidden role="status">
+                Great, glad it's working. If it happens again, come back here or call us.
+              </p>
+            </div>
+
+            <div class="ff-book card stack-4" id="ff-book">
+              <h3>Still not working?</h3>
+              <p data-r-call></p>
+              <dl class="ff-facts">
+                <dt data-r-cause-dt>Likely cause</dt>
+                <dd data-r-cause></dd>
+                <dt data-r-fix-dt>Repair or part?</dt>
+                <dd data-r-fix></dd>
+              </dl>
+              <div class="btn-row">
+                <a
+                  class="btn btn--primary"
+                  data-r-book
+                  data-track="fault_finder_book"
+                  data-track-via="form"
+                  data-track-where="fault-finder"
+                  href="/book/"
+                >
+                  Book a technician
+                </a>
+                <a
+                  class="btn btn--secondary"
+                  data-r-wa
+                  data-track="fault_finder_book"
+                  data-track-via="whatsapp"
+                  data-track-where="fault-finder"
+                  href="#"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  WhatsApp us
+                </a>
+                <a class="link" href={telHref()}>
+                  Call {business.phone.display}
+                </a>
+              </div>
+              {fee && (
+                <p class="t-small muted">
+                  The call-out fee is {fee}. We quote before any repair work starts.
+                </p>
+              )}
+              <p class="t-small muted">
+                We'll fill in the booking form with what you chose here. It asks for your name,
+                phone and suburb, and our <a href="/privacy/">privacy notice</a> says how we use
+                them.
+              </p>
+            </div>
+
+            <p data-r-more hidden>
+              <a class="link" data-r-more-link href="#">
+                Read the full guide
+              </a>
+            </p>
+            <button type="button" class="ff-back" data-restart>
+              Start again
+            </button>
+            <FaultDisclaimer />
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="codes-h">
+    <div class="wrap stack-6">
+      <h2 id="codes-h">Look up a fault code</h2>
+      <ul class="pills">
+        {codeAppliances.map((a) => (
+          <li>
+            <a class="pill" href={`/fault-codes/smeg/${a}/`}>
+              SMEG {applianceInfo(a).name} codes
+            </a>
+          </li>
+        ))}
+        <li>
+          <a class="pill" href="/fault-codes/">
+            All fault codes
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <script type="application/json" id="ff-data" set:html={JSON.stringify(data)} />
+</TasteLayout>
+
+<script>
+  type Fix = "repair" | "part" | "either";
+  interface Symptom {
+    id: string;
+    label: string;
+    gas?: boolean;
+    checks?: string[];
+    cause?: string;
+    fix?: Fix;
+    pages: Record<string, string>;
+  }
+  interface Appliance {
+    id: string;
+    name: string;
+    booking: string;
+    codes?: boolean;
+    symptoms: Symptom[];
+  }
+  interface Code {
+    keys: string[];
+    code: string;
+    headline: string;
+    meaning: string;
+    checks: string[];
+    callWhen: string;
+    cause: string;
+    fix: Fix;
+    url: string;
+  }
+  interface Data {
+    brands: string[];
+    appliances: Appliance[];
+    codes: Record<string, Code[]>;
+    fixText: Record<Fix, string>;
+    wa: string;
+    trading: string;
+  }
+
+  const form = document.querySelector<HTMLFormElement>("[data-ff]");
+  const raw = document.getElementById("ff-data")?.textContent;
+  if (form && raw) {
+    const data = JSON.parse(raw) as Data;
+    form.hidden = false;
+    const $ = <T extends Element = HTMLElement>(sel: string): T => {
+      const el = form.querySelector<T>(sel);
+      if (!el) throw new Error(`fault finder: missing ${sel}`);
+      return el;
+    };
+    const state: { appliance: Appliance; brand?: string; started: boolean } = {
+      appliance: data.appliances[0],
+      started: false,
+    };
+
+    const track = (name: string, params: Record<string, string> = {}) =>
+      window.dispatchEvent(new CustomEvent("ff:track", { detail: { name, params } }));
+
+    const norm = (s: string) =>
+      s
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "")
+        .replace(/^er(?=\d)/, "e")
+        .replace(/^([a-z]+)0+(\d)/, "$1$2");
+
+    const show = (step: number) => {
+      form.querySelectorAll<HTMLElement>("[data-step]").forEach((el) => {
+        el.hidden = Number(el.dataset.step) !== step;
+      });
+      form.querySelectorAll<HTMLElement>("[data-progress]").forEach((el) => {
+        if (Number(el.dataset.progress) === step) el.setAttribute("aria-current", "step");
+        else el.removeAttribute("aria-current");
+        el.classList.toggle("is-done", Number(el.dataset.progress) < step);
+      });
+      const target = form.querySelector<HTMLElement>(
+        `[data-step="${step}"] legend, [data-step="${step}"] h2`,
+      );
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+
+    /** Radio tiles: one name per step, keyboard and screen reader friendly. */
+    const tiles = (
+      list: string,
+      items: { value: string; label: string }[],
+      onPick: (v: string) => void,
+    ) => {
+      const box = $(`[data-list="${list}"]`);
+      box.replaceChildren();
+      for (const it of items) {
+        const id = `ff-${list}-${it.value}`.replace(/[^a-z0-9-]/gi, "-");
+        const label = document.createElement("label");
+        label.className = "ff-tile";
+        label.htmlFor = id;
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = list;
+        input.id = id;
+        input.value = it.value;
+        input.addEventListener("change", () => onPick(it.value));
+        const span = document.createElement("span");
+        span.textContent = it.label;
+        label.append(input, span);
+        box.append(label);
+      }
+    };
+
+    const bookingLink = (fault: string) => {
+      const a = state.appliance;
+      const brand = state.brand && !/not sure/i.test(state.brand) ? state.brand : "";
+      const note = `${brand ? `${brand} ` : ""}${a.name.toLowerCase()}: ${fault}.`;
+      const q = new URLSearchParams({ appliance: a.booking, note, source: "fault-finder" });
+      if (brand) q.set("brand", brand);
+      const text = `Hi ${data.trading}, I'd like to book a technician. My ${brand ? `${brand} ` : ""}${a.name.toLowerCase()}: ${fault}. (From the fault finder)`;
+      return {
+        book: `/book/?${q.toString()}`,
+        wa: `https://wa.me/${data.wa}?text=${encodeURIComponent(text)}`,
+      };
+    };
+
+    const result = (r: {
+      kind: "symptom" | "code" | "gas" | "unknown";
+      title: string;
+      meaning?: string;
+      checks?: string[];
+      call: string;
+      cause?: string;
+      fix?: Fix;
+      fault: string;
+      more?: string;
+    }) => {
+      $("[data-r-title]").textContent = r.title;
+      const meaning = $("[data-r-meaning]");
+      meaning.hidden = !r.meaning;
+      meaning.textContent = r.meaning ?? "";
+      $("[data-r-gas]").hidden = r.kind !== "gas";
+      const checksWrap = $("[data-r-checks-wrap]");
+      checksWrap.hidden = !r.checks?.length;
+      const ol = $("[data-r-checks]");
+      ol.replaceChildren(
+        ...(r.checks ?? []).map((c) => {
+          const li = document.createElement("li");
+          li.textContent = c;
+          return li;
+        }),
+      );
+      $("[data-fixed-msg]").hidden = true;
+      $<HTMLButtonElement>("[data-fixed]").disabled = false;
+      $("[data-r-call]").textContent = r.call;
+      const hasCause = Boolean(r.cause);
+      $("[data-r-cause-dt]").hidden = !hasCause;
+      $("[data-r-cause]").hidden = !hasCause;
+      $("[data-r-cause]").textContent = r.cause ?? "";
+      $("[data-r-fix-dt]").hidden = !r.fix;
+      $("[data-r-fix]").hidden = !r.fix;
+      $("[data-r-fix]").textContent = r.fix ? data.fixText[r.fix] : "";
+      const links = bookingLink(r.fault);
+      $<HTMLAnchorElement>("[data-r-book]").href = links.book;
+      $<HTMLAnchorElement>("[data-r-wa]").href = links.wa;
+      const more = $("[data-r-more]");
+      more.hidden = !r.more;
+      if (r.more) $<HTMLAnchorElement>("[data-r-more-link]").href = r.more;
+      for (const el of form.querySelectorAll<HTMLElement>(
+        "[data-r-book], [data-r-wa], [data-fixed]",
+      )) {
+        el.dataset.trackKind = r.kind;
+        el.dataset.trackAppliance = state.appliance.id;
+        el.dataset.trackBrand = state.brand ?? "";
+      }
+      show(4);
+      track("fault_finder_result", {
+        kind: r.kind,
+        appliance: state.appliance.id,
+        brand: state.brand ?? "",
+        fault: r.fault.slice(0, 90),
+      });
+    };
+
+    const pickSymptom = (id: string) => {
+      const a = state.appliance;
+      if (id === "other") {
+        return result({
+          kind: "unknown",
+          title: `Something else wrong with your ${a.name.toLowerCase()}`,
+          call: "Tell us what it's doing when you book, and a technician will find the fault.",
+          fault: "a fault not listed in the fault finder",
+        });
+      }
+      const s = a.symptoms.find((x) => x.id === id);
+      if (!s) return;
+      if (s.gas) {
+        return result({
+          kind: "gas",
+          title: s.label.replace(/^I /, "You "),
+          call: "Once the gas is off and the smell has gone, book a technician to find the fault. Don't use the appliance until it has been checked.",
+          fault: s.label.toLowerCase(),
+        });
+      }
+      result({
+        kind: "symptom",
+        title: `${a.name}: ${s.label.toLowerCase()}`,
+        checks: s.checks,
+        call: "Book a technician if the checks didn't help.",
+        cause: s.cause,
+        fix: s.fix,
+        fault: s.label.toLowerCase(),
+        more: state.brand ? s.pages[state.brand] : undefined,
+      });
+    };
+
+    const lookUp = () => {
+      const input = $<HTMLInputElement>("#ff-code");
+      const typed = input.value.trim();
+      if (!typed) {
+        input.focus();
+        return;
+      }
+      const a = state.appliance;
+      const list = data.codes[`${state.brand}/${a.id}`] ?? [];
+      const hit = list.find((c) => c.keys.includes(norm(typed)));
+      if (hit) {
+        return result({
+          kind: "code",
+          title: `${state.brand} ${a.name.toLowerCase()} ${hit.code}: ${hit.headline}`,
+          meaning: hit.meaning,
+          checks: hit.checks,
+          call: hit.callWhen,
+          cause: hit.cause,
+          fix: hit.fix,
+          fault: `shows ${hit.code} (${hit.headline})`,
+          more: hit.url,
+        });
+      }
+      result({
+        kind: "unknown",
+        title: `Code ${typed.toUpperCase()} isn't in our guide yet`,
+        call: "Book a technician and tell us the code. They'll check what it means for your model.",
+        fault: `shows code ${typed.toUpperCase()}`,
+      });
+    };
+
+    const pickBrand = (brand: string) => {
+      state.brand = brand;
+      const a = state.appliance;
+      tiles(
+        "symptom",
+        [
+          ...a.symptoms.map((s) => ({ value: s.id, label: s.label })),
+          { value: "other", label: "Something else" },
+        ],
+        pickSymptom,
+      );
+      const hasCodes = Boolean(a.codes) && (data.codes[`${brand}/${a.id}`]?.length ?? 0) > 0;
+      const box = $("[data-code-box]");
+      box.hidden = !a.codes;
+      $<HTMLInputElement>("#ff-code").value = "";
+      $("#ff-code-hint").textContent = hasCodes
+        ? "Type it as it shows, with or without spaces."
+        : "We'll tell you if it's in our guide. If not, a technician can check it.";
+      show(3);
+    };
+
+    const pickAppliance = (id: string) => {
+      if (!state.started) {
+        state.started = true;
+        track("fault_finder_start");
+      }
+      state.appliance = data.appliances.find((a) => a.id === id) ?? data.appliances[0];
+      track("fault_finder_appliance", { appliance: id });
+      tiles(
+        "brand",
+        data.brands.map((b) => ({ value: b, label: b })),
+        pickBrand,
+      );
+      show(2);
+    };
+
+    tiles(
+      "appliance",
+      data.appliances.map((a) => ({ value: a.id, label: a.name })),
+      pickAppliance,
+    );
+
+    $("[data-code-go]").addEventListener("click", lookUp);
+    $("#ff-code").addEventListener("keydown", (e) => {
+      if ((e as KeyboardEvent).key === "Enter") {
+        e.preventDefault();
+        lookUp();
+      }
+    });
+    form.addEventListener("submit", (e) => e.preventDefault());
+    form
+      .querySelectorAll<HTMLElement>("[data-back]")
+      .forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.back))));
+    $("[data-restart]").addEventListener("click", () => {
+      form.reset();
+      state.brand = undefined;
+      show(1);
+    });
+    $("[data-fixed]").addEventListener("click", () => {
+      $("[data-fixed-msg]").hidden = false;
+      $<HTMLButtonElement>("[data-fixed]").disabled = true;
+      track("fault_finder_fixed", {
+        appliance: state.appliance.id,
+        brand: state.brand ?? "",
+      });
+    });
+  }
+</script>
+
+<style>
+  .ff {
+    display: grid;
+    gap: var(--s-6);
+  }
+  .ff-progress {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    font-size: var(--t-small);
+    color: var(--muted);
+  }
+  .ff-progress li[aria-current="step"] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .ff-progress li.is-done::before {
+    content: "\2713\00a0";
+    color: var(--action);
+  }
+  .ff-step {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    display: grid;
+    gap: var(--s-5);
+  }
+  .ff-step legend,
+  .ff-result h2 {
+    font-size: var(--t-h3, 1.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+    padding: 0;
+    margin-bottom: var(--s-4);
+  }
+  .ff-step legend .t-label {
+    display: block;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: var(--s-1);
+  }
+  .ff-step legend:focus,
+  .ff-result h2:focus {
+    outline: none;
+  }
+  .ff-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--s-3);
+  }
+  .ff-tiles--small {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  }
+  :global(.ff-tile) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--line-strong, #9a9a9a);
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  :global(.ff-tile input) {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  :global(.ff-tile:hover) {
+    border-color: var(--action);
+  }
+  :global(.ff-tile:has(input:focus-visible)) {
+    outline: 2px solid var(--action);
+    outline-offset: 2px;
+  }
+  :global(.ff-tile:has(input:checked)) {
+    border-color: var(--action);
+    box-shadow: inset 0 0 0 1px var(--action);
+  }
+  .ff-code__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+  .ff-code label {
+    font-weight: 500;
+  }
+  .ff-code input {
+    flex: 1 1 10rem;
+    max-width: 14rem;
+    min-height: 48px;
+    padding: 0 var(--s-4);
+    border: 1px solid var(--line-strong, #767676);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    text-transform: uppercase;
+  }
+  .ff-back {
+    justify-self: start;
+    min-height: 44px;
+    padding: 0 var(--s-2);
+    background: none;
+    border: 0;
+    color: var(--ink);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .ff-list {
+    list-style: decimal;
+    padding-left: 1.25em;
+    display: grid;
+    gap: var(--s-3);
+    max-width: 60ch;
+  }
+  .ff-gas {
+    padding: var(--s-5);
+    border-radius: 12px;
+    background: #fee2e2;
+    color: #0f1214;
+    border: 1px solid #b91c1c;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .ff-facts {
+    display: grid;
+    gap: var(--s-2) var(--s-5);
+    grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  }
+  .ff-facts dt {
+    font-weight: 500;
+  }
+  .ff-facts [hidden] {
+    display: none;
+  }
+  @media (max-width: 520px) {
+    .ff-facts {
+      grid-template-columns: 1fr;
+    }
+  }
+  .ff-thanks {
+    font-weight: 500;
+    color: var(--action);
+  }
+</style>

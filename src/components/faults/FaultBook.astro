@@ -1,0 +1,55 @@
+---
+/**
+ * Booking buttons for a fault (HH-028). The booking form and the WhatsApp message arrive filled in
+ * with the appliance, brand and fault, so the office doesn't have to ask again. Clicks are counted
+ * as "fault_finder_book" (only after the visitor accepts analytics; see CookieConsent.astro).
+ */
+import { business, callOutFeeText, telHref, whatsappHref } from "../../lib/business";
+import { faultBookHref, faultWhatsappText } from "../../lib/faults";
+
+interface Props {
+  booking: string;
+  brand?: string;
+  /** What's wrong, in a few words: "shows E5 (water isn't coming in)". */
+  fault: string;
+  /** For the analytics event: which page or step the buttons sit on. */
+  where: string;
+}
+
+const { booking, brand, fault, where } = Astro.props;
+const note = `${brand ? `${brand} ` : ""}${booking.toLowerCase()}: ${fault}.`;
+const book = faultBookHref({ booking, brand, note });
+const wa = whatsappHref(faultWhatsappText({ appliance: booking, brand, fault }));
+const fee = callOutFeeText();
+---
+
+<div class="stack-4">
+  <div class="btn-row">
+    <a
+      class="btn btn--primary"
+      href={book}
+      data-track="fault_finder_book"
+      data-track-via="form"
+      data-track-where={where}
+    >
+      Book a technician
+    </a>
+    <a
+      class="btn btn--secondary"
+      href={wa}
+      target="_blank"
+      rel="noopener"
+      data-track="fault_finder_book"
+      data-track-via="whatsapp"
+      data-track-where={where}
+    >
+      WhatsApp us
+    </a>
+    <a class="link" href={telHref()}>
+      Call {business.phone.display}
+    </a>
+  </div>
+  {fee && (
+    <p class="t-small muted">The call-out fee is {fee}. We quote before any repair work starts.</p>
+  )}
+</div>
