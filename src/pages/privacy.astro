@@ -10,6 +10,7 @@ import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
 import { business, isPlaceholder, tradingAsLine } from "../lib/business";
 import { CONSENT_VERSION } from "../lib/consent";
+import { ga4Id } from "../lib/analytics";
 
 const known = (v: unknown) => (isPlaceholder(v) ? "" : String(v ?? ""));
 const officerName = known(business.informationOfficer.name);
@@ -25,6 +26,7 @@ const updated = new Date(CONSENT_VERSION).toLocaleDateString("en-ZA", {
   month: "long",
   year: "numeric",
 });
+const analyticsOn = Boolean(ga4Id());
 ---
 
 <TasteLayout
@@ -130,7 +132,9 @@ const updated = new Date(CONSENT_VERSION).toLocaleDateString("en-ZA", {
           <li>
             <strong>Service providers who work for us</strong> (operators under POPIA), only to do
             their job for us: our customer records system (Zoho), website hosting (Cloudflare),
-            email and business tools, WhatsApp (Meta) for messages, and our accountant.
+            email and business tools, WhatsApp (Meta) for messages,
+            {analyticsOn && "Google Analytics for visit counts (only if you allow it), "}and our
+            accountant.
           </li>
           <li>
             <strong>Others where the law requires it</strong>, for example SARS, or a court order.
@@ -194,11 +198,27 @@ const updated = new Date(CONSENT_VERSION).toLocaleDateString("en-ZA", {
           <li>Phone: 0800 017 160 (toll-free) or 010 023 5200</li>
         </ul>
 
-        <h2>Cookies and this website</h2>
-        <p>
-          This website doesn't use advertising or analytics cookies at the moment. If we add them,
-          we will ask for your consent first and update this notice.
-        </p>
+        <h2 id="cookies">Cookies and this website</h2>
+        {analyticsOn ? (
+          <>
+            <p>
+              This website uses no advertising cookies. With your consent, it uses Google Analytics
+              cookies to count visits and see which pages lead to a booking. These cookies are set
+              only after you choose Accept all, or tick Analytics under Settings. Google may process
+              this information on servers outside South Africa.
+            </p>
+            <p>
+              We keep your choice in your browser for 12 months. You can change it at any time with
+              Cookie settings at the foot of every page. If you withdraw consent, we stop counting
+              your visits and delete the Google Analytics cookies this site set.
+            </p>
+          </>
+        ) : (
+          <p>
+            This website doesn't use advertising or analytics cookies at the moment. If we add them,
+            we will ask for your consent first and update this notice.
+          </p>
+        )}
 
         <h2>Changes to this notice</h2>
         <p>

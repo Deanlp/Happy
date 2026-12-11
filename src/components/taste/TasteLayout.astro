@@ -21,6 +21,8 @@ import { CARE } from "../sites/happyappliances/site";
 import { sources } from "./images";
 import "./flow.css";
 import "./award.css";
+import CookieConsent from "./CookieConsent.astro";
+import { ga4Id } from "../../lib/analytics";
 
 interface Props {
   title: string;
@@ -71,6 +73,7 @@ const path = Astro.url.pathname;
 const onHome = path === "/";
 const home = (hash: string) => (onHome ? hash : `/${hash}`);
 const year = new Date().getFullYear();
+const analyticsOn = Boolean(ga4Id());
 ---
 
 <!doctype html>
@@ -524,6 +527,11 @@ const year = new Date().getFullYear();
               {regNo && ` (registration number ${regNo})`}. {tradingAsLine()}.
             </span>
             <a href="/privacy/">Privacy notice</a>
+            {analyticsOn && (
+              <a href="/privacy/#cookies" data-cc-open hidden>
+                Cookie settings
+              </a>
+            )}
             <span class="credits">
               Most photographs on this site are AI-generated. They are not photos of our customers
               or staff.
@@ -540,6 +548,7 @@ const year = new Date().getFullYear();
         {action}
       </a>
     </nav>
+    <CookieConsent />
     <script type="module" src="/assets/system.js" is:inline></script>
     <script type="module" src="/assets/motion/motion.js" is:inline></script>
     <script type="module" src="/assets/layout/layout.js" is:inline></script>

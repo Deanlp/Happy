@@ -1,8 +1,8 @@
 ---
 title: "Dishwasher repairs in Cape Town"
-description: "Dishwasher repairs across the Southern Suburbs. Call-out fee R 700. We quote before any repair work starts."
+description: "Dishwasher repairs across Cape Town. Call-out fee R 700. We quote before any repair work starts."
 applianceName: "Dishwasher"
-summary: "We repair dishwashers in homes across the Southern Suburbs. The call-out fee is R 700, and we quote before any repair work starts."
+summary: "We repair dishwashers in homes across Cape Town. The call-out fee is R 700, and we quote before any repair work starts."
 commonFaults:
   - "Not draining properly"
   - "Dishes not coming out clean"

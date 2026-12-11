@@ -45,6 +45,7 @@ const label = topic === "appliance" ? "Appliance" : "Service";
   enctype="text/plain"
   data-endpoint=""
   data-wa={whatsappNumber()}
+  data-topic={topic}
   data-intro={intro}
   novalidate
 >
@@ -210,6 +211,10 @@ const label = topic === "appliance" ? "Appliance" : "Service";
         `Reminders and offers: ${channels.length ? `yes, by ${channels.join(", ")} (wording ${version}, ${at})` : "no"}`,
       );
       if (source) lines.push(`Source: ${source}`);
+      // Analytics (only counted if the visitor accepted analytics cookies): see CookieConsent.astro.
+      window.dispatchEvent(
+        new CustomEvent("lead:sent", { detail: { form: form.dataset.topic ?? "booking" } }),
+      );
       window.open(
         `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`,
         "_blank",

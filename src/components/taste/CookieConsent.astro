@@ -1,0 +1,233 @@
+---
+/**
+ * Cookie consent with Google Consent Mode v2 (issue #36, HH-063) and GA4 (issue #37, HH-070).
+ * - Renders nothing unless PUBLIC_GA4_ID is set at build time (see src/lib/analytics.ts).
+ * - Consent Mode starts with every type denied. gtag.js loads only after the visitor accepts analytics;
+ *   ad storage, ad user data and ad personalisation stay denied (the site runs no ad tags).
+ * - The choice is kept for 12 months in localStorage and can be changed from "Cookie settings" in the footer.
+ * - The banner sits above the phone action bar (--bar) and is fixed, so it never shifts the page.
+ * - Counts three events when analytics is on: click_to_call, click_to_whatsapp and generate_lead
+ *   (the booking form's "lead:sent" event, fired when it opens WhatsApp).
+ */
+import { ga4Id } from "../../lib/analytics";
+
+const gaId = ga4Id();
+---
+
+{gaId && (
+  <>
+    <section id="cc" class="cc" aria-labelledby="cc-h" hidden>
+      <h2 id="cc-h" class="cc__h">
+        Cookies
+      </h2>
+      <p class="cc__text">
+        May we use Google Analytics cookies to see which pages help people book a repair? Nothing is
+        tracked unless you say yes. <a href="/privacy/#cookies">Privacy notice</a>
+      </p>
+      <div class="cc__more" id="cc-more" hidden>
+        <label class="cc__opt">
+          <input type="checkbox" checked disabled /> Essential: remembers this choice. Always on.
+        </label>
+        <label class="cc__opt">
+          <input type="checkbox" id="cc-analytics" /> Analytics: Google Analytics counts visits and
+          which pages lead to a booking.
+        </label>
+      </div>
+      <div class="cc__btns">
+        <button type="button" class="btn btn--secondary" data-cc="reject">
+          Reject non-essential
+        </button>
+        <button type="button" class="btn btn--secondary" data-cc="accept">
+          Accept all
+        </button>
+        <button type="button" class="cc__link" data-cc="settings">
+          Settings
+        </button>
+        <button type="button" class="btn btn--secondary" data-cc="save" hidden>
+          Save my choice
+        </button>
+      </div>
+    </section>
+    <script is:inline define:vars={{ gaId }}>
+      (() => {
+        const KEY = "ha-consent";
+        const YEAR = 365 * 864e5;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          // gtag.js reads the Arguments object itself; an array (rest parameters) is ignored.
+          // eslint-disable-next-line prefer-rest-params
+          window.dataLayer.push(arguments);
+        };
+        const gtag = window.gtag;
+        gtag("consent", "default", {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+        });
+        const banner = document.getElementById("cc");
+        const more = document.getElementById("cc-more");
+        const box = document.getElementById("cc-analytics");
+        const btn = (n) => banner.querySelector(`[data-cc="${n}"]`);
+        let loaded = false;
+
+        const load = () => {
+          if (loaded) return;
+          loaded = true;
+          gtag("js", new Date());
+          gtag("config", gaId);
+          const s = document.createElement("script");
+          s.async = true;
+          s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+          document.head.append(s);
+        };
+        const read = () => {
+          try {
+            const c = JSON.parse(localStorage.getItem(KEY) || "null");
+            return c && Date.now() - c.at < YEAR ? c : null;
+          } catch {
+            return null;
+          }
+        };
+        const clearGa = () => {
+          const host = location.hostname.replace(/^www\./, "");
+          document.cookie
+            .split("; ")
+            .map((c) => c.split("=")[0])
+            .filter((n) => n.startsWith("_ga"))
+            .forEach((n) => {
+              for (const d of ["", `; domain=${location.hostname}`, `; domain=.${host}`])
+                document.cookie = `${n}=; Max-Age=0; path=/${d}`;
+            });
+        };
+        const apply = (analytics) => {
+          gtag("consent", "update", { analytics_storage: analytics ? "granted" : "denied" });
+          if (analytics) load();
+          else clearGa();
+        };
+        const close = () => {
+          banner.hidden = true;
+          more.hidden = true;
+          btn("save").hidden = true;
+          btn("settings").hidden = false;
+        };
+        const save = (analytics) => {
+          try {
+            localStorage.setItem(KEY, JSON.stringify({ analytics, at: Date.now() }));
+          } catch {
+            /* private mode: the choice lasts for this page only */
+          }
+          const wasLoaded = loaded;
+          apply(analytics);
+          close();
+          // A tag that already loaded can't be unloaded: reload so it stops counting.
+          if (!analytics && wasLoaded) location.reload();
+        };
+        const openSettings = () => {
+          box.checked = Boolean(read()?.analytics);
+          more.hidden = false;
+          btn("settings").hidden = true;
+          btn("save").hidden = false;
+          banner.hidden = false;
+          box.focus();
+        };
+
+        btn("accept").addEventListener("click", () => save(true));
+        btn("reject").addEventListener("click", () => save(false));
+        btn("save").addEventListener("click", () => save(box.checked));
+        btn("settings").addEventListener("click", openSettings);
+        document.querySelectorAll("[data-cc-open]").forEach((a) => {
+          a.hidden = false;
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            openSettings();
+          });
+        });
+
+        const track = (name, params) => loaded && gtag("event", name, params || {});
+        document.addEventListener("click", (e) => {
+          const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
+          if (!a) return;
+          const href = a.getAttribute("href") || "";
+          if (href.startsWith("tel:")) track("click_to_call");
+          else if (href.includes("wa.me/")) track("click_to_whatsapp");
+        });
+        window.addEventListener("lead:sent", (e) =>
+          track("generate_lead", { form: e.detail?.form || "booking" }),
+        );
+
+        const choice = read();
+        if (choice) apply(choice.analytics);
+        else banner.hidden = false;
+      })();
+    </script>
+  </>
+)}
+
+<style>
+  .cc {
+    position: fixed;
+    z-index: 45;
+    left: var(--gut, 16px);
+    right: var(--gut, 16px);
+    bottom: calc(var(--bar, 0px) + var(--s-3));
+    max-width: 34rem;
+    max-height: calc(100svh - var(--bar, 0px) - 6rem);
+    overflow: auto;
+    padding: var(--s-5);
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.12);
+  }
+  .cc[hidden] {
+    display: none;
+  }
+  .cc__h {
+    margin: 0 0 var(--s-2);
+    font-size: var(--t-body, 1rem);
+    font-weight: 600;
+  }
+  .cc__text {
+    margin: 0 0 var(--s-4);
+    color: var(--muted);
+  }
+  .cc__more {
+    display: grid;
+    gap: var(--s-3);
+    margin: 0 0 var(--s-4);
+  }
+  .cc__more[hidden] {
+    display: none;
+  }
+  .cc__opt {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+  }
+  .cc__opt input {
+    margin-top: 0.3em;
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .cc__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    align-items: center;
+  }
+  .cc__btns [hidden] {
+    display: none;
+  }
+  .cc__link {
+    min-height: 44px;
+    padding: 0 var(--s-2);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+</style>

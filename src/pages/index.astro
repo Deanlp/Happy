@@ -171,7 +171,14 @@ const schema = {
   legalName: business.legalName,
   telephone: business.phone.e164,
   email: business.email,
-  areaServed: { "@type": "City", name: business.address.city },
+  url: new URL("/", Astro.site).href,
+  logo: new URL("/favicon-192.png", Astro.site).href,
+  image: new URL("/og-default.png", Astro.site).href,
+  areaServed: [
+    { "@type": "City", name: business.address.city },
+    ...suburbNames.map((name) => ({ "@type": "Place", name })),
+  ],
+  sameAs: [gbp, ...business.sameAs].filter(Boolean),
   openingHoursSpecification: business.hours.map((h) => ({
     "@type": "OpeningHoursSpecification",
     dayOfWeek: h.days.startsWith("Mon")
@@ -210,6 +217,10 @@ const schema = {
             or call{" "}
             <a class="link" href={`tel:${business.phone.e164}`}>
               {business.phone.display}
+            </a>{" "}
+            or{" "}
+            <a class="link wa-link" href={whatsappHref()} rel="noopener">
+              WhatsApp us
             </a>
           </p>
         </SentenceForm>
@@ -218,6 +229,11 @@ const schema = {
             ? `${smegSentence}${allBrands ? "We repair all other major brands in your home once they're out of warranty." : "We repair your appliances in your home."}`
             : "We repair washing machines, dryers, stoves, ovens, microwaves and dishwashers in your home."}
           {fee && ` The call-out is ${fee}, and you get a quote before any repair work.`}
+          {reviews.length > 0 && (
+            <a class="link hs__rating" href="#reviews">
+              Rated {googleRating.value} out of 5 from {googleRating.count} Google reviews
+            </a>
+          )}
         </p>
       </div>
     </div>
@@ -255,8 +271,8 @@ const schema = {
     <div class="wrap">
       <p class="t-label">Repairs at home</p>
       <p class="mo-wh__text" role="group">
-        Your appliance is repaired on-site, in your kitchen or laundry. It goes to the workshop only
-        when the repair needs it, and we tell you <strong>before</strong> it leaves.
+        Your appliance is repaired on-site, in your kitchen or laundry, and we quote
+        <strong>before</strong> any repair work starts.
       </p>
     </div>
   </section>
@@ -553,6 +569,10 @@ const schema = {
   .hs__call {
     margin: 0;
     color: var(--muted);
+  }
+  .hs__rating {
+    display: table;
+    margin-top: var(--s-3);
   }
   .hs__lead {
     margin: 0;

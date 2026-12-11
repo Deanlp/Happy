@@ -30,7 +30,9 @@ On cut-over day:
 
 1. Check which URL the Google Ads campaigns use as their final URL (probably `/request-a-quote-ads/`) and be ready to update them.
 2. Make sure the `happyappliances.co.za` DNS zone is on the same Cloudflare account as the `happyhome` Worker. Move it from the current host first if needed, keeping the email (MX, SPF, DKIM) records exactly as they are.
-3. Uncomment `routes` in `wrangler.jsonc` and deploy from the production branch with `SITE_ENV=production`. The build fails if any canonical still points at workers.dev.
+3. In the Cloudflare dashboard (Workers → `happyhome` → Settings → Build → Variables), set `SITE_ENV=production` for the production branch only, so preview builds stay blocked from search. Then uncomment `routes` in `wrangler.jsonc` and deploy from the production branch. The build fails if any canonical still points at workers.dev, or if any `{{PLACEHOLDER}}` remains.
+   - Also set `PUBLIC_GA4_ID=G-44QE31LYF7` (the GA4 property the WordPress site already reports to) for the production branch only. With it set, every page shows the cookie banner and loads Google Analytics only after the visitor accepts. Previews without it load no tracking.
+   - Straight after the deploy, open `https://happyappliances.co.za/robots.txt`. It must say `Allow: /` and list the sitemap. If it says `Disallow: /`, the build ran without `SITE_ENV=production` and Google will drop the site: fix the variable and redeploy at once.
 4. In the Cloudflare dashboard, add a redirect rule: `www.happyappliances.co.za/*` → `https://happyappliances.co.za/${1}` (301). Set SSL/TLS to Full (strict) and turn on Always Use HTTPS.
 5. Spot-check with `curl -I`: `http://`, `www.` and each old WordPress path should end on `https://happyappliances.co.za/…` with a 301.
 6. Verify the domain in Google Search Console as a Domain property (DNS TXT record), submit `/sitemap-index.xml`, and do the same in Bing Webmaster Tools.
