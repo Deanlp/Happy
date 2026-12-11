@@ -3,7 +3,7 @@ title: Business listings checklist
 type: resource
 area: Marketing
 issue: "#43"
-updated: 2026-12-04
+updated: 2026-12-11
 tags: [marketing, local-seo, listings]
 ---
 
@@ -26,19 +26,19 @@ Where to list Happy Appliances, in priority order, with the exact details to use
 | Email                               | info@happyappliances.co.za                                                                                                          |
 | Website                             | https://happyappliances.co.za/ plus the tag for that site (see below)                                                               |
 | Address                             | **Still to decide (blocker):** a street address, or "service-area business" with the address hidden. Use the same choice everywhere |
-| Service area                        | Atlantic Seaboard, Constantia and surrounds, Southern Suburbs (Cape Town)                                                           |
+| Service area                        | Atlantic Seaboard, Constantia and surrounds, Southern Suburbs, Athlone, Century City and Bellville (Cape Town)                      |
 | Hours                               | Mon to Fri, 08:00 to 17:00                                                                                                          |
 | Founded                             | 2023                                                                                                                                |
 | Main category                       | Appliance repair service                                                                                                            |
-| Extra categories (where offered)    | Washing machine repair service; Refrigerator repair service; Oven repair; Dishwasher repair; Appliance cleaning                     |
+| Extra categories (where offered)    | Washing machine repair service; Oven repair; Dishwasher repair; Appliance cleaning                                                  |
 
 **Short description (about 300 characters):**
 
-> Appliance repairs in Cape Town homes: ovens and stoves, fridges and freezers, dishwashers, microwaves, washing machines and tumble dryers. Call-out R 700, quote before any work. SMEG Authorised Service Agent: we log SMEG warranty claims for you.
+> Appliance repairs in Cape Town homes: ovens and stoves, dishwashers, microwaves, washing machines and tumble dryers. Call-out R 700, quote before any work. Authorised by Smeg South Africa: we log SMEG warranty claims for you.
 
 **Long description (under 750 characters, fits Google's limit):**
 
-> Happy Appliances repairs and services household appliances in homes across Cape Town's Atlantic Seaboard, Constantia and Southern Suburbs. We fix ovens, stoves and hobs, fridges and freezers, dishwashers, microwaves, washing machines and tumble dryers. You know the call-out fee before you book (R 700), and we quote before any repair work starts. Every repair carries a guarantee on parts and labour of at least 3 months under the Consumer Protection Act. We are an independent company authorised by Smeg South Africa as a SMEG Authorised Service Agent: for a SMEG still under warranty, we log the claim with SMEG for you and manage the repair. We also do deep cleans, appliance services and yearly care plans.
+> Happy Appliances repairs and services household appliances in homes across Cape Town, from the Atlantic Seaboard and Constantia to the Southern Suburbs, Century City and Bellville. We fix ovens, stoves and hobs, dishwashers, microwaves, washing machines and tumble dryers. You know the call-out fee before you book (R 700), and we quote before any repair work starts. Every repair carries a guarantee on parts and labour of at least 3 months under the Consumer Protection Act. We are an independent company authorised by Smeg South Africa: for a SMEG still under warranty, we log the claim with SMEG for you and manage the repair. We also do appliance cleaning and service visits.
 
 > [!note] Check before you paste
 > The R 700 fee and the "3 months" wording come from the website. If the fee changes, update every listing on the same day.

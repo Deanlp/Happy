@@ -8,6 +8,17 @@
   // Lets `wrangler preview` (the dashboard's preview deploy command) create a preview for each branch.
   "previews": {},
   "compatibility_date": "2025-11-01",
+  // Form leads go to Bigin through worker/lead.ts (POST /api/lead). Every other URL is a static file.
+  "main": "./worker/index.ts",
+  // Bigin settings (not secret). The Zoho credentials are Worker secrets: see README, "Form leads into Bigin".
+  "vars": {
+    "ZOHO_ACCOUNTS_URL": "https://accounts.zoho.com",
+    "BIGIN_PIPELINE_ID": "5699932000000091023",
+    "BIGIN_PIPELINE_NAME": "Job Pipeline",
+    "BIGIN_SUB_PIPELINE": "Sales Pipeline Standard",
+    "BIGIN_STAGE": "Ready for scheduling",
+    "BIGIN_TAG": "Website",
+  },
   // Custom domain (#40). Leave commented until cut-over day: the first deploy with these lines live takes
   // happyappliances.co.za away from the WordPress site immediately. Steps are in README.md under "Going live".
   // "routes": [
@@ -22,5 +33,7 @@
     "not_found_handling": "404-page",
     // Every page lives at a URL ending in "/" (astro.config.mjs trailingSlash "always"); /faq redirects to /faq/.
     "html_handling": "force-trailing-slash",
+    // Only the form endpoint runs the Worker script; pages never do.
+    "run_worker_first": ["/api/*"],
   },
 }

@@ -1,7 +1,9 @@
 ---
 /**
  * The kit's booking-form recipe. system.js checks the fields on submit; when they pass, the script
- * below opens WhatsApp with the details filled in. Without scripts the form falls back to email.
+ * below sends the request into Bigin through the site's own /api/lead (worker/lead.ts), or opens
+ * WhatsApp with the details filled in when Bigin isn't set up or can't be reached. Without scripts
+ * the form falls back to email.
  */
 import { business, whatsappNumber } from "../../lib/business";
 import { CONSENT_VERSION, marketingConsent, privacyConsent } from "../../lib/consent";
@@ -44,7 +46,9 @@ const label = topic === "appliance" ? "Appliance" : "Service";
   method="post"
   enctype="text/plain"
   data-endpoint=""
+  data-lead-endpoint="/api/lead"
   data-wa={whatsappNumber()}
+  data-topic={topic}
   data-intro={intro}
   novalidate
 >
@@ -106,6 +110,10 @@ const label = topic === "appliance" ? "Appliance" : "Service";
   <div class="field field--full">
     <label for={id("note")}>{noteLabel}</label>
     <textarea id={id("note")} name="note" rows="3"></textarea>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for={id("website")}>Leave this empty</label>
+    <input id={id("website")} name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
   <input type="hidden" name="source" value={source} />
   <input type="hidden" name="consent_version" value={CONSENT_VERSION} />
@@ -173,26 +181,78 @@ const label = topic === "appliance" ? "Appliance" : "Service";
     const first = a.split(" ")[0];
     const match = [a, first];
     const fault = q.get("fault");
+    // ?note= comes from the fault finder (HH-028) and already names the appliance and fault.
+    const note = (q.get("note") ?? "").slice(0, 300);
     document.querySelectorAll("form.form[data-wa]").forEach((form) =>
       prefill(form, {
         match,
         suburb: q.get("suburb") ?? "",
-        note: fault ? `My ${a} ${fault}.` : "",
+        note: note ? `My ${note}` : fault ? `My ${a} ${fault}.` : "",
       }),
     );
+  }
+  // Lets a booking say where it came from (e.g. ?source=fault-finder), so the office can count them.
+  const src = q.get("source");
+  if (src && /^[a-z0-9-]{1,40}$/.test(src)) {
+    document.querySelectorAll("form.form[data-wa]").forEach((form) => {
+      if (form.elements.source) form.elements.source.value = src;
+    });
   }
   window.addEventListener("booking:prefill", (e) => {
     document.querySelectorAll("form.form[data-wa]").forEach((form) => prefill(form, e.detail));
   });
 
-  // system.js shows the errors; this only sends a form whose fields all pass.
+  // system.js shows the errors; this only sends a form whose fields all pass. (data-endpoint stays
+  // empty so system.js doesn't send it a second time.)
+  // Bigin first: on the first touch of a form, ask /api/lead whether Bigin is set up. If it isn't, or
+  // that check hasn't answered, the form opens WhatsApp straight away as before.
+  const ready = new Map();
+  const checkReady = (url) => {
+    if (!ready.has(url)) {
+      ready.set(url, false);
+      fetch(url, { headers: { Accept: "application/json" } })
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((j) => ready.set(url, j.ready === true))
+        .catch(() => {});
+    }
+  };
+  const say = (form, text, link) => {
+    const status = form.querySelector("[data-form-status]");
+    if (!status) return;
+    status.textContent = text;
+    if (link) {
+      const a = document.createElement("a");
+      a.className = "link-inline";
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Send it on WhatsApp instead";
+      status.append(" ", a, ".");
+    }
+  };
+  const sent = (form, via) =>
+    // Analytics (only counted if the visitor accepted analytics cookies): see CookieConsent.astro.
+    window.dispatchEvent(
+      new CustomEvent("lead:sent", {
+        detail: { form: form.dataset.topic ?? "booking", via, source: form.elements.source?.value },
+      }),
+    );
   document.querySelectorAll("form.form[data-wa]").forEach((form) => {
-    form.addEventListener("submit", (e) => {
+    const endpoint = form.dataset.leadEndpoint;
+    if (endpoint)
+      form.addEventListener("focusin", () => checkReady(endpoint), { once: true, passive: true });
+    form.addEventListener("submit", async (e) => {
       if (!form.checkValidity()) return;
       e.preventDefault();
       const lines = [form.dataset.intro];
       for (const el of form.elements) {
-        if (!el.name || el.type === "checkbox" || el.type === "hidden" || !el.value.trim())
+        if (
+          !el.name ||
+          el.name === "website" ||
+          el.type === "checkbox" ||
+          el.type === "hidden" ||
+          !el.value.trim()
+        )
           continue;
         const name = form.querySelector(`label[for="${el.id}"]`)?.textContent ?? el.name;
         lines.push(`${name}: ${el.value.trim()}`);
@@ -210,16 +270,72 @@ const label = topic === "appliance" ? "Appliance" : "Service";
         `Reminders and offers: ${channels.length ? `yes, by ${channels.join(", ")} (wording ${version}, ${at})` : "no"}`,
       );
       if (source) lines.push(`Source: ${source}`);
-      window.open(
-        `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`,
-        "_blank",
-        "noopener",
-      );
+      const wa = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+      if (!endpoint || !ready.get(endpoint)) {
+        sent(form, "whatsapp");
+        window.open(wa, "_blank", "noopener");
+        return;
+      }
+      const topic = form.dataset.topic ?? "appliance";
+      const button = form.querySelector('[type="submit"]');
+      if (button) {
+        button.disabled = true;
+        button.setAttribute("aria-busy", "true");
+      }
+      const wait = setTimeout(() => say(form, "Sending"), 300);
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: form.elements.name?.value ?? "",
+            phone: form.elements.phone?.value ?? "",
+            suburb: form.elements.suburb?.value ?? "",
+            topic,
+            choice: form.elements[topic]?.value ?? "",
+            note: form.elements.note?.value ?? "",
+            website: form.elements.website?.value ?? "",
+            source,
+            page: location.pathname,
+            consent_version: version,
+            consent_at: at,
+            privacy_consent: form.querySelector('[data-consent="privacy"]')?.checked === true,
+            marketing: channels,
+          }),
+        });
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || j.ok !== true) throw new Error(String(res.status));
+        clearTimeout(wait);
+        const who = form.elements.name?.value.trim().split(/\s+/)[0] ?? "";
+        form.reset();
+        say(
+          form,
+          `Thanks${who ? `, ${who}` : ""}. We have your request and will contact you in working hours to confirm a time.`,
+        );
+        sent(form, "bigin");
+      } catch {
+        clearTimeout(wait);
+        say(form, "That didn't go through. Your details are still here.", wa);
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.removeAttribute("aria-busy");
+        }
+      }
     });
   });
 </script>
 
 <style>
+  /* Spam trap: off-screen and skipped by keyboards and screen readers; only bots fill it in. */
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   .field--check {
     font-weight: 400;
   }

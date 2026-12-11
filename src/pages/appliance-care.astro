@@ -6,11 +6,12 @@ import { pageTitle } from "../lib/seo";
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import TImg from "../components/taste/TImg.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
-import { business, callOutFeeText, whatsappHref, zar } from "../lib/business";
+import { business, whatsappHref, zar } from "../lib/business";
 
 const ACTION = "Book a service";
-const fee = callOutFeeText();
 const care = business.carePricing;
+// Owner, 11 Dec 2026: no call-out fee on cleaning and service visits (business.json carePricing).
+const careFee = care.callOutFeeZar > 0 ? zar(care.callOutFeeZar) : "None";
 
 const services = [
   {
@@ -165,12 +166,10 @@ const description = `Oven deep cleans, dishwasher, washing machine and tumble dr
             <dt>Oven deep clean</dt>
             <dd>from {zar(care.services.oven.fromZar)}</dd>
           </div>
-          {fee && (
-            <div>
-              <dt>Call-out</dt>
-              <dd>{fee}</dd>
-            </div>
-          )}
+          <div>
+            <dt>Call-out</dt>
+            <dd>{careFee}</dd>
+          </div>
           <div>
             <dt>WhatsApp</dt>
             <dd>
@@ -278,12 +277,10 @@ const description = `Oven deep cleans, dishwasher, washing machine and tumble dr
               <span class="rows__name">{n}</span>
             </li>
           ))}
-          {fee && (
-            <li>
-              <span class="rows__name">Call-out fee</span>
-              <span class="rows__value">{fee}</span>
-            </li>
-          )}
+          <li>
+            <span class="rows__name">Call-out fee</span>
+            <span class="rows__value">{careFee}</span>
+          </li>
         </ul>
       </div>
       <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .9">
@@ -396,6 +393,7 @@ const description = `Oven deep cleans, dishwasher, washing machine and tumble dr
           topic="service"
           options={[...services.map((s) => s.title), "Several appliances"]}
           intro="Hi, I'd like to book an appliance care service."
+          noteLabel="Brand, and anything we should know"
         />
       </div>
     </div>

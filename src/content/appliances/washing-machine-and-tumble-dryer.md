@@ -1,9 +1,9 @@
 ---
 title: "Washing machine and tumble dryer repairs in Cape Town"
-description: "Washing machine and tumble dryer repairs in your home across the Southern Suburbs. We quote before any repair work starts."
+description: "Washing machine and tumble dryer repairs in your home across Cape Town. We quote before any repair work starts."
 applianceName: "Washing machine and tumble dryer"
 pluralName: "washing machines and tumble dryers"
-summary: "We repair washing machines, washer-dryers and tumble dryers in homes across the Southern Suburbs. We diagnose the fault at your home and quote before any repair work starts."
+summary: "We repair washing machines, washer-dryers and tumble dryers in homes across Cape Town. We diagnose the fault at your home and quote before any repair work starts."
 commonFaults:
   - "Washing machine won't drain or spin"
   - "Leaking during a wash"

@@ -6,7 +6,7 @@
  */
 import { business } from "./business";
 
-export const CONSENT_VERSION = "2026-12-07";
+export const CONSENT_VERSION = "2026-12-11";
 
 /** Required: lets us use the details to answer this request. */
 export const privacyConsent = {
@@ -21,5 +21,5 @@ export const marketingConsent = {
   legend: "Service reminders and offers (optional)",
   text: `Yes, ${business.legalName} may send me appliance service reminders, maintenance tips and offers on its own repair, cleaning and service visits by:`,
   channels: ["WhatsApp", "SMS", "Email", "Phone"],
-  optOut: "I can opt out at any time by replying STOP.",
+  optOut: `I can opt out at any time by replying STOP to a message, or by emailing ${business.email}.`,
 };

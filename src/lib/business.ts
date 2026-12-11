@@ -60,6 +60,8 @@ export interface CareServicePrice {
 }
 
 export interface CarePricing {
+  /** Call-out fee for a cleaning or service visit, in rand; 0 means none (owner, 11 Dec 2026). */
+  callOutFeeZar: number;
   services: Record<"oven" | "dishwasher" | "washer" | "dryer", CareServicePrice>;
   notes: string[];
 }

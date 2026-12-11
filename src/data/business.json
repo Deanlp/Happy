@@ -35,7 +35,8 @@
     "deductedFromRepair": false
   },
   "carePricing": {
-    "$comment": "Appliance Care prices from the owner (Dec 2026). Starting prices in rand; shown as \"From R …\".",
+    "$comment": "Appliance Care prices from the owner (Dec 2026). Starting prices in rand; shown as \"From R …\". Owner, 11 Dec 2026: cleaning and service visits have no call-out fee.",
+    "callOutFeeZar": 0,
     "services": {
       "oven": {
         "fromZar": 1690,
@@ -60,7 +61,7 @@
     },
     "notes": [
       "Parts are excluded from the prices above (e.g. door seals, hoses, pumps) and will be quoted on-site before fitting.",
-      "Surcharges may apply for excessive grime (R 100 to R 200), hard-to-access areas (including certain Hout Bay properties or difficult access), long tumble dryer vent runs, or after-hours callouts.",
+      "Surcharges may apply for excessive grime (R 100 to R 200), hard-to-access areas, long tumble dryer vent runs, or after-hours callouts.",
       "Prices shown are starting prices and may vary depending on the condition, brand, model or accessibility of your appliance."
     ]
   },

@@ -60,6 +60,16 @@
       "enabled": false
     },
     {
+      "label": "Fault finder",
+      "href": "/fault-finder/",
+      "enabled": true
+    },
+    {
+      "label": "Fault codes",
+      "href": "/fault-codes/",
+      "enabled": true
+    },
+    {
       "label": "Guarantee",
       "href": "/guarantee/",
       "enabled": true

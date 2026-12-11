@@ -1,0 +1,460 @@
+{
+  "$comment": "Troubleshooter content for /fault-finder/ (HH-028). General advice written for this site, never copied from a manual. Every check must be safe for a homeowner: no opening panels, no wiring, no gas work, no bypassing safety devices. A symptom with \"gas\": true skips the checks and tells the visitor to switch off the gas and call a professional. \"booking\" must match an appliance option on /book/. \"page\" links a symptom to a fault code library page for that brand (brand/appliance/slug). Owner to review all wording before go-live (see docs/fault-finder.md).",
+  "appliances": [
+    {
+      "id": "oven",
+      "name": "Oven",
+      "booking": "Oven and stove",
+      "symptoms": [
+        {
+          "id": "not-heating",
+          "label": "Doesn't heat up",
+          "checks": [
+            "Check your distribution board for a tripped switch.",
+            "Make sure the clock is set. Many electronic ovens won't heat until the time is set after a power cut.",
+            "Make sure you've chosen both a cooking function and a temperature.",
+            "Check that a timer or delayed start isn't set."
+          ],
+          "cause": "Often a heating element, the thermostat or a control fault.",
+          "fix": "part",
+          "pages": { "smeg": "oven/not-heating" }
+        },
+        {
+          "id": "temperature-wrong",
+          "label": "Burns food or cooks unevenly",
+          "checks": [
+            "Check that the door closes fully and the seal isn't torn or flattened.",
+            "Make sure you're using the right function and shelf for the recipe.",
+            "Don't line the oven floor or shelves with foil."
+          ],
+          "cause": "Often a thermostat or temperature sensor, a failed element or a worn door seal.",
+          "fix": "part",
+          "pages": { "smeg": "oven/temperature-wrong" }
+        },
+        {
+          "id": "fan",
+          "label": "Fan not turning, or noisy",
+          "checks": [
+            "Make sure you've chosen a function that uses the fan.",
+            "With the oven off at the wall and cold, check that nothing has fallen behind the back grille. Don't remove the back panel."
+          ],
+          "cause": "Usually the fan motor or the element around it.",
+          "fix": "part",
+          "pages": { "smeg": "oven/fan-not-working" }
+        },
+        {
+          "id": "trips",
+          "label": "Trips the power",
+          "checks": [
+            "Switch the oven off at its isolator switch or at the distribution board.",
+            "Don't keep resetting the trip switch to try again.",
+            "Note when it trips: straight away, when it heats, or with the grill or fan on."
+          ],
+          "cause": "Often a heating element that has failed. It can also be wiring.",
+          "fix": "part",
+          "pages": { "smeg": "oven/trips-the-power" }
+        },
+        {
+          "id": "light",
+          "label": "Light not working",
+          "checks": [
+            "Check whether the light comes on with the door open or on other functions.",
+            "If you change the bulb yourself, follow your manual. Switch off at the wall and let the oven cool completely first."
+          ],
+          "cause": "Usually a blown bulb. If not, a lamp holder or wiring fault.",
+          "fix": "part",
+          "pages": { "smeg": "oven/light-not-working" }
+        },
+        {
+          "id": "door",
+          "label": "Door seal damaged or door won't close",
+          "checks": [
+            "With the oven cold, look at the door seal for tears, gaps or flat spots.",
+            "Check that nothing stops the door from closing."
+          ],
+          "cause": "A worn door seal or worn door hinges.",
+          "fix": "part",
+          "pages": { "smeg": "oven/door-seal" }
+        },
+        {
+          "id": "gas-smell",
+          "label": "I smell gas (gas oven)",
+          "gas": true
+        }
+      ]
+    },
+    {
+      "id": "hob",
+      "name": "Hob or stove top",
+      "booking": "Oven and stove",
+      "symptoms": [
+        {
+          "id": "gas-smell",
+          "label": "I smell gas",
+          "gas": true
+        },
+        {
+          "id": "burner-wont-light",
+          "label": "Gas burner won't light or goes out",
+          "gas": true
+        },
+        {
+          "id": "plate-not-heating",
+          "label": "Electric plate or zone doesn't heat",
+          "checks": [
+            "Check your distribution board for a tripped switch.",
+            "Check that the child lock or control lock isn't on.",
+            "On an induction hob, use a pan with a magnetic base. A fridge magnet should stick to it."
+          ],
+          "cause": "Often a failed plate or element, a switch, or a control board fault.",
+          "fix": "part"
+        },
+        {
+          "id": "hob-error",
+          "label": "The display shows a code or flashes",
+          "checks": [
+            "Wipe the glass dry. Spills on the controls can stop a touch hob from working.",
+            "Switch the hob off at its isolator switch for a minute, then on again."
+          ],
+          "cause": "A control or sensor fault. Tell us the code when you book.",
+          "fix": "either"
+        },
+        {
+          "id": "cracked-glass",
+          "label": "Glass top cracked",
+          "checks": [
+            "Stop using the hob and switch it off at its isolator switch or at the distribution board.",
+            "Don't clean or press on the cracked area."
+          ],
+          "cause": "The glass top needs replacing.",
+          "fix": "part"
+        }
+      ]
+    },
+    {
+      "id": "extractor",
+      "name": "Extractor or cooker hood",
+      "booking": "Something else",
+      "symptoms": [
+        {
+          "id": "weak",
+          "label": "Doesn't pull smoke or steam well",
+          "checks": [
+            "Clean or replace the grease filters, as your manual shows.",
+            "If it's a recirculating hood, check when the charcoal filter was last replaced.",
+            "Try a higher fan speed."
+          ],
+          "cause": "Usually clogged filters. If not, the fan motor or a blocked duct.",
+          "fix": "either"
+        },
+        {
+          "id": "not-working",
+          "label": "Fan or lights don't work",
+          "checks": [
+            "Check your distribution board for a tripped switch.",
+            "Check whether the lights work when the fan doesn't, or the other way round."
+          ],
+          "cause": "Often a switch, the motor or a control board fault.",
+          "fix": "part"
+        },
+        {
+          "id": "noisy",
+          "label": "Noisy or rattling",
+          "checks": [
+            "With the hood switched off, check that the grease filters are clipped in properly."
+          ],
+          "cause": "Often a worn fan motor or something loose in the fan.",
+          "fix": "either"
+        }
+      ]
+    },
+    {
+      "id": "dishwasher",
+      "name": "Dishwasher",
+      "booking": "Dishwasher",
+      "codes": true,
+      "symptoms": [
+        {
+          "id": "not-draining",
+          "label": "Water left in the bottom",
+          "checks": [
+            "Clean the filter at the bottom of the tub, as your manual shows.",
+            "Check that the drain hose behind the machine isn't kinked or squashed.",
+            "If the hose drains into your sink pipe, check that the sink drains freely."
+          ],
+          "cause": "Often a blocked filter. If that's clear, the drain pump may be blocked or faulty.",
+          "fix": "either",
+          "pages": { "smeg": "dishwasher/not-draining" }
+        },
+        {
+          "id": "not-cleaning",
+          "label": "Dishes not clean",
+          "checks": [
+            "Clean the filter at the bottom of the tub.",
+            "Check that the spray arms turn freely and nothing blocks them.",
+            "Don't overload the baskets.",
+            "Check that the rinse aid and salt containers are filled, if your model has them."
+          ],
+          "cause": "Often a blocked filter or spray arm. If the water isn't heating, the heating element may be faulty.",
+          "fix": "either",
+          "pages": { "smeg": "dishwasher/not-cleaning" }
+        },
+        {
+          "id": "wont-start",
+          "label": "Won't start",
+          "checks": [
+            "Check that the plug is in and the socket works.",
+            "Check your distribution board for a tripped switch.",
+            "Close the door firmly until it clicks.",
+            "Check that a delayed start isn't set and the child lock is off."
+          ],
+          "cause": "Often the door switch or the control board when the power is fine.",
+          "fix": "either",
+          "pages": { "smeg": "dishwasher/wont-start" }
+        },
+        {
+          "id": "leaking",
+          "label": "Leaking water",
+          "checks": [
+            "Close the tap that feeds the dishwasher and wipe up the water.",
+            "Check that you used dishwasher detergent only. Washing-up liquid makes too much foam.",
+            "Don't tip or tilt the machine."
+          ],
+          "cause": "Often a door seal, a hose or the pump.",
+          "fix": "either"
+        }
+      ]
+    },
+    {
+      "id": "washing-machine",
+      "name": "Washing machine",
+      "booking": "Washing machine and tumble dryer",
+      "codes": true,
+      "symptoms": [
+        {
+          "id": "not-draining",
+          "label": "Water left in the drum",
+          "checks": [
+            "If you've just run a hot wash, let the water cool first.",
+            "Clean the pump filter, as your manual shows. Have a tray and towels ready.",
+            "Check that the drain hose isn't kinked or squashed.",
+            "Start a rinse and spin programme to test it."
+          ],
+          "cause": "Often a blocked pump filter or drain hose. If those are clear, the drain pump may be faulty.",
+          "fix": "either",
+          "pages": { "smeg": "washing-machine/not-draining" }
+        },
+        {
+          "id": "not-spinning",
+          "label": "Won't spin",
+          "checks": [
+            "Spread the washing out evenly once the water has drained.",
+            "Don't wash one heavy item on its own. Add a few towels to balance it.",
+            "Check that the programme has a spin and the speed isn't set to low or none."
+          ],
+          "cause": "Usually an uneven load. If not, a drain problem, the motor or a drive belt.",
+          "fix": "either",
+          "pages": { "smeg": "washing-machine/not-spinning" }
+        },
+        {
+          "id": "wont-start",
+          "label": "Won't start",
+          "checks": [
+            "Check that the plug is in and the socket works.",
+            "Check your distribution board for a tripped switch.",
+            "Close the door firmly until it clicks.",
+            "Make sure the programme dial isn't on off, and press Start."
+          ],
+          "cause": "Often the door lock or the control board when the power is fine.",
+          "fix": "either",
+          "pages": { "smeg": "washing-machine/wont-start" }
+        },
+        {
+          "id": "leaking",
+          "label": "Leaking water",
+          "checks": [
+            "Close the tap that feeds the machine and wipe up the water.",
+            "Check that the pump filter cap is screwed in tightly.",
+            "Check the door seal for clothing caught in it, or tears."
+          ],
+          "cause": "Often a door seal, a hose or the pump.",
+          "fix": "either"
+        },
+        {
+          "id": "shaking",
+          "label": "Shakes, bangs or moves",
+          "checks": [
+            "Spread the load evenly and don't overload the drum.",
+            "Check that the machine stands level and all its feet touch the floor.",
+            "If the machine is new, check that the transport bolts at the back were removed."
+          ],
+          "cause": "Usually an uneven load or a machine that isn't level. If not, worn shock absorbers or drum bearings.",
+          "fix": "either"
+        }
+      ]
+    },
+    {
+      "id": "tumble-dryer",
+      "name": "Tumble dryer",
+      "booking": "Washing machine and tumble dryer",
+      "symptoms": [
+        {
+          "id": "not-drying",
+          "label": "Takes too long or doesn't dry",
+          "checks": [
+            "Empty and clean the lint filter, and check it before every load.",
+            "On a condenser dryer, empty the water tank and clean the condenser as your manual shows.",
+            "On a vented dryer, check that the vent hose isn't kinked, crushed or blocked.",
+            "Don't overload the drum."
+          ],
+          "cause": "Usually a blocked filter, condenser or vent. If not, the heater or a temperature sensor.",
+          "fix": "either"
+        },
+        {
+          "id": "not-turning",
+          "label": "Drum doesn't turn",
+          "checks": [
+            "Check that the door is properly shut.",
+            "Check your distribution board for a tripped switch."
+          ],
+          "cause": "Often a broken drive belt, the door switch or the motor.",
+          "fix": "part"
+        },
+        {
+          "id": "burning-smell",
+          "label": "Burning smell or very hot",
+          "checks": [
+            "Stop the dryer and switch it off at the wall.",
+            "Once it's cool, clean the lint filter and check for lint around the door.",
+            "Don't use it again until it has been checked."
+          ],
+          "cause": "Often lint build-up or a blocked vent. This is a fire risk, so book a technician.",
+          "fix": "repair"
+        }
+      ]
+    },
+    {
+      "id": "fridge",
+      "name": "Fridge or freezer",
+      "booking": "Fridge and freezer",
+      "symptoms": [
+        {
+          "id": "not-cold",
+          "label": "Not cold enough",
+          "checks": [
+            "Check that the temperature setting hasn't been changed.",
+            "Check that the door closes fully and the seal isn't torn.",
+            "Leave space around the back and sides so it can breathe, and don't block the vents inside.",
+            "Give it 24 hours after a power cut or a big shop to cool down."
+          ],
+          "cause": "Often a fan, the thermostat or a defrost fault. If it's warm all over, it may be the compressor or a gas leak.",
+          "fix": "either"
+        },
+        {
+          "id": "ice",
+          "label": "Ice building up",
+          "checks": [
+            "Check that the door closes fully and the seal isn't torn.",
+            "Don't put hot food straight in.",
+            "Don't chip ice off with a knife or sharp tool."
+          ],
+          "cause": "Often a worn door seal or a defrost fault.",
+          "fix": "either"
+        },
+        {
+          "id": "water",
+          "label": "Water inside or on the floor",
+          "checks": [
+            "Check whether the drain hole at the back of the fridge is blocked with food, and clear it gently with warm water.",
+            "If it has a water dispenser, check for water near the supply hose."
+          ],
+          "cause": "Often a blocked defrost drain or a leaking water supply.",
+          "fix": "either"
+        },
+        {
+          "id": "noisy",
+          "label": "Noisy",
+          "checks": [
+            "Check that the fridge stands level and isn't touching the wall or cupboards.",
+            "Check that nothing on top or behind it is rattling."
+          ],
+          "cause": "Often a fan, or the compressor working too hard.",
+          "fix": "either"
+        }
+      ]
+    },
+    {
+      "id": "microwave",
+      "name": "Microwave",
+      "booking": "Microwave",
+      "symptoms": [
+        {
+          "id": "sparking",
+          "label": "Sparking or arcing",
+          "checks": [
+            "Stop it straight away and switch it off at the wall.",
+            "Check that no metal, foil or gold-rimmed dishes were inside.",
+            "Don't use it again until it has been checked."
+          ],
+          "cause": "Often a damaged cover inside the cavity or a fault that needs a technician. Never open the casing: parts inside hold a dangerous charge even when unplugged.",
+          "fix": "repair"
+        },
+        {
+          "id": "not-heating",
+          "label": "Runs but doesn't heat",
+          "checks": [
+            "Check that the power level isn't set very low and a defrost setting isn't on.",
+            "Never open the casing. Parts inside hold a dangerous charge even when unplugged."
+          ],
+          "cause": "Usually a part inside that only a technician should test.",
+          "fix": "part"
+        },
+        {
+          "id": "plate",
+          "label": "Plate doesn't turn",
+          "checks": [
+            "With the microwave off, check that the glass plate sits properly on its roller ring.",
+            "Clean the floor of the cavity and the roller ring."
+          ],
+          "cause": "Often a turntable motor or a worn roller ring.",
+          "fix": "part"
+        }
+      ]
+    },
+    {
+      "id": "coffee-machine",
+      "name": "Coffee machine",
+      "booking": "Something else",
+      "symptoms": [
+        {
+          "id": "no-coffee",
+          "label": "No coffee or very slow",
+          "checks": [
+            "Check that the water tank is full and seated properly.",
+            "Descale the machine, as your manual shows.",
+            "Use a coarser grind if the coffee comes through very slowly."
+          ],
+          "cause": "Often scale, a blocked part or the pump.",
+          "fix": "either"
+        },
+        {
+          "id": "leaking",
+          "label": "Leaking",
+          "checks": [
+            "Check that the water tank and drip tray are seated properly.",
+            "Empty the drip tray and grounds container."
+          ],
+          "cause": "Often a seal or a cracked part.",
+          "fix": "part"
+        },
+        {
+          "id": "not-hot",
+          "label": "Coffee not hot",
+          "checks": ["Descale the machine, as your manual shows.", "Warm the cup first."],
+          "cause": "Often scale or the heating part.",
+          "fix": "either"
+        }
+      ]
+    }
+  ]
+}

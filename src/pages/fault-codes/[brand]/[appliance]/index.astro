@@ -1,0 +1,121 @@
+---
+/** One brand and appliance (HH-028), e.g. /fault-codes/smeg/dishwasher/. */
+import TasteLayout from "../../../../components/taste/TasteLayout.astro";
+import PageHead from "../../../../components/taste/PageHead.astro";
+import FaultSafety from "../../../../components/faults/FaultSafety.astro";
+import FaultDisclaimer from "../../../../components/faults/FaultDisclaimer.astro";
+import FaultBook from "../../../../components/faults/FaultBook.astro";
+import { business } from "../../../../lib/business";
+import { pageTitle } from "../../../../lib/seo";
+import {
+  applianceInfo,
+  brandName,
+  brandPath,
+  faultPath,
+  publishedFaults,
+} from "../../../../lib/faults";
+
+export function getStaticPaths() {
+  const keys = new Set(publishedFaults().map((f) => `${f.brand}/${f.appliance}`));
+  return [...keys].map((k) => {
+    const [brand, appliance] = k.split("/");
+    return { params: { brand, appliance } };
+  });
+}
+
+const { brand, appliance } = Astro.params as { brand: string; appliance: string };
+const name = brandName(brand);
+const info = applianceInfo(appliance);
+const faults = publishedFaults().filter((f) => f.brand === brand && f.appliance === appliance);
+const codes = faults.filter((f) => f.code);
+const symptoms = faults.filter((f) => !f.code);
+const Title = `${name} ${info.name} fault codes`;
+---
+
+<TasteLayout
+  title={pageTitle(codes.length ? Title : `${name} ${info.name} faults`)}
+  description={`${codes.length ? `Every ${name} ${info.name} error code we cover` : `Common ${name} ${info.name} faults`}, in plain words, with safe checks and when to book a technician in ${business.address.city}.`}
+  action="Book a technician"
+  actionHref="#book"
+  moments={[]}
+  flow
+>
+  <PageHead
+    crumbs={[
+      { label: "Fault codes", href: "/fault-codes/" },
+      { label: name, href: brandPath(brand) },
+      { label: info.name[0].toUpperCase() + info.name.slice(1) },
+    ]}
+    label="Fault codes"
+    title={codes.length ? Title : `${name} ${info.name} faults`}
+  >
+    <Fragment slot="lead">
+      {codes.length
+        ? `Look up the code on your ${info.name}'s display, or choose what it's doing.`
+        : `Choose what your ${info.name} is doing.`}
+    </Fragment>
+  </PageHead>
+
+  <section class="section ground-surface" aria-labelledby="list-h">
+    <div class="wrap grid grid--top">
+      <div class="span-7 stack-6">
+        <FaultSafety />
+        {codes.length > 0 && (
+          <>
+            <h2 id="list-h">Error codes</h2>
+            <ul class="rows">
+              {codes.map((f) => (
+                <li>
+                  <a class="rows__name ff-link" href={faultPath(f)}>
+                    {f.code}: {f.headline}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {symptoms.length > 0 && (
+          <>
+            <h2 id={codes.length ? "sym-h" : "list-h"}>Common faults</h2>
+            <ul class="rows">
+              {symptoms.map((f) => (
+                <li>
+                  <a class="rows__name ff-link" href={faultPath(f)}>
+                    {f.headline[0].toUpperCase() + f.headline.slice(1)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="book-h">
+    <div class="wrap stack-6">
+      <h2 id="book-h">Code not listed?</h2>
+      <p>Tell us the code and what the {info.name} is doing when you book.</p>
+      <FaultBook
+        booking={info.booking}
+        brand={name}
+        fault="a code or fault not listed on the site"
+        where="appliance-index"
+      />
+      <FaultDisclaimer />
+    </div>
+  </section>
+</TasteLayout>
+
+<style>
+  .ff-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong, currentColor);
+    text-underline-offset: 3px;
+  }
+  .ff-link:hover {
+    color: var(--action);
+    text-decoration-color: currentColor;
+  }
+</style>

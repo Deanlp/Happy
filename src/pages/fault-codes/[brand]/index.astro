@@ -1,0 +1,76 @@
+---
+/** One brand's fault codes (HH-028), e.g. /fault-codes/smeg/. */
+import TasteLayout from "../../../components/taste/TasteLayout.astro";
+import PageHead from "../../../components/taste/PageHead.astro";
+import FaultDisclaimer from "../../../components/faults/FaultDisclaimer.astro";
+import { business } from "../../../lib/business";
+import { pageTitle } from "../../../lib/seo";
+import {
+  appliancePath,
+  applianceInfo,
+  brandName,
+  faultPath,
+  publishedFaults,
+} from "../../../lib/faults";
+
+export function getStaticPaths() {
+  return [...new Set(publishedFaults().map((f) => f.brand))].map((brand) => ({
+    params: { brand },
+  }));
+}
+
+const { brand } = Astro.params as { brand: string };
+const name = brandName(brand);
+const faults = publishedFaults().filter((f) => f.brand === brand);
+const appliances = [...new Set(faults.map((f) => f.appliance))];
+---
+
+<TasteLayout
+  title={pageTitle(`${name} error codes and faults`)}
+  description={`${name} dishwasher, washing machine and oven fault codes in plain words, with safe checks and when to book a technician in ${business.address.city}.`}
+  action="Find my fault"
+  actionHref="/fault-finder/"
+  moments={[]}
+  flow
+>
+  <PageHead
+    crumbs={[{ label: "Fault codes", href: "/fault-codes/" }, { label: name }]}
+    label="Fault codes"
+    title={`${name} error codes and faults`}
+  >
+    <Fragment slot="lead">
+      Find your appliance, then the code on its display or what it's doing.
+    </Fragment>
+  </PageHead>
+
+  {appliances.map((a, i) => {
+    const info = applianceInfo(a);
+    const items = faults.filter((f) => f.appliance === a);
+    return (
+      <section class:list={["section", i % 2 === 0 && "ground-surface"]} aria-labelledby={`${a}-h`}>
+        <div class="wrap stack-6">
+          <h2 id={`${a}-h`}>
+            <a href={appliancePath(brand, a)}>
+              {name} {info.plural}
+            </a>
+          </h2>
+          <ul class="pills">
+            {items.map((f) => (
+              <li>
+                <a class="pill" href={faultPath(f)}>
+                  {f.code ?? f.symptom}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="section" aria-label="Disclaimer">
+    <div class="wrap">
+      <FaultDisclaimer />
+    </div>
+  </section>
+</TasteLayout>
