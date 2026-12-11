@@ -1,0 +1,34 @@
+---
+/**
+ * The safety line every fault page and every troubleshooter result shows (HH-028): switch off at the
+ * wall first, and never open panels, touch wiring, work on gas or bypass a safety device.
+ */
+interface Props {
+  /** "box" for the coloured panel, "plain" for a line inside another panel. */
+  variant?: "box" | "plain";
+}
+const { variant = "box" } = Astro.props;
+---
+
+<div class:list={["ff-safety", variant === "box" && "ff-safety--box"]} role="note">
+  <p>
+    <strong>Safety first.</strong> Switch the appliance off at the wall before any check. Switch it
+    on again only to test it. Never open panels, touch wiring, work on gas or bypass a safety
+    device. If you smell gas, switch off the gas and call a professional.
+  </p>
+</div>
+
+<style>
+  .ff-safety {
+    max-width: 68ch;
+  }
+  .ff-safety--box {
+    padding: var(--s-4) var(--s-5);
+    border-radius: var(--r-md, 12px);
+    border: 1px solid color-mix(in oklab, #b45309 40%, transparent);
+    background: color-mix(in oklab, #b45309 8%, var(--bg));
+  }
+  .ff-safety strong {
+    font-weight: 600;
+  }
+</style>

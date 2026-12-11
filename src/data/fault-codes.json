@@ -1,0 +1,640 @@
+{
+  "$comment": "Fault code library (HH-028). One entry per page at /fault-codes/<brand>/<appliance>/<slug>/. Code meanings come only from SMEG documentation (AGENTS.md), listed in `sources` and cited by id. status: \"verified\" = the owner checked it; \"sourced\" = the meaning matches a SMEG manual; \"to-verify\" = not yet backed by a SMEG document or the owner. Production builds (SITE_ENV=production) leave \"to-verify\" entries out; previews show them with a warning and noindex. The safe checks, likely cause and repair-or-part guide are general advice written for this site, never copied from a manual. How to add a code: docs/fault-finder.md.",
+  "brands": {
+    "smeg": { "name": "SMEG" }
+  },
+  "appliances": {
+    "oven": {
+      "name": "oven",
+      "plural": "ovens",
+      "booking": "Oven and stove"
+    },
+    "dishwasher": {
+      "name": "dishwasher",
+      "plural": "dishwashers",
+      "booking": "Dishwasher"
+    },
+    "washing-machine": {
+      "name": "washing machine",
+      "plural": "washing machines",
+      "booking": "Washing machine and tumble dryer"
+    }
+  },
+  "sources": {
+    "smeg-dw-dwf614": {
+      "title": "SMEG DWF614 dishwasher instruction manual, Troubleshooting (p. 23)",
+      "url": "https://www.manualsdir.com/manuals/151481/smeg-dwf614wh-dwf614ss.html?page=23"
+    },
+    "smeg-dw-pl4325x": {
+      "title": "SMEG PL4325X dishwasher instruction manual, Troubleshooting (p. 36)",
+      "url": "https://www.manualslib.com/manual/2176518/Smeg-Pl4325x.html?page=36"
+    },
+    "smeg-dw-df352cw": {
+      "title": "SMEG DF352CW dishwasher instruction manual, Troubleshooting (p. 60)",
+      "url": "https://www.manualslib.com/manual/3151457/Smeg-Df352cw.html?page=60"
+    },
+    "smeg-dw-lvs655eg": {
+      "title": "SMEG LVS655EG dishwasher instruction manual, Troubleshooting (p. 34)",
+      "url": "https://www.manualsdir.com/manuals/153690/smeg-lvs655eg.html?page=34"
+    },
+    "smeg-wm-lbw712en": {
+      "title": "SMEG LBW712EN washing machine user manual, Automatic fault warnings (p. 75)",
+      "url": "https://www.manualslib.com/manual/3153094/Smeg-Lbw712en.html?page=75"
+    },
+    "smeg-wm-lbw108e": {
+      "title": "SMEG LBW108E washing machine user manual, ch. 11 Automatic fault warnings and troubleshooting",
+      "url": "https://www.notice-facile.com/en/manual/1524104/smeg+lbw108e-1"
+    },
+    "smeg-wm-swm107es": {
+      "title": "SMEG SWM107ES washing machine user manual, Failure codes (p. 30)",
+      "url": "https://www.manualslib.com/manual/344265/Smeg-Swm107es.html?page=30"
+    },
+    "smeg-wm-swm86": {
+      "title": "SMEG SWM86 washing machine user manual, Failure codes (p. 31)",
+      "url": "https://www.manualslib.com/manual/344278/Smeg-Swm86.html?page=31"
+    }
+  },
+  "faults": [
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e1",
+      "code": "E1",
+      "aka": ["E01", "E 01", "Er 01"],
+      "headline": "the anti-flood protection has tripped",
+      "meaning": "Your dishwasher has sensed water where it shouldn't be, usually in the base under the tub, and has stopped the programme to protect your floor. SMEG says this alarm needs a technician.",
+      "checks": [
+        "Close the tap that feeds the dishwasher.",
+        "Look for water on the floor in front of or under the machine, and wipe it up.",
+        "Check that you used dishwasher detergent only. Washing-up liquid makes foam that can spill into the base.",
+        "Don't tip or tilt the machine to drain it."
+      ],
+      "callWhen": "Book a technician if E1 shows at all. The leak has to be found before the dishwasher is used again.",
+      "likelyCause": "A leak inside the machine, often from a hose, a seal or the pump. It needs a technician to find it.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
+      "related": ["e2", "e9", "e6"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e2",
+      "code": "E2",
+      "aka": ["E02", "E 02", "Er 02"],
+      "headline": "the water level limit has tripped",
+      "meaning": "The dishwasher has taken in more water than it should and has stopped the programme. It's a safety cut-out that stops it overfilling.",
+      "checks": [
+        "Open and close the door, or switch the dishwasher off and on again. This clears the alarm.",
+        "Check that you used dishwasher detergent only. Foam can make the machine misread the water level.",
+        "Start a short programme with an empty machine and watch whether E2 comes back."
+      ],
+      "callWhen": "Book a technician if E2 comes back after one restart.",
+      "likelyCause": "Often a water inlet valve that doesn't close properly, or a faulty level sensor.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
+      "related": ["e1", "e9", "e7"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e3",
+      "code": "E3",
+      "aka": ["E03", "E 03", "Er 03"],
+      "headline": "the water isn't heating",
+      "meaning": "The dishwasher can't heat the water to the temperature the programme needs, so it has stopped. Dishes may come out cold, wet or not properly clean.",
+      "checks": [
+        "Switch the dishwasher off and on again, and start a normal programme.",
+        "Check that the plug's socket isn't loose or scorched. If it is, don't use it."
+      ],
+      "callWhen": "Book a technician if E3 comes back after one restart.",
+      "likelyCause": "Usually the heating element or the part that controls it.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
+      "related": ["e4", "e11"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e4",
+      "code": "E4",
+      "aka": ["E04", "E 04", "Er 04"],
+      "headline": "the temperature sensor is disconnected",
+      "meaning": "The dishwasher can't read the water temperature, so it stops the programme rather than heat blindly.",
+      "checks": ["Switch the dishwasher off and on again, and start a normal programme."],
+      "callWhen": "Book a technician if E4 comes back after one restart.",
+      "likelyCause": "A faulty temperature sensor or a loose connection to it.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
+      "related": ["e3", "e11"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e5",
+      "code": "E5",
+      "aka": ["E05", "E 05", "Er 05"],
+      "headline": "water isn't coming in",
+      "meaning": "The dishwasher can't take in water. It pauses the programme and carries on by itself once water flows again.",
+      "checks": [
+        "Make sure the tap that feeds the dishwasher is fully open.",
+        "Check that the water is on in the house: open a kitchen tap and see if the pressure is normal.",
+        "Check that the inlet hose behind or beside the machine isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the water is on, the tap is open and E5 still shows.",
+      "likelyCause": "Often a blocked or faulty water inlet valve. Low water pressure in the area can also cause it.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
+      "related": ["e9", "e7", "e6"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e6",
+      "code": "E6",
+      "aka": ["E06", "E 06", "Er 06"],
+      "headline": "water isn't draining",
+      "meaning": "The dishwasher can't pump the water out of the tub. It pauses the programme and carries on by itself once the water can drain.",
+      "checks": [
+        "Clean the filter at the bottom of the tub, as your manual shows. Remove food scraps, glass or labels.",
+        "Check that the drain hose behind the machine isn't kinked or squashed.",
+        "If the hose drains into your sink pipe, check that the sink itself drains freely."
+      ],
+      "callWhen": "Book a technician if the filter is clean, the sink drains and E6 still shows.",
+      "likelyCause": "Often a blocked filter or hose. If those are clear, the drain pump may be blocked or faulty.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
+      "related": ["not-draining", "e5", "e1"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e7",
+      "code": "E7",
+      "aka": ["E07", "E 07", "Er 07"],
+      "headline": "it can't measure how much water came in",
+      "meaning": "The dishwasher couldn't measure exactly how much water it took in. It shows E7 at the end of the cycle, and the cycle still finishes, so the machine isn't harmed.",
+      "checks": [
+        "Make sure the tap that feeds the dishwasher is fully open.",
+        "Run the next load as normal and see whether E7 shows again."
+      ],
+      "callWhen": "Book a technician if E7 shows after most loads.",
+      "likelyCause": "Often the flow meter that measures incoming water, or low water pressure.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
+      "related": ["e5", "e9", "e2"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e8",
+      "code": "E8",
+      "aka": ["E08", "E 08", "Er 08"],
+      "headline": "water isn't reaching the baskets properly",
+      "meaning": "There's a problem with the system that sends water to the upper and lower baskets, so the dishwasher has stopped the programme.",
+      "checks": [
+        "Check that nothing in the baskets stops the spray arms from turning, such as a tall pan or a long utensil.",
+        "Switch the dishwasher off and on again, and start a normal programme."
+      ],
+      "callWhen": "Book a technician if E8 comes back after one restart.",
+      "likelyCause": "Usually the part that switches water between the spray arms.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
+      "related": ["e11", "not-cleaning"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e9",
+      "code": "E9",
+      "aka": ["E09", "E 09", "Er 09"],
+      "headline": "a problem with the water intake",
+      "meaning": "SMEG uses E9 for a water intake fault. On some models it means the machine took in more water than the maximum. Either way, the dishwasher stops the programme.",
+      "checks": [
+        "Open and close the door, or switch the dishwasher off and on again.",
+        "Make sure the tap that feeds the dishwasher is fully open and the inlet hose isn't kinked."
+      ],
+      "callWhen": "Book a technician if E9 comes back after one restart.",
+      "likelyCause": "Often the water inlet valve or the flow meter.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-dw-df352cw", "smeg-dw-lvs655eg", "smeg-dw-pl4325x"],
+      "related": ["e5", "e2", "e7"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "e11",
+      "code": "E11",
+      "aka": ["E 11", "Er 11"],
+      "headline": "the wash pump isn't working",
+      "meaning": "The pump that sprays water over the dishes isn't running. SMEG says this alarm needs a technician.",
+      "checks": ["Switch the dishwasher off and on again once. If E11 comes back, leave it off."],
+      "callWhen": "Book a technician if E11 shows at all.",
+      "likelyCause": "Usually the wash pump motor, or something jamming it.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-dw-df352cw", "smeg-dw-pl4325x"],
+      "related": ["e8", "e3"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "e01",
+      "code": "E01",
+      "aka": ["E1", "E 01"],
+      "headline": "the door is open or not locking",
+      "meaning": "The machine thinks the door is open, so it won't start or carry on with the wash.",
+      "checks": [
+        "Close the door firmly until it clicks.",
+        "Check that no clothing is caught between the door and the rubber seal.",
+        "Switch the machine on and start the programme again."
+      ],
+      "callWhen": "Book a technician if the door is properly shut and E01 still shows.",
+      "likelyCause": "Often a worn door catch or a faulty door lock.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-wm-lbw712en", "smeg-wm-lbw108e"],
+      "related": ["wont-start", "e02"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "e02",
+      "code": "E02",
+      "aka": ["E2", "E 02"],
+      "headline": "the water pressure or water level is low",
+      "meaning": "Not enough water is coming into the machine. If it carries on, the machine stops by itself after a while.",
+      "checks": [
+        "Make sure the tap that feeds the machine is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the inlet hose behind the machine isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the water is on, the tap is open and E02 still shows.",
+      "likelyCause": "Low water pressure, or a blocked or faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["smeg-wm-lbw712en", "smeg-wm-swm107es"],
+      "related": ["e04", "e01"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "e03",
+      "code": "E03",
+      "aka": ["E3", "E 03"],
+      "headline": "water isn't pumping out",
+      "meaning": "The machine can't pump the water out. SMEG lists a clogged pump filter, a faulty pump or a faulty pump connection as the causes.",
+      "checks": [
+        "If you've just run a hot wash, let the water cool first.",
+        "Clean the pump filter, as your manual shows. Have a shallow tray and towels ready, because water will run out.",
+        "Check that the drain hose isn't kinked or squashed behind the machine.",
+        "Start a rinse and spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the filter is clean and E03 still shows.",
+      "likelyCause": "Usually a blocked pump filter. If that's clear, the drain pump may be faulty.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["smeg-wm-lbw712en", "smeg-wm-lbw108e", "smeg-wm-swm107es"],
+      "related": ["not-draining", "e04"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "e04",
+      "code": "E04",
+      "aka": ["E4", "E 04"],
+      "headline": "there's too much water in the machine",
+      "meaning": "The machine has taken in too much water. It drains the water out by itself.",
+      "checks": [
+        "Let the machine finish draining by itself.",
+        "Then switch it off at the wall and close the tap that feeds it.",
+        "Don't use the machine again until it has been checked."
+      ],
+      "callWhen": "Book a technician after the machine has drained. SMEG says this alarm needs a technician.",
+      "likelyCause": "Often a water inlet valve that doesn't close, or a faulty water level sensor.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-wm-lbw712en", "smeg-wm-lbw108e", "smeg-wm-swm107es"],
+      "related": ["e02", "e03"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "e05",
+      "code": "E05",
+      "aka": ["E5", "E 05"],
+      "headline": "the water isn't heating",
+      "meaning": "On SMEG models that show this code, it means the heater or the heat sensor has failed. Washes may come out cold.",
+      "checks": [
+        "Switch the machine off at the wall and close the tap.",
+        "Don't keep running hot washes until it has been checked."
+      ],
+      "callWhen": "Book a technician. SMEG says this fault needs a technician.",
+      "likelyCause": "Usually the heating element or the temperature sensor.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-wm-swm86"],
+      "related": ["e07", "e06"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "e06",
+      "code": "E06",
+      "aka": ["E6", "E 06"],
+      "headline": "the motor has failed",
+      "meaning": "On SMEG models that show this code, it means the motor has failed, so the drum won't turn.",
+      "checks": [
+        "Switch the machine off at the wall and close the tap.",
+        "If there's washing inside, open the door only once the water has drained."
+      ],
+      "callWhen": "Book a technician. SMEG says this fault needs a technician.",
+      "likelyCause": "A motor fault, or a problem with its wiring or brushes.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-wm-swm86"],
+      "related": ["e08", "not-spinning"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "e07",
+      "code": "E07",
+      "aka": ["E7", "E 07"],
+      "headline": "the electronic control board has failed",
+      "meaning": "On SMEG models that show this code, it means the machine's electronic control board has failed.",
+      "checks": [
+        "Switch the machine off at the wall and close the tap.",
+        "Wait a few minutes, then switch on and try once more. If E07 comes back, leave it off."
+      ],
+      "callWhen": "Book a technician. SMEG says this fault needs a technician.",
+      "likelyCause": "A faulty control board. Power surges can damage these boards.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-wm-swm86"],
+      "related": ["e05", "e06"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "e08",
+      "code": "E08",
+      "aka": ["E8", "E 08"],
+      "headline": "a motor fault",
+      "meaning": "SMEG lists E08 as a motor fault, like E06, so the drum may not turn or spin properly.",
+      "checks": [
+        "Switch the machine off at the wall and close the tap.",
+        "If there's washing inside, open the door only once the water has drained."
+      ],
+      "callWhen": "Book a technician. SMEG says this fault needs a technician.",
+      "likelyCause": "A motor fault, or a problem with the part that tells the board how fast the motor turns.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["smeg-wm-swm86"],
+      "related": ["e06", "not-spinning"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "not-spinning",
+      "symptom": "not spinning",
+      "headline": "washing machine not spinning",
+      "meaning": "A washing machine that won't spin, or spins late, is often balancing the load. SMEG machines check for an uneven load and hold back the spin until the washing is spread out.",
+      "checks": [
+        "Open the door once the water has drained, and spread the washing out evenly.",
+        "Don't wash a single heavy item, like a bath mat or a duvet, on its own. Add a few towels to balance it.",
+        "Make sure you haven't chosen a programme with no spin, or a low spin speed.",
+        "Check that the machine stands level and doesn't rock."
+      ],
+      "callWhen": "Book a technician if the load is balanced and the drum still won't spin, or if water stays in the drum.",
+      "likelyCause": "Usually an uneven load. If not, a drain problem, a worn motor or a drive belt can stop the spin.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["smeg-wm-lbw108e"],
+      "related": ["not-draining", "e06", "e08"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "not-draining",
+      "symptom": "not draining",
+      "headline": "washing machine not draining",
+      "meaning": "Water left in the drum after a programme usually means something is stopping the water from pumping out.",
+      "checks": [
+        "If you've just run a hot wash, let the water cool first.",
+        "Clean the pump filter, as your manual shows. Have a shallow tray and towels ready, because water will run out.",
+        "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
+        "Start a rinse and spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
+      "likelyCause": "Often a blocked pump filter or drain hose. If those are clear, the drain pump may be faulty.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["smeg-wm-lbw108e"],
+      "related": ["e03", "not-spinning"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "washing-machine",
+      "slug": "wont-start",
+      "symptom": "won't start",
+      "headline": "washing machine won't start",
+      "meaning": "When a washing machine won't start, the cause is often simple: power, the door, or a programme that hasn't been started.",
+      "checks": [
+        "Check that the plug is in and the socket works. Try a lamp in the same socket.",
+        "Check your distribution board for a tripped switch.",
+        "Close the door firmly until it clicks.",
+        "Make sure the programme dial isn't on off, and press Start."
+      ],
+      "callWhen": "Book a technician if the machine has power, the door is shut and it still won't start, or if it keeps tripping the power.",
+      "likelyCause": "Often the door lock or the control board when the power is fine.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["smeg-wm-lbw108e"],
+      "related": ["e01", "e07"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "not-draining",
+      "symptom": "not draining",
+      "headline": "dishwasher not draining",
+      "meaning": "Water left in the bottom of the dishwasher after a programme usually means the filter, the drain hose or the drain pump is blocked.",
+      "checks": [
+        "Clean the filter at the bottom of the tub, as your manual shows.",
+        "Check that the drain hose behind the machine isn't kinked or squashed.",
+        "If the hose drains into your sink pipe, check that the sink drains freely.",
+        "Run a short programme to test it."
+      ],
+      "callWhen": "Book a technician if the filter is clean, the sink drains and water still stays in the machine.",
+      "likelyCause": "Often a blocked filter. If that's clear, the drain pump may be blocked or faulty.",
+      "fix": "either",
+      "status": "to-verify",
+      "sources": [],
+      "related": ["e6", "not-cleaning"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "not-cleaning",
+      "symptom": "not cleaning properly",
+      "headline": "dishwasher not cleaning properly",
+      "meaning": "Dishes that come out dirty, gritty or streaky are often a loading or maintenance issue, but they can also point to a fault.",
+      "checks": [
+        "Clean the filter at the bottom of the tub.",
+        "Check that the spray arms turn freely and nothing in the baskets blocks them.",
+        "Don't overload the baskets, and keep large items from blocking the detergent drawer.",
+        "Check that the rinse aid and salt containers are filled, if your model has them."
+      ],
+      "callWhen": "Book a technician if dishes still come out dirty, or if the water isn't getting hot.",
+      "likelyCause": "Often a blocked filter or spray arm. If the water isn't heating, the heating element may be faulty.",
+      "fix": "either",
+      "status": "to-verify",
+      "sources": [],
+      "related": ["e8", "e3", "not-draining"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "dishwasher",
+      "slug": "wont-start",
+      "symptom": "won't start",
+      "headline": "dishwasher won't start",
+      "meaning": "When a dishwasher won't start, check the power, the door and any delayed start or child lock before booking.",
+      "checks": [
+        "Check that the plug is in and the socket works. Try a lamp in the same socket.",
+        "Check your distribution board for a tripped switch.",
+        "Close the door firmly until it clicks.",
+        "Check that a delayed start isn't set, and that the child lock is off if your model has one."
+      ],
+      "callWhen": "Book a technician if the dishwasher has power, the door is shut and it still won't start.",
+      "likelyCause": "Often the door switch or the control board when the power is fine.",
+      "fix": "either",
+      "status": "to-verify",
+      "sources": [],
+      "related": ["e1", "not-draining"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "oven",
+      "slug": "not-heating",
+      "symptom": "not heating",
+      "headline": "oven not heating up",
+      "meaning": "An oven that lights up but doesn't get hot usually has an electrical part that has failed. Check the simple things first.",
+      "checks": [
+        "Check your distribution board for a tripped switch.",
+        "Make sure the clock is set. Many electronic ovens won't heat until the time is set after a power cut.",
+        "Make sure you've chosen both a cooking function and a temperature.",
+        "Check that a timer or delayed start isn't set."
+      ],
+      "callWhen": "Book a technician if the oven has power and settings are right but it still won't heat.",
+      "likelyCause": "Often a heating element, the thermostat or a control fault.",
+      "fix": "part",
+      "status": "to-verify",
+      "sources": [],
+      "related": ["temperature-wrong", "fan-not-working", "trips-the-power"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "oven",
+      "slug": "temperature-wrong",
+      "symptom": "cooking unevenly or at the wrong temperature",
+      "headline": "oven too hot, not hot enough or cooking unevenly",
+      "meaning": "Food that burns, stays raw or cooks on one side only can mean the oven isn't holding the temperature you set.",
+      "checks": [
+        "Check that the door closes fully and the seal isn't torn or flattened.",
+        "Make sure you're using the right function and shelf for the recipe.",
+        "Don't line the oven floor or shelves with foil, which blocks the heat."
+      ],
+      "callWhen": "Book a technician if food keeps cooking wrong with the right settings.",
+      "likelyCause": "Often a thermostat or temperature sensor, a failed element or a worn door seal.",
+      "fix": "part",
+      "status": "to-verify",
+      "sources": [],
+      "related": ["not-heating", "door-seal", "fan-not-working"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "oven",
+      "slug": "fan-not-working",
+      "symptom": "fan not working or noisy",
+      "headline": "oven fan not working or noisy",
+      "meaning": "If the fan at the back of the oven doesn't turn, or grinds or rattles, fan-forced cooking won't work properly.",
+      "checks": [
+        "Make sure you've chosen a function that uses the fan.",
+        "With the oven switched off at the wall and cold, check that nothing has fallen behind the back panel grille.",
+        "Don't remove the back panel yourself."
+      ],
+      "callWhen": "Book a technician if the fan doesn't turn on a fan function, or if it's noisy.",
+      "likelyCause": "Usually the fan motor or the element around it.",
+      "fix": "part",
+      "status": "to-verify",
+      "sources": [],
+      "related": ["not-heating", "temperature-wrong"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "oven",
+      "slug": "light-not-working",
+      "symptom": "light not working",
+      "headline": "oven light not working",
+      "meaning": "An oven light that has stopped working is usually just the bulb. The oven still cooks normally.",
+      "checks": [
+        "Check that the light works on other functions, or with the door open.",
+        "If you change the bulb yourself, follow your manual. Switch off at the wall and let the oven cool completely first.",
+        "Use only a bulb made for ovens."
+      ],
+      "callWhen": "Book a technician if a new bulb doesn't work, or if the cover is stuck or broken.",
+      "likelyCause": "Usually a blown bulb. If not, a lamp holder or wiring fault.",
+      "fix": "part",
+      "status": "to-verify",
+      "sources": [],
+      "related": ["not-heating"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "oven",
+      "slug": "trips-the-power",
+      "symptom": "trips the power",
+      "headline": "oven trips the power",
+      "meaning": "An oven that trips your distribution board when you switch it on, or partway through cooking, has an electrical fault. Don't keep resetting it.",
+      "checks": [
+        "Switch the oven off at its isolator switch or at the distribution board.",
+        "Don't keep resetting the trip switch to try again.",
+        "Note when it trips: straight away, when it heats, or with the grill or fan on. Tell us when you book."
+      ],
+      "callWhen": "Book a technician. An oven that trips the power needs to be checked before it's used again.",
+      "likelyCause": "Often a heating element that has failed and is leaking current. It can also be wiring.",
+      "fix": "part",
+      "status": "to-verify",
+      "sources": [],
+      "related": ["not-heating"]
+    },
+    {
+      "brand": "smeg",
+      "appliance": "oven",
+      "slug": "door-seal",
+      "symptom": "door seal damaged or door not closing",
+      "headline": "oven door seal damaged or door not closing",
+      "meaning": "A torn or flattened door seal, or a door that doesn't shut properly, lets heat out. Food cooks unevenly and the front of the oven gets hot.",
+      "checks": [
+        "With the oven cold, look at the rubber seal around the door for tears, gaps or flat spots.",
+        "Check that nothing, like a baking tray, stops the door from closing.",
+        "Keep children away from the front of the oven until it's fixed."
+      ],
+      "callWhen": "Book a technician if the seal is damaged, or the door drops, sticks or won't close.",
+      "likelyCause": "A worn door seal or worn door hinges.",
+      "fix": "part",
+      "status": "to-verify",
+      "sources": [],
+      "related": ["temperature-wrong"]
+    }
+  ]
+}

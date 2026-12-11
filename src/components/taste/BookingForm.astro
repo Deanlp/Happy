@@ -181,13 +181,22 @@ const label = topic === "appliance" ? "Appliance" : "Service";
     const first = a.split(" ")[0];
     const match = [a, first];
     const fault = q.get("fault");
+    // ?note= comes from the fault finder (HH-028) and already names the appliance and fault.
+    const note = (q.get("note") ?? "").slice(0, 300);
     document.querySelectorAll("form.form[data-wa]").forEach((form) =>
       prefill(form, {
         match,
         suburb: q.get("suburb") ?? "",
-        note: fault ? `My ${a} ${fault}.` : "",
+        note: note ? `My ${note}` : fault ? `My ${a} ${fault}.` : "",
       }),
     );
+  }
+  // Lets a booking say where it came from (e.g. ?source=fault-finder), so the office can count them.
+  const src = q.get("source");
+  if (src && /^[a-z0-9-]{1,40}$/.test(src)) {
+    document.querySelectorAll("form.form[data-wa]").forEach((form) => {
+      if (form.elements.source) form.elements.source.value = src;
+    });
   }
   window.addEventListener("booking:prefill", (e) => {
     document.querySelectorAll("form.form[data-wa]").forEach((form) => prefill(form, e.detail));
@@ -224,7 +233,9 @@ const label = topic === "appliance" ? "Appliance" : "Service";
   const sent = (form, via) =>
     // Analytics (only counted if the visitor accepted analytics cookies): see CookieConsent.astro.
     window.dispatchEvent(
-      new CustomEvent("lead:sent", { detail: { form: form.dataset.topic ?? "booking", via } }),
+      new CustomEvent("lead:sent", {
+        detail: { form: form.dataset.topic ?? "booking", via, source: form.elements.source?.value },
+      }),
     );
   document.querySelectorAll("form.form[data-wa]").forEach((form) => {
     const endpoint = form.dataset.leadEndpoint;

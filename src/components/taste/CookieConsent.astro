@@ -6,8 +6,9 @@
  *   ad storage, ad user data and ad personalisation stay denied (the site runs no ad tags).
  * - The choice is kept for 12 months in localStorage and can be changed from "Cookie settings" in the footer.
  * - The banner sits above the phone action bar (--bar) and is fixed, so it never shifts the page.
- * - Counts three events when analytics is on: click_to_call, click_to_whatsapp and generate_lead
- *   (the booking form's "lead:sent" event, fired when it opens WhatsApp).
+ * - Counts these events when analytics is on: click_to_call, click_to_whatsapp and generate_lead
+ *   (the booking form's "lead:sent" event, with the form's source, e.g. "fault-finder"), plus the
+ *   fault finder's fault_finder_start, _appliance, _result, _fixed and _book (HH-028).
  */
 import { ga4Id } from "../../lib/analytics";
 
@@ -153,8 +154,23 @@ const gaId = ga4Id();
           else if (href.includes("wa.me/")) track("click_to_whatsapp");
         });
         window.addEventListener("lead:sent", (e) =>
-          track("generate_lead", { form: e.detail?.form || "booking" }),
+          track("generate_lead", {
+            form: e.detail?.form || "booking",
+            source: e.detail?.source || "website",
+          }),
         );
+        // Fault finder (HH-028): links with data-track="event_name" and data-track-* params, and
+        // "ff:track" events from the troubleshooter. No personal details are ever sent.
+        document.addEventListener("click", (e) => {
+          const el = e.target instanceof Element ? e.target.closest("[data-track]") : null;
+          if (!el) return;
+          const params = {};
+          for (const [k, v] of Object.entries(el.dataset))
+            if (k.startsWith("track") && k !== "track" && v)
+              params[k.slice(5, 6).toLowerCase() + k.slice(6)] = v;
+          track(el.dataset.track, params);
+        });
+        window.addEventListener("ff:track", (e) => track(e.detail?.name, e.detail?.params));
 
         const choice = read();
         if (choice) apply(choice.analytics);

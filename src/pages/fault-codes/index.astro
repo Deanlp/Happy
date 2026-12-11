@@ -1,0 +1,67 @@
+---
+/** Fault code library home (HH-028). Lists each brand and appliance with published entries. */
+import TasteLayout from "../../components/taste/TasteLayout.astro";
+import PageHead from "../../components/taste/PageHead.astro";
+import FaultSafety from "../../components/faults/FaultSafety.astro";
+import FaultDisclaimer from "../../components/faults/FaultDisclaimer.astro";
+import { business } from "../../lib/business";
+import { pageTitle } from "../../lib/seo";
+import { appliancePath, applianceInfo, brandName, publishedFaults } from "../../lib/faults";
+
+const faults = publishedFaults();
+const groups = [...new Set(faults.map((f) => `${f.brand}/${f.appliance}`))].map((key) => {
+  const [brand, appliance] = key.split("/");
+  const items = faults.filter((f) => f.brand === brand && f.appliance === appliance);
+  return { brand, appliance, codes: items.filter((f) => f.code).length, total: items.length };
+});
+---
+
+<TasteLayout
+  title={pageTitle("Appliance fault codes explained")}
+  description={`What appliance error codes mean in plain words, the safe checks you can do at home, and when to book a technician in ${business.address.city}.`}
+  action="Find my fault"
+  actionHref="/fault-finder/"
+  moments={[]}
+  flow
+>
+  <PageHead
+    crumbs={[{ label: "Fault codes" }]}
+    label="Fault codes"
+    title="Appliance fault codes explained"
+  >
+    <Fragment slot="lead">
+      What the code on your appliance means, what you can safely check yourself, and when it's time
+      to book a technician.
+    </Fragment>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/fault-finder/">
+        Use the fault finder
+      </a>
+    </div>
+  </PageHead>
+
+  <section class="section ground-surface" aria-labelledby="lib-h">
+    <div class="wrap stack-6">
+      <h2 id="lib-h">Choose your appliance</h2>
+      <div class="grid grid--top">
+        {groups.map((g) => (
+          <a class="card span-4" href={appliancePath(g.brand, g.appliance)}>
+            <h3>
+              {brandName(g.brand)} {applianceInfo(g.appliance).plural}
+            </h3>
+            <p>
+              {g.codes > 0 ? `${g.codes} error codes` : "Common faults"}
+              {g.total > g.codes ? ` and ${g.total - g.codes} common faults` : ""}
+            </p>
+          </a>
+        ))}
+      </div>
+      <p class="note">
+        Can't see your brand or code? Use the <a href="/fault-finder/">fault finder</a> or{" "}
+        <a href="/book/">book a technician</a>.
+      </p>
+      <FaultSafety />
+      <FaultDisclaimer />
+    </div>
+  </section>
+</TasteLayout>
