@@ -26,6 +26,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run format:check
+      - run: npm test
       # Placeholders are allowed on pull requests. Production builds enforce them (see the deploy notes in README).
       - run: npm run build
       - name: Check links

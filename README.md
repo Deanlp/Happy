@@ -2,7 +2,7 @@
 
 Website for Happy Appliances, a trading name of Happy Home Appliance Repairs (Pty) Ltd, Cape Town.
 
-Built with [Astro](https://astro.build) (static output) and served by the Cloudflare Worker `happyhome` as static assets (`wrangler.jsonc`).
+Built with [Astro](https://astro.build) (static output) and served by the Cloudflare Worker `happyhome` as static assets (`wrangler.jsonc`). The only server code is `worker/`, which runs for `/api/*` alone and saves booking-form leads in Bigin.
 
 ## Commands
 
@@ -14,6 +14,7 @@ Built with [Astro](https://astro.build) (static output) and served by the Cloudf
 | `npm run typecheck` | `astro check` (TypeScript strict)                |
 | `npm run lint`      | ESLint                                           |
 | `npm run format`    | Prettier                                         |
+| `npm test`          | Tests for the Bigin lead endpoint (`worker/`)    |
 | `npm run deploy`    | Build and deploy to Cloudflare with Wrangler     |
 
 ## Checks and deploys
@@ -39,6 +40,32 @@ On cut-over day:
 7. Update the website link in the Google Business Profile, social profiles and WhatsApp Business profile if any point elsewhere.
 8. Once nothing links to the workers.dev URL, set `"workers_dev": false` and `"preview_urls": true` in `wrangler.jsonc`.
 9. Keep the WordPress backup for 90 days.
+
+## Form leads into Bigin
+
+The booking forms post to `/api/lead` (`worker/lead.ts`), which adds the request to Bigin: it finds the Contact by mobile number (stored as +27…) or creates one, then adds a record to the **Job Pipeline** at stage **Ready for scheduling**, tagged **Website**, with the appliance, suburb, notes and the POPIA consent lines in the description. The Zoho credentials live only in Cloudflare as encrypted secrets; nothing secret reaches the browser.
+
+Until the secrets are set (and whenever Bigin can't be reached), the form behaves as before and opens WhatsApp with the details filled in, so no lead is lost.
+
+To switch it on (once, by the Bigin account owner):
+
+1. Sign in to the Zoho API Console (`api-console.zoho.com` for a Bigin account at `bigin.zoho.com`; use the `.eu`, `.in` or other ending that matches your Bigin address). Add a client of type **Self Client** and note its Client ID and Client Secret.
+2. In the Self Client, open **Generate Code**. Scope: `ZohoBigin.modules.Contacts.ALL,ZohoBigin.modules.Pipelines.ALL`. Time: 10 minutes. Description: `Website leads`. Copy the code.
+3. Within those 10 minutes, swap the code for a refresh token (replace the three values; use the accounts address that matches your Bigin, e.g. `accounts.zoho.eu`):
+
+   ```sh
+   curl -X POST "https://accounts.zoho.com/oauth/v2/token" \
+     -d grant_type=authorization_code -d client_id=CLIENT_ID \
+     -d client_secret=CLIENT_SECRET -d code=CODE
+   ```
+
+   Copy `refresh_token` from the answer. It doesn't expire unless revoked.
+
+4. In Cloudflare: Workers & Pages → `happyhome` → Settings → Variables and Secrets → Add, type **Secret**, for each of `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET` and `ZOHO_REFRESH_TOKEN`. (Or `npx wrangler secret put ZOHO_CLIENT_ID` and so on.)
+5. If your Bigin isn't on `zoho.com`, change `ZOHO_ACCOUNTS_URL` in `wrangler.jsonc` to match (e.g. `https://accounts.zoho.eu`).
+6. Deploy, send a test request from the booking page, check it appears in Bigin, then delete the test record.
+
+The stage, sub-pipeline and tag are plain settings in `wrangler.jsonc` (`vars`), so they can change without touching code. If a lead fails to save, Cloudflare's Worker logs show `lead_failed` with Bigin's error code (no customer details are logged).
 
 ## Business facts
 

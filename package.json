@@ -12,7 +12,8 @@
     "format:check": "prettier --check .",
     "check:placeholders": "node scripts/check-placeholders.mjs",
     "deploy": "wrangler deploy",
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "test": "node --test worker/lead.test.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
