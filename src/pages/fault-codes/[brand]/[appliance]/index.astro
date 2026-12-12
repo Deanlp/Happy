@@ -5,6 +5,7 @@ import PageHead from "../../../../components/taste/PageHead.astro";
 import FaultSafety from "../../../../components/faults/FaultSafety.astro";
 import FaultDisclaimer from "../../../../components/faults/FaultDisclaimer.astro";
 import FaultBook from "../../../../components/faults/FaultBook.astro";
+import FaultBrandNote from "../../../../components/faults/FaultBrandNote.astro";
 import { business } from "../../../../lib/business";
 import { pageTitle } from "../../../../lib/seo";
 import {
@@ -102,6 +103,7 @@ const Title = `${name} ${info.name} fault codes`;
         fault="a code or fault not listed on the site"
         where="appliance-index"
       />
+      <FaultBrandNote brand={brand} name={name} />
       <FaultDisclaimer />
     </div>
   </section>

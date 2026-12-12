@@ -14,7 +14,8 @@ import { business, callOutFeeText, telHref, whatsappNumber } from "../lib/busine
 import { pageTitle } from "../lib/seo";
 import {
   FIX_TEXT,
-  applianceInfo,
+  brandName,
+  brandPath,
   faultPath,
   finderBrands,
   finderData,
@@ -63,7 +64,8 @@ const data = {
 };
 const fee = callOutFeeText();
 // Appliances the library has code pages for, for the "browse codes" links.
-const codeAppliances = [...new Set(published.filter((f) => f.code).map((f) => f.appliance))];
+// One link per brand that has published error codes, SMEG first (its entries come first in the file).
+const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.brand))];
 ---
 
 <TasteLayout
@@ -258,10 +260,10 @@ const codeAppliances = [...new Set(published.filter((f) => f.code).map((f) => f.
     <div class="wrap stack-6">
       <h2 id="codes-h">Look up a fault code</h2>
       <ul class="pills">
-        {codeAppliances.map((a) => (
+        {codeBrands.map((b) => (
           <li>
-            <a class="pill" href={`/fault-codes/smeg/${a}/`}>
-              SMEG {applianceInfo(a).name} codes
+            <a class="pill" href={brandPath(b)}>
+              {brandName(b)} codes
             </a>
           </li>
         ))}

@@ -3,6 +3,7 @@
 import TasteLayout from "../../../components/taste/TasteLayout.astro";
 import PageHead from "../../../components/taste/PageHead.astro";
 import FaultDisclaimer from "../../../components/faults/FaultDisclaimer.astro";
+import FaultBrandNote from "../../../components/faults/FaultBrandNote.astro";
 import { business } from "../../../lib/business";
 import { pageTitle } from "../../../lib/seo";
 import {
@@ -23,11 +24,16 @@ const { brand } = Astro.params as { brand: string };
 const name = brandName(brand);
 const faults = publishedFaults().filter((f) => f.brand === brand);
 const appliances = [...new Set(faults.map((f) => f.appliance))];
+const applianceList = appliances.map((a) => applianceInfo(a).name);
+const listText =
+  applianceList.length > 1
+    ? `${applianceList.slice(0, -1).join(", ")} and ${applianceList[applianceList.length - 1]}`
+    : (applianceList[0] ?? "appliance");
 ---
 
 <TasteLayout
   title={pageTitle(`${name} error codes and faults`)}
-  description={`${name} dishwasher, washing machine and oven fault codes in plain words, with safe checks and when to book a technician in ${business.address.city}.`}
+  description={`${name} ${listText} fault codes in plain words, with safe checks and when to book a technician in ${business.address.city}.`}
   action="Find my fault"
   actionHref="/fault-finder/"
   moments={[]}
@@ -69,7 +75,8 @@ const appliances = [...new Set(faults.map((f) => f.appliance))];
   })}
 
   <section class="section" aria-label="Disclaimer">
-    <div class="wrap">
+    <div class="wrap stack-4">
+      <FaultBrandNote brand={brand} name={name} />
       <FaultDisclaimer />
     </div>
   </section>

@@ -1,0 +1,32 @@
+---
+/**
+ * Warranty note for fault pages of brands other than SMEG (HH-031). Happy Appliances is authorised
+ * by Smeg South Africa only, and repairs other brands once they are out of the maker's warranty
+ * (business.json: allBrandsOutOfWarranty). Never word this as an authorisation by the other brand.
+ */
+import { business } from "../../lib/business";
+
+interface Props {
+  /** Brand id from fault-codes.json, e.g. "bosch". */
+  brand: string;
+  /** Brand name as shown, e.g. "Bosch". */
+  name: string;
+}
+
+const { brand, name } = Astro.props;
+const show = brand !== "smeg" && business.allBrandsOutOfWarranty;
+---
+
+{show && (
+  <p class="t-small muted ff-brand-note">
+    {business.tradingName} is an independent repair company, not part of {name}. We repair {name}{" "}
+    appliances once they're out of the maker's warranty. If yours is still under warranty, contact{" "}
+    {name} or the shop you bought it from first.
+  </p>
+)}
+
+<style>
+  .ff-brand-note {
+    max-width: 68ch;
+  }
+</style>

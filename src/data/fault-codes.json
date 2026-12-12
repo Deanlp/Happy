@@ -1,7 +1,30 @@
 {
-  "$comment": "Fault code library (HH-028). One entry per page at /fault-codes/<brand>/<appliance>/<slug>/. Code meanings come only from SMEG documentation (AGENTS.md), listed in `sources` and cited by id. status: \"verified\" = the owner checked it; \"sourced\" = the meaning matches a SMEG manual; \"to-verify\" = not yet backed by a SMEG document or the owner. Production builds (SITE_ENV=production) leave \"to-verify\" entries out; previews show them with a warning and noindex. The safe checks, likely cause and repair-or-part guide are general advice written for this site, never copied from a manual. How to add a code: docs/fault-finder.md.",
+  "$comment": "Fault code library (HH-028). One entry per page at /fault-codes/<brand>/<appliance>/<slug>/. Code meanings come only from the maker's own documentation (SMEG manuals for SMEG; for other brands, that maker's manuals or support pages, per AGENTS.md), listed in `sources` and cited by id. status: \"verified\" = the owner checked it; \"sourced\" = the meaning matches the maker's manual or support page; \"to-verify\" = not yet backed by the maker's documentation or the owner. Production builds (SITE_ENV=production) leave \"to-verify\" entries out; previews show them with a warning and noindex. The safe checks, likely cause and repair-or-part guide are general advice written for this site, never copied from a manual. How to add a code: docs/fault-finder.md.",
   "brands": {
-    "smeg": { "name": "SMEG" }
+    "smeg": {
+      "name": "SMEG"
+    },
+    "bosch": {
+      "name": "Bosch"
+    },
+    "siemens": {
+      "name": "Siemens"
+    },
+    "samsung": {
+      "name": "Samsung"
+    },
+    "lg": {
+      "name": "LG"
+    },
+    "defy": {
+      "name": "Defy"
+    },
+    "electrolux": {
+      "name": "Electrolux"
+    },
+    "aeg": {
+      "name": "AEG"
+    }
   },
   "appliances": {
     "oven": {
@@ -52,6 +75,106 @@
     "smeg-wm-swm86": {
       "title": "SMEG SWM86 washing machine user manual, Failure codes (p. 31)",
       "url": "https://www.manualslib.com/manual/344278/Smeg-Swm86.html?page=31"
+    },
+    "bosch-dw-codes": {
+      "title": "Bosch owner support: dishwasher error codes",
+      "url": "https://www.bosch-home.com/us/owner-support/dishwashers/error-codes"
+    },
+    "bosch-za-dw-e18": {
+      "title": "Bosch South Africa customer service: dishwasher error E18",
+      "url": "https://www.bosch-home.com/za/customer-service/get-support/dishwasher-error-e18"
+    },
+    "bosch-wm-codes": {
+      "title": "Bosch owner support: washer error codes",
+      "url": "https://www.bosch-home.com/us/owner-support/error-codes/washers"
+    },
+    "bosch-za-wm-e18": {
+      "title": "Bosch South Africa customer service: E18 in display (washing machine)",
+      "url": "https://www.bosch-home.com/za/customer-service/get-support/e18-in-display"
+    },
+    "siemens-dw-codes": {
+      "title": "Siemens Home Appliances support: dishcare error codes",
+      "url": "https://www.siemens-home.bsh-group.com/ie/customer-service/support/troubleshooting/problems/dishcare/dishcare-error-codes"
+    },
+    "siemens-dw-e24": {
+      "title": "Siemens Home Appliances support: dishwasher E24",
+      "url": "https://www.siemens-home.bsh-group.com/ae/customer-service/support/troubleshooting/dishwasher/e24"
+    },
+    "siemens-dw-e25": {
+      "title": "Siemens Home Appliances support: dishwasher E25",
+      "url": "https://www.siemens-home.bsh-group.com/ae/customer-service/support/troubleshooting/dishwasher/e25"
+    },
+    "siemens-za-wm-codes": {
+      "title": "Siemens Home Appliances South Africa: washing machine error codes and symbols",
+      "url": "https://siemens-home.bsh-group.com/za/customer-service/support/troubleshooting/washing-machines/error-codes-symbols"
+    },
+    "samsung-za-wm-codes": {
+      "title": "Samsung South Africa support: information codes on my washing machine",
+      "url": "https://www.samsung.com/za/support/home-appliances/check-out-the-information-codes-on-my-washing-machine/"
+    },
+    "samsung-za-dw-codes": {
+      "title": "Samsung South Africa support: 5C/5E, 4C/4E and LC/LE codes on my dishwasher",
+      "url": "https://www.samsung.com/za/support/home-appliances/5c5e-4c4e-and-lcle-information-codes-on-my-dishwasher"
+    },
+    "samsung-af-dw-codes": {
+      "title": "Samsung Africa support: displayed information codes on my dishwasher",
+      "url": "https://www.samsung.com/africa_en/support/home-appliances/displayed-information-codes-on-my-dishwasher/"
+    },
+    "lg-wm-codes": {
+      "title": "LG support: front load washer error code list",
+      "url": "https://www.lg.com/us/support/help-library/lg-front-load-washer-error-code-list-CT00000305-20155069413456"
+    },
+    "lg-dw-codes": {
+      "title": "LG UK support: dishwasher error and notification codes",
+      "url": "https://www.lg.com/uk/support/product-support/troubleshoot/help-library/cs-CT00008362-20154464775499/"
+    },
+    "defy-dtl160": {
+      "title": "Defy: top loader error codes explained (DTL 160)",
+      "url": "https://www.defy.co.za/blog/troubleshooting/top-loader-error-codes-explained-dtl160-quick-fixes"
+    },
+    "defy-dtl153": {
+      "title": "Defy: top loader error codes explained (DTL 153)",
+      "url": "https://www.defy.co.za/blog/troubleshooting/top-loader-error-codes-explained-dtl153-easy-solutions"
+    },
+    "electrolux-wm-codes": {
+      "title": "Electrolux support: washing machine displays an error code, causes and solutions",
+      "url": "https://support.electrolux.co.uk/support-articles/article/electrolux-washing-machine-displays-an-error-code-causes-and-solutions"
+    },
+    "electrolux-wm-e10": {
+      "title": "Electrolux support: washing machine error E10, E11 or C1",
+      "url": "https://support.electrolux.co.uk/support-articles/article/washing-machine-displays-error-code-e10-e11-c1-or-emits-1-beep-1-flash"
+    },
+    "electrolux-wm-e20": {
+      "title": "Electrolux support: error E20 or C2, 2 beeps or 2 flashes",
+      "url": "https://support.electrolux.co.uk/support-articles/article/washer-dryer-displays-error-message-e20-or-c2-emits-2-beeps-or-2-flashes"
+    },
+    "electrolux-wm-e40": {
+      "title": "Electrolux support: error E40 or 4 beeps or 4 flashes",
+      "url": "https://support.electrolux.co.uk/support-articles/article/washer-dryer-displays-error-message-e40-or-emits-4-beeps--4-flashes"
+    },
+    "electrolux-dw-codes": {
+      "title": "Electrolux support: dishwasher displays an error code, causes and solutions",
+      "url": "https://support.electrolux.co.uk/support-articles/article/electrolux-dishwasher-displays-an-error-code-causes-and-solutions"
+    },
+    "electrolux-dw-i10": {
+      "title": "Electrolux support: dishwasher error i10 or i11",
+      "url": "https://support.electrolux.co.uk/support-articles/article/dishwasher-displays-error-code-i10-i11-al5-c1-beeps-once-or-the-warning-light-flashes-once"
+    },
+    "electrolux-dw-i20": {
+      "title": "Electrolux support: dishwasher error i20 or F2, not draining",
+      "url": "https://supporthub.electrolux.com.au/support-articles/article/dishwasher-displays-error-code-i20-or-f2-or-beeps-twice-not-draining"
+    },
+    "electrolux-dw-i30": {
+      "title": "Electrolux support: dishwasher error i30",
+      "url": "https://support.electrolux.co.uk/support-articles/article/dishwasher-displays-error-code-i30"
+    },
+    "aeg-wm-codes": {
+      "title": "AEG support: washing machine displays an error code, how to fix it",
+      "url": "https://support.aeg.co.uk/support-articles/article/washing-machine-displays-an-error-code-how-to-fix-it?locale=en-GB"
+    },
+    "aeg-dw-codes": {
+      "title": "AEG support: dishwasher displays an error code, causes and solutions",
+      "url": "https://support.aeg.co.uk/support-articles/article/dishwasher-displays-an-error-code-how-to-fix-it"
     }
   },
   "faults": [
@@ -635,6 +758,1433 @@
       "status": "to-verify",
       "sources": [],
       "related": ["temperature-wrong"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "dishwasher",
+      "slug": "e15",
+      "code": "E15",
+      "aka": ["E:15", "E3100"],
+      "headline": "water has been found in the base",
+      "meaning": "Your dishwasher has sensed water in the base under the tub, so its leak protection has stopped the programme. Bosch says to turn off the water and call for service.",
+      "checks": [
+        "Close the tap that feeds the dishwasher.",
+        "Look for water on the floor in front of or under the machine, and wipe it up.",
+        "Use dishwasher detergent only. Washing-up liquid makes foam that can spill into the base.",
+        "Don't tip or tilt the machine to drain it."
+      ],
+      "callWhen": "Book a technician if E15 shows at all. The leak has to be found before the dishwasher is used again.",
+      "likelyCause": "A leak inside the machine, often from a hose, a seal or the pump. It needs a technician to find it.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["bosch-dw-codes"],
+      "related": ["e24", "e25", "e18"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "dishwasher",
+      "slug": "e18",
+      "code": "E18",
+      "aka": ["E3200"],
+      "headline": "not enough water is coming in",
+      "meaning": "Your dishwasher isn't getting enough water to fill. Bosch points to a kinked supply hose, blocked filters where the hose connects, or a tap that is partly closed or furred up.",
+      "checks": [
+        "Make sure the tap that feeds the dishwasher is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the supply hose behind the dishwasher isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the tap is open, the water pressure is normal and E18 still shows.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["bosch-za-dw-e18", "bosch-dw-codes"],
+      "related": ["e15", "e22", "e24"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "dishwasher",
+      "slug": "e22",
+      "code": "E22",
+      "aka": ["E9240"],
+      "headline": "the filters are blocked",
+      "meaning": "The filters in the bottom of your dishwasher are clogged with food, so water can't flow through properly. Bosch says to clean the filter system.",
+      "checks": [
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Scrape plates before loading, so less food ends up in the filter.",
+        "Run the programme again."
+      ],
+      "callWhen": "Book a technician if the filter is clean and E22 still shows.",
+      "likelyCause": "Food and grease in the filters. If they're clean, a pump or sensor fault.",
+      "fix": "repair",
+      "status": "sourced",
+      "sources": ["bosch-dw-codes"],
+      "related": ["e24", "e25", "e18"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "dishwasher",
+      "slug": "e24",
+      "code": "E24",
+      "aka": ["E6103"],
+      "headline": "water isn't draining",
+      "meaning": "Your dishwasher can't pump the water out. Bosch links this to a blocked drain filter or pump, or a drain hose problem.",
+      "checks": [
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Check that the drain hose under the sink isn't kinked or squashed.",
+        "If the dishwasher drains into a new sink trap or waste disposer, the blanking plug may still be in place. Ask your installer or plumber to check.",
+        "Run the programme again."
+      ],
+      "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
+      "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["bosch-dw-codes"],
+      "related": ["e25", "e22", "e15"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "dishwasher",
+      "slug": "e25",
+      "code": "E25",
+      "aka": ["E6102"],
+      "headline": "the drain pump is blocked",
+      "meaning": "Something is stopping the drain pump from turning, or its cover is loose. Bosch says one cause is a blocked pump.",
+      "checks": [
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Look into the sump under the filter for broken glass, bones, labels or pips, and lift them out carefully. Glass can be sharp.",
+        "Run the programme again."
+      ],
+      "callWhen": "Book a technician if the sump is clear and E25 still shows. The pump may need replacing.",
+      "likelyCause": "Broken glass, a bone or a label jammed in the drain pump, or a failed pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["bosch-dw-codes"],
+      "related": ["e24", "e22", "e15"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "dishwasher",
+      "slug": "e27",
+      "code": "E27",
+      "aka": ["E9001"],
+      "headline": "the mains voltage is too low",
+      "meaning": "Your dishwasher has detected that the electricity supply is too low. Bosch says the dishwasher itself isn't at fault.",
+      "checks": [
+        "Switch the dishwasher off at the wall.",
+        "Check your distribution board for a tripped switch, and whether other appliances are affected.",
+        "Wait a few minutes, then switch on and try once more."
+      ],
+      "callWhen": "If E27 keeps coming back, ask an electrician to check the supply first. Book a technician if the supply is fine.",
+      "likelyCause": "Low or unstable mains voltage, for example after load-shedding, or a fault in the house wiring.",
+      "fix": "repair",
+      "status": "sourced",
+      "sources": ["bosch-dw-codes"],
+      "related": ["e18", "e15"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "washing-machine",
+      "slug": "e16",
+      "code": "E16",
+      "aka": ["F16"],
+      "headline": "the door isn't locked",
+      "meaning": "Your washing machine can't lock the door, so it won't start. Bosch says washing caught in the door or a very full drum can stop it closing.",
+      "checks": [
+        "Close the door firmly until it clicks.",
+        "Check that no clothing is caught between the door and the rubber seal.",
+        "If the drum is packed full, take a few items out.",
+        "Start the programme again."
+      ],
+      "callWhen": "Book a technician if the door is properly shut and E16 still shows.",
+      "likelyCause": "Washing in the way of the door, or a worn door lock or latch.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["bosch-wm-codes"],
+      "related": ["e17", "e18", "e32"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "washing-machine",
+      "slug": "e17",
+      "code": "E17",
+      "aka": ["F17"],
+      "headline": "water is taking too long to come in",
+      "meaning": "Your washing machine isn't filling in time. Bosch points to low water pressure or blocked filters where the supply hose connects.",
+      "checks": [
+        "Make sure the tap that feeds the machine is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the inlet hose behind the machine isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the tap is open, the water pressure is normal and E17 still shows.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["bosch-wm-codes"],
+      "related": ["e18", "e16", "e23"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "washing-machine",
+      "slug": "e18",
+      "code": "E18",
+      "aka": ["F18", "d02"],
+      "headline": "water isn't draining",
+      "meaning": "Your washing machine can't pump the water out, and water may be left in the drum. Bosch says a blocked pump or a kinked drain hose are common causes.",
+      "checks": [
+        "If you've just run a hot wash, let the water cool first.",
+        "Clean the pump filter, as your manual shows. Have a shallow tray and towels ready, because water will run out.",
+        "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
+        "Start a rinse and spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the filter is clean and E18 still shows. The drain pump may need replacing.",
+      "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["bosch-za-wm-e18", "bosch-wm-codes"],
+      "related": ["e17", "e23", "e33"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "washing-machine",
+      "slug": "e23",
+      "code": "E23",
+      "aka": ["F23"],
+      "headline": "water is leaking into the base",
+      "meaning": "Your washing machine has sensed water in its base, which means it's leaking inside. Bosch says to turn off the tap straight away.",
+      "checks": [
+        "Close the tap that feeds the machine.",
+        "Switch the machine off at the wall.",
+        "Wipe up any water on the floor, and don't use the machine again until it has been checked."
+      ],
+      "callWhen": "Book a technician if E23 shows at all. The leak has to be found and fixed.",
+      "likelyCause": "A leak from a hose, the pump, the detergent drawer or a seal inside the machine.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["bosch-wm-codes"],
+      "related": ["e18", "e17", "e16"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "washing-machine",
+      "slug": "e32",
+      "code": "E32",
+      "aka": ["F32"],
+      "headline": "the load is out of balance",
+      "meaning": "Your washing machine stopped or slowed the spin because the washing is bunched to one side. Bosch treats this as a load problem, not a fault.",
+      "checks": [
+        "Open the door once the water has drained, and spread the washing out evenly.",
+        "Don't wash a single heavy item, like a bath mat or a duvet, on its own. Add a few towels to balance it.",
+        "Close zips and buttons on duvet and pillow covers.",
+        "Check that the machine stands level and doesn't rock."
+      ],
+      "callWhen": "Book a technician if the load is balanced, the machine is level and it still won't spin, or if it bangs loudly.",
+      "likelyCause": "An uneven load. If the load is fine, worn shock absorbers or a motor fault.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["bosch-wm-codes"],
+      "related": ["e33", "e18", "e16"]
+    },
+    {
+      "brand": "bosch",
+      "appliance": "washing-machine",
+      "slug": "e33",
+      "code": "E33",
+      "aka": ["F33"],
+      "headline": "there's too much foam",
+      "meaning": "Your washing machine has detected too much foam in the drum. Bosch says to use less detergent.",
+      "checks": [
+        "Use less detergent next time, especially for lightly soiled loads, and only use detergent made for automatic machines.",
+        "Let the machine finish draining by itself, then run a rinse programme with no detergent."
+      ],
+      "callWhen": "Book a technician if you're using the right amount of detergent and E33 keeps showing.",
+      "likelyCause": "Too much detergent, or the wrong kind. Rarely, a pressure sensor fault.",
+      "fix": "repair",
+      "status": "sourced",
+      "sources": ["bosch-wm-codes"],
+      "related": ["e32", "e18", "e17"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "dishwasher",
+      "slug": "e15",
+      "code": "E15",
+      "aka": [],
+      "headline": "water has been found in the base",
+      "meaning": "Your dishwasher has sensed water in the base under the tub, so its leak protection has stopped the programme. Siemens says to turn off the water and call for service.",
+      "checks": [
+        "Close the tap that feeds the dishwasher.",
+        "Look for water on the floor in front of or under the machine, and wipe it up.",
+        "Use dishwasher detergent only. Washing-up liquid makes foam that can spill into the base.",
+        "Don't tip or tilt the machine to drain it."
+      ],
+      "callWhen": "Book a technician if E15 shows at all. The leak has to be found before the dishwasher is used again.",
+      "likelyCause": "A leak inside the machine, often from a hose, a seal or the pump. It needs a technician to find it.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["siemens-dw-codes"],
+      "related": ["e24", "e25", "e18"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "dishwasher",
+      "slug": "e18",
+      "code": "E18",
+      "aka": [],
+      "headline": "not enough water is coming in",
+      "meaning": "Your dishwasher isn't getting enough water to fill. Siemens points to a kinked supply hose, blocked filters where the hose connects, or a tap that is partly closed or furred up.",
+      "checks": [
+        "Make sure the tap that feeds the dishwasher is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the supply hose behind the dishwasher isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the tap is open, the water pressure is normal and E18 still shows.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["siemens-dw-codes"],
+      "related": ["e15", "e22", "e24"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "dishwasher",
+      "slug": "e22",
+      "code": "E22",
+      "aka": [],
+      "headline": "the filters are blocked",
+      "meaning": "The filters in the bottom of your dishwasher are clogged with food, so water can't flow through properly. Siemens says to clean the filter system.",
+      "checks": [
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Scrape plates before loading, so less food ends up in the filter.",
+        "Run the programme again."
+      ],
+      "callWhen": "Book a technician if the filter is clean and E22 still shows.",
+      "likelyCause": "Food and grease in the filters. If they're clean, a pump or sensor fault.",
+      "fix": "repair",
+      "status": "sourced",
+      "sources": ["siemens-dw-codes"],
+      "related": ["e24", "e25", "e18"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "dishwasher",
+      "slug": "e24",
+      "code": "E24",
+      "aka": [],
+      "headline": "water isn't draining",
+      "meaning": "Your dishwasher can't pump the water out. Siemens links this to a blocked drain filter or pump, or a drain hose problem.",
+      "checks": [
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Check that the drain hose under the sink isn't kinked or squashed.",
+        "If the dishwasher drains into a new sink trap or waste disposer, the blanking plug may still be in place. Ask your installer or plumber to check.",
+        "Run the programme again."
+      ],
+      "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
+      "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["siemens-dw-e24"],
+      "related": ["e25", "e22", "e15"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "dishwasher",
+      "slug": "e25",
+      "code": "E25",
+      "aka": [],
+      "headline": "the drain pump is blocked",
+      "meaning": "Something is stopping the drain pump from turning, or its cover is loose. Siemens says one cause is a blocked pump.",
+      "checks": [
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Look into the sump under the filter for broken glass, bones, labels or pips, and lift them out carefully. Glass can be sharp.",
+        "Run the programme again."
+      ],
+      "callWhen": "Book a technician if the sump is clear and E25 still shows. The pump may need replacing.",
+      "likelyCause": "Broken glass, a bone or a label jammed in the drain pump, or a failed pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["siemens-dw-e25"],
+      "related": ["e24", "e22", "e15"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "dishwasher",
+      "slug": "e27",
+      "code": "E27",
+      "aka": [],
+      "headline": "the mains voltage is too low",
+      "meaning": "Your dishwasher has detected that the electricity supply is too low. Siemens says the dishwasher itself isn't at fault.",
+      "checks": [
+        "Switch the dishwasher off at the wall.",
+        "Check your distribution board for a tripped switch, and whether other appliances are affected.",
+        "Wait a few minutes, then switch on and try once more."
+      ],
+      "callWhen": "If E27 keeps coming back, ask an electrician to check the supply first. Book a technician if the supply is fine.",
+      "likelyCause": "Low or unstable mains voltage, for example after load-shedding, or a fault in the house wiring.",
+      "fix": "repair",
+      "status": "sourced",
+      "sources": ["siemens-dw-codes"],
+      "related": ["e18", "e15"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "washing-machine",
+      "slug": "e16",
+      "code": "E16",
+      "aka": ["F16"],
+      "headline": "the door isn't locked",
+      "meaning": "Your washing machine can't lock the door, so it won't start. Siemens says washing caught in the door or a very full drum can stop it closing.",
+      "checks": [
+        "Close the door firmly until it clicks.",
+        "Check that no clothing is caught between the door and the rubber seal.",
+        "If the drum is packed full, take a few items out.",
+        "Start the programme again."
+      ],
+      "callWhen": "Book a technician if the door is properly shut and E16 still shows.",
+      "likelyCause": "Washing in the way of the door, or a worn door lock or latch.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["siemens-za-wm-codes"],
+      "related": ["e17", "e18", "e32"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "washing-machine",
+      "slug": "e17",
+      "code": "E17",
+      "aka": ["F17"],
+      "headline": "water is taking too long to come in",
+      "meaning": "Your washing machine isn't filling in time. Siemens points to low water pressure or blocked filters where the supply hose connects.",
+      "checks": [
+        "Make sure the tap that feeds the machine is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the inlet hose behind the machine isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the tap is open, the water pressure is normal and E17 still shows.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["siemens-za-wm-codes"],
+      "related": ["e18", "e16", "e23"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "washing-machine",
+      "slug": "e18",
+      "code": "E18",
+      "aka": ["F18"],
+      "headline": "water isn't draining",
+      "meaning": "Your washing machine can't pump the water out, and water may be left in the drum. Siemens says a blocked pump or a kinked drain hose are common causes.",
+      "checks": [
+        "If you've just run a hot wash, let the water cool first.",
+        "Clean the pump filter, as your manual shows. Have a shallow tray and towels ready, because water will run out.",
+        "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
+        "Start a rinse and spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the filter is clean and E18 still shows. The drain pump may need replacing.",
+      "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["siemens-za-wm-codes"],
+      "related": ["e17", "e23", "e33"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "washing-machine",
+      "slug": "e23",
+      "code": "E23",
+      "aka": ["F23"],
+      "headline": "water is leaking into the base",
+      "meaning": "Your washing machine has sensed water in its base, which means it's leaking inside. Siemens says to turn off the tap straight away.",
+      "checks": [
+        "Close the tap that feeds the machine.",
+        "Switch the machine off at the wall.",
+        "Wipe up any water on the floor, and don't use the machine again until it has been checked."
+      ],
+      "callWhen": "Book a technician if E23 shows at all. The leak has to be found and fixed.",
+      "likelyCause": "A leak from a hose, the pump, the detergent drawer or a seal inside the machine.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["siemens-za-wm-codes"],
+      "related": ["e18", "e17", "e16"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "washing-machine",
+      "slug": "e32",
+      "code": "E32",
+      "aka": ["F32"],
+      "headline": "the load is out of balance",
+      "meaning": "Your washing machine stopped or slowed the spin because the washing is bunched to one side. Siemens treats this as a load problem, not a fault.",
+      "checks": [
+        "Open the door once the water has drained, and spread the washing out evenly.",
+        "Don't wash a single heavy item, like a bath mat or a duvet, on its own. Add a few towels to balance it.",
+        "Close zips and buttons on duvet and pillow covers.",
+        "Check that the machine stands level and doesn't rock."
+      ],
+      "callWhen": "Book a technician if the load is balanced, the machine is level and it still won't spin, or if it bangs loudly.",
+      "likelyCause": "An uneven load. If the load is fine, worn shock absorbers or a motor fault.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["siemens-za-wm-codes"],
+      "related": ["e33", "e18", "e16"]
+    },
+    {
+      "brand": "siemens",
+      "appliance": "washing-machine",
+      "slug": "e33",
+      "code": "E33",
+      "aka": ["F33"],
+      "headline": "there's too much foam",
+      "meaning": "Your washing machine has detected too much foam in the drum. Siemens says to use less detergent.",
+      "checks": [
+        "Use less detergent next time, especially for lightly soiled loads, and only use detergent made for automatic machines.",
+        "Let the machine finish draining by itself, then run a rinse programme with no detergent."
+      ],
+      "callWhen": "Book a technician if you're using the right amount of detergent and E33 keeps showing.",
+      "likelyCause": "Too much detergent, or the wrong kind. Rarely, a pressure sensor fault.",
+      "fix": "repair",
+      "status": "sourced",
+      "sources": ["siemens-za-wm-codes"],
+      "related": ["e32", "e18", "e17"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "washing-machine",
+      "slug": "4c",
+      "code": "4C",
+      "aka": ["4E", "E1"],
+      "headline": "water isn't coming in",
+      "meaning": "Your washing machine isn't getting water. Samsung says to check that the taps are open, the hoses aren't blocked and the water pressure is high enough.",
+      "checks": [
+        "Make sure the tap that feeds the machine is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the inlet hose behind the machine isn't kinked or squashed.",
+        "If you have both hot and cold hoses, check each is on the right tap."
+      ],
+      "callWhen": "Book a technician if the tap is open, the pressure is normal and 4C still shows.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["samsung-za-wm-codes"],
+      "related": ["5c", "oc", "dc"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "washing-machine",
+      "slug": "5c",
+      "code": "5C",
+      "aka": ["5E"],
+      "headline": "water isn't draining",
+      "meaning": "Your washing machine can't pump the water out. Samsung says to check that the drain hose isn't clogged and is fitted correctly, and to clean the debris filter.",
+      "checks": [
+        "If you've just run a hot wash, let the water cool first.",
+        "Clean the debris filter, as your manual shows. Have a shallow tray and towels ready, because water will run out.",
+        "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
+        "Start a rinse and spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the filter is clean and 5C still shows. The drain pump may need replacing.",
+      "likelyCause": "Fluff, coins or a sock in the debris filter, a kinked drain hose, or a failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["samsung-za-wm-codes"],
+      "related": ["4c", "lc", "oc"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "washing-machine",
+      "slug": "dc",
+      "code": "dC",
+      "aka": ["dE", "dC1", "dE1"],
+      "headline": "the door isn't closed",
+      "meaning": "Your washing machine has been started with the door open or not properly closed. Samsung says to make sure the door is shut and no washing is caught in it.",
+      "checks": [
+        "Close the door firmly until it clicks.",
+        "Check that no clothing is caught between the door and the rubber seal.",
+        "Start the programme again."
+      ],
+      "callWhen": "Book a technician if the door is properly shut and dC still shows.",
+      "likelyCause": "Washing in the way of the door, or a worn door lock or latch.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["samsung-za-wm-codes"],
+      "related": ["4c", "ue", "5c"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "washing-machine",
+      "slug": "ue",
+      "code": "UE",
+      "aka": ["Ub"],
+      "headline": "the load is out of balance",
+      "meaning": "Your washing machine can't spin because the washing is bunched to one side. Samsung says to spread the load evenly and make sure the machine stands on a flat, stable floor.",
+      "checks": [
+        "Open the door once the water has drained, and spread the washing out evenly.",
+        "Don't wash a single heavy item, like a bath mat or a duvet, on its own. Add a few towels to balance it.",
+        "Check that the machine stands level and doesn't rock."
+      ],
+      "callWhen": "Book a technician if the load is balanced, the machine is level and it still won't spin.",
+      "likelyCause": "An uneven load or a machine that isn't level. If those are fine, worn shock absorbers or a motor fault.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["samsung-za-wm-codes"],
+      "related": ["3c", "5c", "dc"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "washing-machine",
+      "slug": "oc",
+      "code": "OC",
+      "aka": ["OE", "OF"],
+      "headline": "there's too much water in the drum",
+      "meaning": "Your washing machine has detected that the water level is too high. Samsung says to restart after the spin, and to call for service if the code stays.",
+      "checks": [
+        "Let the machine finish draining by itself.",
+        "Then switch it off at the wall and close the tap that feeds it.",
+        "Switch it on again and start a rinse and spin programme."
+      ],
+      "callWhen": "Book a technician if OC comes back. Don't keep using the machine while it overfills.",
+      "likelyCause": "A faulty water inlet valve or water level sensor.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["samsung-za-wm-codes"],
+      "related": ["4c", "5c", "lc"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "washing-machine",
+      "slug": "lc",
+      "code": "LC",
+      "aka": ["LE", "LC1", "LE1"],
+      "headline": "there's a problem with the drain hose",
+      "meaning": "Your washing machine has detected a drain hose problem. Samsung says to check that the end of the drain hose isn't lying on the floor and isn't clogged.",
+      "checks": [
+        "Check that the end of the drain hose is hooked into the standpipe or sink, not lying on the floor.",
+        "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
+        "Start a rinse and spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the hose is fitted correctly and LC still shows.",
+      "likelyCause": "A drain hose that is too low, kinked or blocked, or a leak inside the machine.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["samsung-za-wm-codes"],
+      "related": ["5c", "oc", "4c"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "washing-machine",
+      "slug": "3c",
+      "code": "3C",
+      "aka": ["3E"],
+      "headline": "the drum motor isn't working properly",
+      "meaning": "Your washing machine has a problem with the motor that turns the drum. Samsung says to restart the cycle and call for service if the code stays.",
+      "checks": [
+        "Switch the machine off at the wall and close the tap that feeds it.",
+        "Wait a few minutes, then switch on and try once more.",
+        "Don't overload the drum when you try again."
+      ],
+      "callWhen": "Book a technician if 3C comes back.",
+      "likelyCause": "A motor, motor sensor or control board fault, or an overloaded drum.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["samsung-za-wm-codes"],
+      "related": ["ue", "hc", "5c"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "washing-machine",
+      "slug": "hc",
+      "code": "HC",
+      "aka": ["HE"],
+      "headline": "the water is overheating",
+      "meaning": "Your washing machine has a problem with its heating. Samsung says to switch it off, restart the cycle, and call for service if the code stays.",
+      "checks": [
+        "Switch the machine off at the wall and close the tap that feeds it.",
+        "Wait a few minutes, then switch on and try once more.",
+        "Don't keep running hot washes until it has been checked."
+      ],
+      "callWhen": "Book a technician if HC comes back.",
+      "likelyCause": "A faulty heating element or temperature sensor.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["samsung-za-wm-codes"],
+      "related": ["3c", "4c", "oc"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "dishwasher",
+      "slug": "4c",
+      "code": "4C",
+      "aka": ["4E"],
+      "headline": "water isn't coming in",
+      "meaning": "Your dishwasher isn't getting water. Samsung says to check that the water supply valve is open and the supply hose or valve filter isn't blocked or kinked.",
+      "checks": [
+        "Make sure the tap that feeds the dishwasher is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the supply hose behind the dishwasher isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the tap is open, the pressure is normal and 4C still shows.",
+      "likelyCause": "A closed tap, a blocked valve filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["samsung-za-dw-codes", "samsung-af-dw-codes"],
+      "related": ["5c", "lc", "hc"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "dishwasher",
+      "slug": "5c",
+      "code": "5C",
+      "aka": ["5E"],
+      "headline": "water isn't draining",
+      "meaning": "Your dishwasher can't pump the water out. Samsung says to check for a blocked or kinked drain hose, a blocked drain pump or a clogged filter.",
+      "checks": [
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Check that the drain hose under the sink isn't kinked or squashed.",
+        "If the dishwasher drains into a new sink trap or waste disposer, the blanking plug may still be in place. Ask your installer or plumber to check.",
+        "Run the programme again."
+      ],
+      "callWhen": "Book a technician if the filter and hose are clear and 5C still shows.",
+      "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["samsung-za-dw-codes", "samsung-af-dw-codes"],
+      "related": ["4c", "lc", "3c"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "dishwasher",
+      "slug": "lc",
+      "code": "LC",
+      "aka": ["LE"],
+      "headline": "a leak has been detected",
+      "meaning": "Your dishwasher has detected a leak. Samsung says to close the water supply and switch the dishwasher off, and lists loose hoses, worn seals, too much detergent and a dishwasher that leans forward as causes.",
+      "checks": [
+        "Close the tap that feeds the dishwasher.",
+        "Switch the dishwasher off at the wall.",
+        "Look for water on the floor in front of or under the machine, and wipe it up.",
+        "Use dishwasher detergent only. Washing-up liquid makes foam that can spill into the base.",
+        "Check that the dishwasher stands level."
+      ],
+      "callWhen": "Book a technician if LC comes back after the base has dried out, or if you can see water leaking.",
+      "likelyCause": "A loose or split hose, a worn door seal, too much foam, or a dishwasher that isn't level.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["samsung-za-dw-codes", "samsung-af-dw-codes"],
+      "related": ["5c", "4c", "hc"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "dishwasher",
+      "slug": "hc",
+      "code": "HC",
+      "aka": ["HE"],
+      "headline": "the water is overheating",
+      "meaning": "Your dishwasher has a problem with its heating. Samsung suggests running an empty cycle with detergent to test it, and calling for service if the code comes back.",
+      "checks": [
+        "Take the dishes out and run an empty programme with detergent.",
+        "If HC comes back, switch the dishwasher off at the wall and close the tap."
+      ],
+      "callWhen": "Book a technician if HC comes back.",
+      "likelyCause": "A faulty heating element, temperature sensor or control board.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["samsung-af-dw-codes"],
+      "related": ["3c", "4c", "5c"]
+    },
+    {
+      "brand": "samsung",
+      "appliance": "dishwasher",
+      "slug": "3c",
+      "code": "3C",
+      "aka": ["3E"],
+      "headline": "the wash pump isn't working properly",
+      "meaning": "Your dishwasher has a problem with the pump that sprays water. Samsung says to switch it off and restart it.",
+      "checks": [
+        "Switch the dishwasher off at the wall and close the tap that feeds it.",
+        "Wait a few minutes, then switch on and try once more.",
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows."
+      ],
+      "callWhen": "Book a technician if 3C comes back.",
+      "likelyCause": "A faulty wash pump, or something stuck in it.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["samsung-af-dw-codes"],
+      "related": ["hc", "5c", "4c"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "washing-machine",
+      "slug": "oe",
+      "code": "OE",
+      "aka": ["E03", "E21"],
+      "headline": "water isn't draining",
+      "meaning": "Your washing machine can't pump the water out. LG says to check for a kinked or clogged drain hose and to clean the drain pump filter.",
+      "checks": [
+        "If you've just run a hot wash, let the water cool first.",
+        "Clean the pump filter, as your manual shows. Have a shallow tray and towels ready, because water will run out.",
+        "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
+        "Start a rinse and spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the filter is clean and OE still shows. The drain pump may need replacing.",
+      "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["lg-wm-codes"],
+      "related": ["ie", "fe", "ue"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "washing-machine",
+      "slug": "ie",
+      "code": "IE",
+      "aka": ["E02", "E10"],
+      "headline": "water isn't coming in",
+      "meaning": "Your washing machine isn't filling. LG says to check that the water is on, the tap is open, the hose is connected and not kinked, and to clean the inlet filter.",
+      "checks": [
+        "Make sure the tap that feeds the machine is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the inlet hose behind the machine isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the tap is open, the pressure is normal and IE still shows. LG says the inlet valve may be faulty.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["lg-wm-codes"],
+      "related": ["oe", "pe", "fe"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "washing-machine",
+      "slug": "ue",
+      "code": "UE",
+      "aka": [],
+      "headline": "the load is out of balance",
+      "meaning": "Your washing machine can't spin because the washing is bunched to one side. LG says to spread the load evenly, keep the drum about two-thirds full and level the machine.",
+      "checks": [
+        "Open the door once the water has drained, and spread the washing out evenly.",
+        "Don't wash a single heavy item, like a bath mat or a duvet, on its own. Add a few towels to balance it.",
+        "Check that the machine stands level and doesn't rock."
+      ],
+      "callWhen": "Book a technician if the load is balanced, the machine is level and it still won't spin.",
+      "likelyCause": "An uneven load or a machine that isn't level. If those are fine, worn shock absorbers or a motor fault.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["lg-wm-codes"],
+      "related": ["le", "oe", "de"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "washing-machine",
+      "slug": "de",
+      "code": "dE",
+      "aka": ["dE1", "dE2", "E01"],
+      "headline": "the door won't lock",
+      "meaning": "Your washing machine can't lock the door, so it won't start. LG suggests switching off, unplugging and restarting.",
+      "checks": [
+        "Close the door firmly until it clicks.",
+        "Check that no clothing is caught between the door and the rubber seal.",
+        "Switch off at the wall, wait a minute, switch on and start the programme again."
+      ],
+      "callWhen": "Book a technician if the door is properly shut and dE still shows.",
+      "likelyCause": "Washing in the way of the door, or a worn door lock or latch.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["lg-wm-codes"],
+      "related": ["ue", "le", "ie"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "washing-machine",
+      "slug": "le",
+      "code": "LE",
+      "aka": [],
+      "headline": "the drum won't turn",
+      "meaning": "Your washing machine's motor can't turn the drum. LG says to switch off for 5 minutes, reduce the load and check for a coin or object stuck in the drum.",
+      "checks": [
+        "Switch the machine off at the wall and leave it off for 5 minutes.",
+        "Take some washing out if the drum is very full.",
+        "Feel round the drum for a coin or object caught in the holes."
+      ],
+      "callWhen": "Book a technician if LE keeps coming back.",
+      "likelyCause": "An overloaded drum, an object jamming the drum, or a motor or motor sensor fault.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["lg-wm-codes"],
+      "related": ["ue", "oe", "de"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "washing-machine",
+      "slug": "pe",
+      "code": "PE",
+      "aka": ["E33"],
+      "headline": "the water level sensor has a fault",
+      "meaning": "Your washing machine can't measure the water level. LG suggests switching off for 10 seconds and starting again.",
+      "checks": [
+        "Switch the machine off at the wall and close the tap that feeds it.",
+        "Wait a few minutes, then switch on and try once more."
+      ],
+      "callWhen": "Book a technician if PE comes back.",
+      "likelyCause": "A faulty water level (pressure) sensor or a blocked sensor hose.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["lg-wm-codes"],
+      "related": ["fe", "ie", "oe"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "washing-machine",
+      "slug": "fe",
+      "code": "FE",
+      "aka": ["E04", "E12"],
+      "headline": "there's too much water in the drum",
+      "meaning": "Your washing machine has filled too much. LG suggests switching off for a minute and running a short programme, stopping it if it doesn't drain.",
+      "checks": [
+        "Let the machine finish draining by itself.",
+        "Switch the machine off at the wall and close the tap that feeds it.",
+        "If it doesn't drain, or keeps overfilling, leave it off."
+      ],
+      "callWhen": "Book a technician if FE comes back. Don't keep using the machine while it overfills.",
+      "likelyCause": "A faulty water inlet valve or water level sensor.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["lg-wm-codes"],
+      "related": ["pe", "ie", "oe"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "washing-machine",
+      "slug": "te",
+      "code": "tE",
+      "aka": [],
+      "headline": "there's a heating fault",
+      "meaning": "Your washing machine has a problem with its heating, often the temperature sensor. LG suggests switching off for 10 seconds, draining and restarting.",
+      "checks": [
+        "Switch the machine off at the wall and close the tap that feeds it.",
+        "Wait a few minutes, then switch on and try once more.",
+        "Don't keep running hot washes until it has been checked."
+      ],
+      "callWhen": "Book a technician if tE comes back.",
+      "likelyCause": "A faulty temperature sensor or heating element.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["lg-wm-codes"],
+      "related": ["pe", "fe", "le"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "dishwasher",
+      "slug": "ae",
+      "code": "AE",
+      "aka": ["E1", "FE"],
+      "headline": "a leak or overfill has been detected",
+      "meaning": "Your dishwasher has detected too much water or a leak, which foam from washing-up liquid can cause. LG says to use dishwasher detergent and check that the dishwasher stands level.",
+      "checks": [
+        "Use dishwasher detergent only. Washing-up liquid makes foam that can spill into the base.",
+        "Check that the dishwasher stands level.",
+        "Load large plates and pots facing down.",
+        "Look for water on the floor in front of or under the machine, and wipe it up."
+      ],
+      "callWhen": "Book a technician if the dishwasher is level and AE comes back, or if AE shows with no water on the floor.",
+      "likelyCause": "Too much foam, a dishwasher that isn't level, or a leak from a hose or seal.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["lg-dw-codes"],
+      "related": ["oe", "ie", "be"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "dishwasher",
+      "slug": "ie",
+      "code": "IE",
+      "aka": [],
+      "headline": "water isn't coming in",
+      "meaning": "Not enough water is reaching the tub. LG says to check that the water is on, the inlet hose isn't kinked, and the shut-off valve is open. An installer may have closed it after fitting.",
+      "checks": [
+        "Make sure the tap that feeds the dishwasher is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the supply hose behind the dishwasher isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the tap is open, the pressure is normal and IE still shows.",
+      "likelyCause": "A closed valve, low water pressure or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["lg-dw-codes"],
+      "related": ["oe", "ae", "he"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "dishwasher",
+      "slug": "oe",
+      "code": "OE",
+      "aka": [],
+      "headline": "water isn't draining",
+      "meaning": "The tub isn't fully draining. LG says to clean the filter, check the drain hose for kinks and make sure its end is at least 30 cm above the floor. A little water below the filter is normal.",
+      "checks": [
+        "Let the dishwasher cool for 30 minutes.",
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Check that the drain hose under the sink isn't kinked or squashed.",
+        "If the dishwasher drains into a new sink trap or waste disposer, the blanking plug may still be in place. Ask your installer or plumber to check."
+      ],
+      "callWhen": "Book a technician if water stays above the filter after these checks.",
+      "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["lg-dw-codes"],
+      "related": ["ie", "ae", "be"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "dishwasher",
+      "slug": "he",
+      "code": "HE",
+      "aka": [],
+      "headline": "the water isn't heating",
+      "meaning": "Your dishwasher isn't heating the water. LG says this needs a technician.",
+      "checks": [
+        "Switch the dishwasher off at the wall and close the tap that feeds it.",
+        "Don't keep running programmes until it has been checked."
+      ],
+      "callWhen": "Book a technician. LG says this fault needs a technician.",
+      "likelyCause": "A faulty heater, temperature sensor or control board.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["lg-dw-codes"],
+      "related": ["ie", "oe", "ae"]
+    },
+    {
+      "brand": "lg",
+      "appliance": "dishwasher",
+      "slug": "be",
+      "code": "bE",
+      "aka": [],
+      "headline": "there's too much foam",
+      "meaning": "Your dishwasher has detected too much foam, usually from washing-up liquid or too much detergent. LG says not to use dish soap and to use less detergent.",
+      "checks": [
+        "Use dishwasher detergent only. Washing-up liquid makes foam that can spill into the base.",
+        "Use less detergent, or change to powder or tablets.",
+        "Run an empty programme with no detergent to clear the foam."
+      ],
+      "callWhen": "Book a technician if bE shows when there's no foam in the machine.",
+      "likelyCause": "Washing-up liquid or too much detergent. Rarely, a sensor fault.",
+      "fix": "repair",
+      "status": "sourced",
+      "sources": ["lg-dw-codes"],
+      "related": ["ae", "oe", "ie"]
+    },
+    {
+      "brand": "defy",
+      "appliance": "washing-machine",
+      "slug": "e1",
+      "code": "E1",
+      "aka": [],
+      "headline": "a filling or draining problem",
+      "meaning": "On a Defy DTL 160 top loader, E1 means water isn't coming in fast enough. On a DTL 153, E1 is a draining alarm. Defy codes differ between models, so check your model number on the lid or in the manual.",
+      "checks": [
+        "Make sure the tap that feeds the machine is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the inlet hose behind the machine isn't kinked or squashed.",
+        "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe."
+      ],
+      "callWhen": "Book a technician if the water supply and hoses are fine and E1 still shows.",
+      "likelyCause": "Low water pressure or a blocked inlet filter (filling), or a blocked drain hose or pump (draining).",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["defy-dtl160", "defy-dtl153"],
+      "related": ["e2", "e3", "e4"]
+    },
+    {
+      "brand": "defy",
+      "appliance": "washing-machine",
+      "slug": "e2",
+      "code": "E2",
+      "aka": [],
+      "headline": "a draining problem or the lid is open",
+      "meaning": "On a Defy DTL 160 top loader, E2 means water isn't draining properly. On a DTL 153, E2 means the lid was opened during the spin. Defy codes differ between models, so check your model number on the lid or in the manual.",
+      "checks": [
+        "Close the lid firmly.",
+        "Check that the drain hose isn't kinked, squashed or hooked up too high.",
+        "Start a spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the lid is shut, the hose is clear and E2 still shows.",
+      "likelyCause": "A kinked or blocked drain hose or pump, or a faulty lid switch.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["defy-dtl160", "defy-dtl153"],
+      "related": ["e1", "e3", "e4"]
+    },
+    {
+      "brand": "defy",
+      "appliance": "washing-machine",
+      "slug": "e3",
+      "code": "E3",
+      "aka": [],
+      "headline": "the load is out of balance",
+      "meaning": "Your Defy top loader stopped the spin because the washing is bunched to one side. Defy says to open the lid, spread the washing evenly and check that the machine is level. Defy codes differ between models, so check your model number on the lid or in the manual.",
+      "checks": [
+        "Open the lid and spread the washing evenly round the drum.",
+        "Don't wash a single heavy item, like a bath mat or a duvet, on its own. Add a few towels to balance it.",
+        "Check that the machine stands level and doesn't rock.",
+        "Close the lid and start the spin again."
+      ],
+      "callWhen": "Book a technician if the load is balanced, the machine is level and E3 keeps showing.",
+      "likelyCause": "An uneven load. If the load is fine, worn suspension rods or a motor fault.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["defy-dtl160", "defy-dtl153"],
+      "related": ["e1", "e2", "e4"]
+    },
+    {
+      "brand": "defy",
+      "appliance": "washing-machine",
+      "slug": "e4",
+      "code": "E4",
+      "aka": [],
+      "headline": "an overflow or filling problem",
+      "meaning": "On a Defy DTL 160 top loader, E4 means there's too much water inside, and Defy says to call for service. On a DTL 153, E4 means the water level wasn't reached 40 minutes after filling started. Defy codes differ between models, so check your model number on the lid or in the manual.",
+      "checks": [
+        "If the machine is overfilling, switch it off at the wall and close the tap.",
+        "Make sure the tap that feeds the machine is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal."
+      ],
+      "callWhen": "Book a technician if E4 shows on a machine that is overfilling, or if the water supply is fine and E4 still shows.",
+      "likelyCause": "A faulty water inlet valve or water level sensor, or low water pressure.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["defy-dtl160", "defy-dtl153"],
+      "related": ["e1", "e2", "e3"]
+    },
+    {
+      "brand": "electrolux",
+      "appliance": "washing-machine",
+      "slug": "e10",
+      "code": "E10",
+      "aka": ["E11", "C1"],
+      "headline": "water isn't coming in",
+      "meaning": "Your washing machine can't take in enough water. Electrolux lists this as a water supply problem.",
+      "checks": [
+        "Make sure the tap that feeds the machine is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the inlet hose behind the machine isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the tap is open, the pressure is normal and E10 still shows.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["electrolux-wm-e10", "electrolux-wm-codes"],
+      "related": ["e20", "e40", "ef0"]
+    },
+    {
+      "brand": "electrolux",
+      "appliance": "washing-machine",
+      "slug": "e20",
+      "code": "E20",
+      "aka": ["E21", "C2"],
+      "headline": "water isn't draining",
+      "meaning": "Your washing machine can't pump the water out. Electrolux links this to the pump, the drain hose or the filter.",
+      "checks": [
+        "If you've just run a hot wash, let the water cool first.",
+        "Clean the pump filter, as your manual shows. Have a shallow tray and towels ready, because water will run out.",
+        "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
+        "Start a rinse and spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the filter is clean and E20 still shows. The drain pump may need replacing.",
+      "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["electrolux-wm-e20", "electrolux-wm-codes"],
+      "related": ["e10", "ef0", "e40"]
+    },
+    {
+      "brand": "electrolux",
+      "appliance": "washing-machine",
+      "slug": "e40",
+      "code": "E40",
+      "aka": ["E41"],
+      "headline": "the door isn't locking",
+      "meaning": "Your washing machine can't lock the door. Electrolux lists this as a door lock problem.",
+      "checks": [
+        "Close the door firmly until it clicks.",
+        "Check that no clothing is caught between the door and the rubber seal.",
+        "If the drum is packed full, take a few items out.",
+        "Start the programme again."
+      ],
+      "callWhen": "Book a technician if the door is properly shut and E40 still shows. The door lock may need replacing.",
+      "likelyCause": "Washing in the way of the door, or a worn door lock.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["electrolux-wm-e40", "electrolux-wm-codes"],
+      "related": ["e10", "e20", "ef0"]
+    },
+    {
+      "brand": "electrolux",
+      "appliance": "washing-machine",
+      "slug": "ef0",
+      "code": "EF0",
+      "aka": ["EFo", "EF3"],
+      "headline": "a leak, too much foam or an unbalanced load",
+      "meaning": "Electrolux describes EF0 as a warning rather than an error. It can mean a leak, too much foam or an unbalanced load.",
+      "checks": [
+        "Use less detergent next time, especially for lightly soiled loads, and only use detergent made for automatic machines.",
+        "Open the door once the water has drained, and spread the washing out evenly.",
+        "Look for water on the floor under the machine. If you find any, close the tap and switch off at the wall."
+      ],
+      "callWhen": "Book a technician if there's water on the floor, or if EF0 keeps showing with the right detergent and a balanced load.",
+      "likelyCause": "Too much detergent, an uneven load, or a leak inside the machine.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["electrolux-wm-codes"],
+      "related": ["e20", "e10", "e40"]
+    },
+    {
+      "brand": "electrolux",
+      "appliance": "dishwasher",
+      "slug": "i10",
+      "code": "i10",
+      "aka": ["i11", "AL5", "C1"],
+      "headline": "water isn't coming in",
+      "meaning": "Your dishwasher isn't detecting enough water coming in. Electrolux lists this as a water inlet problem.",
+      "checks": [
+        "Make sure the tap that feeds the dishwasher is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the supply hose behind the dishwasher isn't kinked or squashed.",
+        "Avoid running the washing machine at the same time."
+      ],
+      "callWhen": "Book a technician if the tap is open, the pressure is normal and i10 still shows.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["electrolux-dw-i10", "electrolux-dw-codes"],
+      "related": ["i20", "i30", "i60"]
+    },
+    {
+      "brand": "electrolux",
+      "appliance": "dishwasher",
+      "slug": "i20",
+      "code": "i20",
+      "aka": ["C2", "F2", "AL6"],
+      "headline": "water isn't draining",
+      "meaning": "Water isn't leaving the tub in time. Electrolux lists this as a draining problem.",
+      "checks": [
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Check that the drain hose under the sink isn't kinked or squashed.",
+        "If the dishwasher drains into a new sink trap or waste disposer, the blanking plug may still be in place. Ask your installer or plumber to check.",
+        "Run the programme again."
+      ],
+      "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
+      "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["electrolux-dw-i20", "electrolux-dw-codes"],
+      "related": ["i10", "i30", "i60"]
+    },
+    {
+      "brand": "electrolux",
+      "appliance": "dishwasher",
+      "slug": "i30",
+      "code": "i30",
+      "aka": [],
+      "headline": "the anti-flood protection has tripped",
+      "meaning": "Your dishwasher has found water in its base, which can mean a leak inside. Electrolux says to close the water tap first.",
+      "checks": [
+        "Close the tap that feeds the dishwasher.",
+        "Look for water on the floor in front of or under the machine, and wipe it up.",
+        "Use dishwasher detergent only. Washing-up liquid makes foam that can spill into the base.",
+        "Check that no pot, tray or large plate is blocking the spray arms, and that bowls haven't tipped over and filled with water.",
+        "Don't tip or tilt the machine to drain it."
+      ],
+      "callWhen": "Book a technician if i30 comes back once the base has dried out. The leak has to be found before the dishwasher is used again.",
+      "likelyCause": "A leak from a hose, a seal or the pump, or foam or spray escaping from the tub.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["electrolux-dw-i30", "electrolux-dw-codes"],
+      "related": ["i20", "i10", "i60"]
+    },
+    {
+      "brand": "electrolux",
+      "appliance": "dishwasher",
+      "slug": "i60",
+      "code": "i60",
+      "aka": ["i61", "i69", "i6C"],
+      "headline": "the water isn't heating",
+      "meaning": "Your dishwasher isn't heating the water properly. Electrolux lists this as a heating system fault.",
+      "checks": [
+        "Switch the dishwasher off at the wall and close the tap that feeds it.",
+        "Wait a few minutes, then switch on and try once more.",
+        "Don't keep running programmes until it has been checked."
+      ],
+      "callWhen": "Book a technician if i60 comes back.",
+      "likelyCause": "A faulty heating element, temperature sensor or control board.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["electrolux-dw-codes"],
+      "related": ["i10", "i20", "i30"]
+    },
+    {
+      "brand": "aeg",
+      "appliance": "washing-machine",
+      "slug": "e10",
+      "code": "E10",
+      "aka": ["E11", "C1"],
+      "headline": "water isn't coming in",
+      "meaning": "Your washing machine can't take in enough water. AEG lists this as a water supply problem.",
+      "checks": [
+        "Make sure the tap that feeds the machine is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the inlet hose behind the machine isn't kinked or squashed."
+      ],
+      "callWhen": "Book a technician if the tap is open, the pressure is normal and E10 still shows.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["aeg-wm-codes"],
+      "related": ["e20", "e40", "ef0"]
+    },
+    {
+      "brand": "aeg",
+      "appliance": "washing-machine",
+      "slug": "e20",
+      "code": "E20",
+      "aka": ["E21", "C2"],
+      "headline": "water isn't draining",
+      "meaning": "Your washing machine can't pump the water out. AEG links this to the pump, the drain hose or the filter.",
+      "checks": [
+        "If you've just run a hot wash, let the water cool first.",
+        "Clean the pump filter, as your manual shows. Have a shallow tray and towels ready, because water will run out.",
+        "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
+        "Start a rinse and spin programme to test it."
+      ],
+      "callWhen": "Book a technician if the filter is clean and E20 still shows. The drain pump may need replacing.",
+      "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["aeg-wm-codes"],
+      "related": ["e10", "ef0", "e40"]
+    },
+    {
+      "brand": "aeg",
+      "appliance": "washing-machine",
+      "slug": "e40",
+      "code": "E40",
+      "aka": ["E41"],
+      "headline": "the door isn't locking",
+      "meaning": "Your washing machine can't lock the door. AEG lists this as a door lock problem.",
+      "checks": [
+        "Close the door firmly until it clicks.",
+        "Check that no clothing is caught between the door and the rubber seal.",
+        "If the drum is packed full, take a few items out.",
+        "Start the programme again."
+      ],
+      "callWhen": "Book a technician if the door is properly shut and E40 still shows. The door lock may need replacing.",
+      "likelyCause": "Washing in the way of the door, or a worn door lock.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["aeg-wm-codes"],
+      "related": ["e10", "e20", "ef0"]
+    },
+    {
+      "brand": "aeg",
+      "appliance": "washing-machine",
+      "slug": "ef0",
+      "code": "EF0",
+      "aka": ["EFo", "EF3"],
+      "headline": "a leak, too much foam or an unbalanced load",
+      "meaning": "AEG describes EF0 as a warning rather than an error. It can mean a leak, too much foam or an unbalanced load.",
+      "checks": [
+        "Use less detergent next time, especially for lightly soiled loads, and only use detergent made for automatic machines.",
+        "Open the door once the water has drained, and spread the washing out evenly.",
+        "Look for water on the floor under the machine. If you find any, close the tap and switch off at the wall."
+      ],
+      "callWhen": "Book a technician if there's water on the floor, or if EF0 keeps showing with the right detergent and a balanced load.",
+      "likelyCause": "Too much detergent, an uneven load, or a leak inside the machine.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["aeg-wm-codes"],
+      "related": ["e20", "e10", "e40"]
+    },
+    {
+      "brand": "aeg",
+      "appliance": "dishwasher",
+      "slug": "i10",
+      "code": "i10",
+      "aka": ["i11", "AL5", "C1"],
+      "headline": "water isn't coming in",
+      "meaning": "Your dishwasher isn't detecting enough water coming in. AEG lists this as a water inlet problem.",
+      "checks": [
+        "Make sure the tap that feeds the dishwasher is fully open.",
+        "Check that the water is on in the house: open another tap and see if the pressure is normal.",
+        "Check that the supply hose behind the dishwasher isn't kinked or squashed.",
+        "Avoid running the washing machine at the same time."
+      ],
+      "callWhen": "Book a technician if the tap is open, the pressure is normal and i10 still shows.",
+      "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["aeg-dw-codes"],
+      "related": ["i20", "i30", "i60"]
+    },
+    {
+      "brand": "aeg",
+      "appliance": "dishwasher",
+      "slug": "i20",
+      "code": "i20",
+      "aka": ["C2", "F2", "AL6"],
+      "headline": "water isn't draining",
+      "meaning": "Water isn't leaving the tub in time. AEG lists this as a draining problem.",
+      "checks": [
+        "Take out the filter in the bottom of the dishwasher, rinse it under the tap, and fit it back firmly, as your manual shows.",
+        "Check that the drain hose under the sink isn't kinked or squashed.",
+        "If the dishwasher drains into a new sink trap or waste disposer, the blanking plug may still be in place. Ask your installer or plumber to check.",
+        "Run the programme again."
+      ],
+      "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
+      "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["aeg-dw-codes"],
+      "related": ["i10", "i30", "i60"]
+    },
+    {
+      "brand": "aeg",
+      "appliance": "dishwasher",
+      "slug": "i30",
+      "code": "i30",
+      "aka": [],
+      "headline": "the anti-flood protection has tripped",
+      "meaning": "Your dishwasher has found water in its base, which can mean a leak inside. AEG says to close the water tap first.",
+      "checks": [
+        "Close the tap that feeds the dishwasher.",
+        "Look for water on the floor in front of or under the machine, and wipe it up.",
+        "Use dishwasher detergent only. Washing-up liquid makes foam that can spill into the base.",
+        "Check that no pot, tray or large plate is blocking the spray arms, and that bowls haven't tipped over and filled with water.",
+        "Don't tip or tilt the machine to drain it."
+      ],
+      "callWhen": "Book a technician if i30 comes back once the base has dried out. The leak has to be found before the dishwasher is used again.",
+      "likelyCause": "A leak from a hose, a seal or the pump, or foam or spray escaping from the tub.",
+      "fix": "either",
+      "status": "sourced",
+      "sources": ["aeg-dw-codes"],
+      "related": ["i20", "i10", "i60"]
+    },
+    {
+      "brand": "aeg",
+      "appliance": "dishwasher",
+      "slug": "i60",
+      "code": "i60",
+      "aka": ["i61", "i69", "i6C"],
+      "headline": "the water isn't heating",
+      "meaning": "Your dishwasher isn't heating the water properly. AEG lists this as a heating system fault.",
+      "checks": [
+        "Switch the dishwasher off at the wall and close the tap that feeds it.",
+        "Wait a few minutes, then switch on and try once more.",
+        "Don't keep running programmes until it has been checked."
+      ],
+      "callWhen": "Book a technician if i60 comes back.",
+      "likelyCause": "A faulty heating element, temperature sensor or control board.",
+      "fix": "part",
+      "status": "sourced",
+      "sources": ["aeg-dw-codes"],
+      "related": ["i10", "i20", "i30"]
     }
   ]
 }

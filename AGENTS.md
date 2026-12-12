@@ -7,7 +7,7 @@ This is the website for **Happy Appliances**, a SMEG-authorised appliance repair
 - Every phone number, address, fee, guarantee period, year, name and count comes from `src/data/business.json`, through `src/lib/business.ts`. Never type them into a page.
 - If a fact is missing, leave the `{{PLACEHOLDER}}` in `business.json`, build the page around it, and comment on the issue saying what you need. The production build fails while any placeholder remains. That is intended.
 - No made-up reviews, ratings, review counts, customer names, prices, response times or "years of experience". Reviews must be real Google reviews, quoted word for word, with a source link.
-- Fault codes, product lines and technical claims come only from the owner or SMEG documentation. If you can't source it, leave it out and ask.
+- Fault codes, product lines and technical claims come only from the owner or SMEG documentation. The one exception is fault code pages for other brands the business repairs out of warranty (`brandsServiced`): their codes come only from that maker's own manuals or support pages, cited in `fault-codes.json`. If you can't source it, leave it out and ask.
 
 ## Brand and legal wording
 
