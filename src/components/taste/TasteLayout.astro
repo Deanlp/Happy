@@ -253,6 +253,21 @@ const analyticsOn = Boolean(ga4Id());
           display: none;
         }
       }
+      /* the phone action bar: call and WhatsApp as two 48px icon buttons, the page's main action
+         taking the rest of the row, so a long label like "Book a SMEG repair" still fits at 360px */
+      @media (max-width: 639px) {
+        .actionbar--icons {
+          grid-auto-flow: row;
+          grid-template-columns: 48px 48px minmax(0, 1fr);
+        }
+        .actionbar__icon {
+          padding: 0;
+        }
+        .actionbar__icon svg {
+          width: 22px;
+          height: 22px;
+        }
+      }
       .wa-link {
         display: inline-flex;
         align-items: center;
@@ -569,9 +584,29 @@ const analyticsOn = Boolean(ga4Id());
         </div>
       </div>
     </footer>
-    <nav class="actionbar" aria-label="Quick actions">
-      <a class="btn btn--secondary" href={telHref()}>
-        Call us
+    <nav class="actionbar actionbar--icons" aria-label="Quick actions">
+      <a class="btn btn--secondary actionbar__icon" href={telHref()} aria-label="Call us">
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>
+        </svg>
+      </a>
+      <a
+        class="btn btn--secondary actionbar__icon"
+        href={whatsappHref()}
+        rel="noopener"
+        aria-label="WhatsApp us"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"></path>
+        </svg>
       </a>
       <a class="btn btn--primary" href={actionHref}>
         {action}
