@@ -334,56 +334,6 @@
       ]
     },
     {
-      "id": "fridge",
-      "name": "Fridge or freezer",
-      "booking": "Fridge and freezer",
-      "symptoms": [
-        {
-          "id": "not-cold",
-          "label": "Not cold enough",
-          "checks": [
-            "Check that the temperature setting hasn't been changed.",
-            "Check that the door closes fully and the seal isn't torn.",
-            "Leave space around the back and sides so it can breathe, and don't block the vents inside.",
-            "Give it 24 hours after a power cut or a big shop to cool down."
-          ],
-          "cause": "Often a fan, the thermostat or a defrost fault. If it's warm all over, it may be the compressor or a gas leak.",
-          "fix": "either"
-        },
-        {
-          "id": "ice",
-          "label": "Ice building up",
-          "checks": [
-            "Check that the door closes fully and the seal isn't torn.",
-            "Don't put hot food straight in.",
-            "Don't chip ice off with a knife or sharp tool."
-          ],
-          "cause": "Often a worn door seal or a defrost fault.",
-          "fix": "either"
-        },
-        {
-          "id": "water",
-          "label": "Water inside or on the floor",
-          "checks": [
-            "Check whether the drain hole at the back of the fridge is blocked with food, and clear it gently with warm water.",
-            "If it has a water dispenser, check for water near the supply hose."
-          ],
-          "cause": "Often a blocked defrost drain or a leaking water supply.",
-          "fix": "either"
-        },
-        {
-          "id": "noisy",
-          "label": "Noisy",
-          "checks": [
-            "Check that the fridge stands level and isn't touching the wall or cupboards.",
-            "Check that nothing on top or behind it is rattling."
-          ],
-          "cause": "Often a fan, or the compressor working too hard.",
-          "fix": "either"
-        }
-      ]
-    },
-    {
       "id": "microwave",
       "name": "Microwave",
       "booking": "Microwave",

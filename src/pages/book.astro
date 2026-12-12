@@ -1,15 +1,12 @@
 ---
 import { pageTitle } from "../lib/seo";
-import { getCollection } from "astro:content";
 import TasteLayout from "../components/taste/TasteLayout.astro";
 import PageHead from "../components/taste/PageHead.astro";
 import BookingForm from "../components/taste/BookingForm.astro";
+import { repairBookingOptions } from "../lib/booking";
 import { business, callOutFeeText, hoursText, telHref, whatsappHref } from "../lib/business";
 
-const appliances = (await getCollection("appliances", ({ data }) => !data.draft))
-  .sort((a, b) => a.data.order - b.data.order)
-  .map((a) => a.data.applianceName);
-const options = [...appliances, "Appliance care or deep clean", "Something else"];
+const options = await repairBookingOptions();
 const fee = callOutFeeText();
 ---
 
@@ -29,10 +26,21 @@ const fee = callOutFeeText();
     </Fragment>
   </PageHead>
 
-  <section class="section ground-surface" id="booking" aria-labelledby="booking-h">
+  <section class="section ground-surface" id="booking" aria-label="Booking">
     <div class="wrap grid grid--top">
-      <div class="span-4 stack-6">
-        <h2 id="booking-h">Your details</h2>
+      <!-- The form comes first, so on a phone it starts right under the page title; on a wide
+           screen the ways to reach us sit to its left. -->
+      <div class="span-7 start-6 book-main">
+        <BookingForm
+          button="Send the booking"
+          topic="appliance"
+          options={options}
+          intro="Hi, I'd like to book a repair."
+          source="book-page"
+        />
+      </div>
+      <div class="span-4 start-1 book-aside stack-6">
+        <h2 id="booking-h">Or reach us directly</h2>
         <dl class="contact-list">
           <dt>Phone</dt>
           <dd>
@@ -50,15 +58,6 @@ const fee = callOutFeeText();
           <dd>{hoursText()}</dd>
         </dl>
       </div>
-      <div class="span-7 start-6">
-        <BookingForm
-          button="Send the booking"
-          topic="appliance"
-          options={options}
-          intro="Hi, I'd like to book a repair."
-          source="book-page"
-        />
-      </div>
     </div>
   </section>
 </TasteLayout>
@@ -73,3 +72,17 @@ const fee = callOutFeeText();
     if (match) match.selected = true;
   })();
 </script>
+
+<style>
+  @media (max-width: 1023px) {
+    .book-aside {
+      margin-top: var(--s-6);
+    }
+  }
+  @media (min-width: 1024px) {
+    .book-main,
+    .book-aside {
+      grid-row: 1;
+    }
+  }
+</style>

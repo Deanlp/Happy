@@ -211,12 +211,16 @@ const data = {
       f.replaceChildren(...a.faults.map((t) => new Option(t, t, false, t === keep)));
     }
 
-    // What the visitor picks. Until they pick something, the blanks only hold an example.
-    let touched = false;
+    // What the visitor picks, blank by blank. A blank they never touched only holds an example,
+    // so it is never carried into the booking (changing just the appliance must not book the
+    // example suburb).
+    const touched = new Set();
     form.addEventListener("change", (e) => {
-      touched = true;
-      stop();
       const t = e.target;
+      touched.add(t.name);
+      // A new appliance resets the fault list, so the fault shown is no longer the visitor's.
+      if (t.name === "appliance") touched.delete("fault");
+      stop();
       if (t.name === "appliance") {
         const a = applianceOf(t.value);
         show("appliance", a.word);
@@ -274,17 +278,32 @@ const data = {
     // "Book this repair": fill in the booking form on this page, or open /book/ with the answers.
     form.addEventListener("submit", (e) => {
       const book = document.querySelector("#book form.form");
-      if (!book) return;
+      if (!book) {
+        // Going to /book/: send only the blanks the visitor chose.
+        for (const n of ["appliance", "fault", "suburb"]) {
+          const chosen = touched.has(n) || (n === "appliance" && touched.has("fault"));
+          sel(n).disabled = !chosen;
+        }
+        setTimeout(() => {
+          for (const n of ["appliance", "fault", "suburb"]) sel(n).disabled = false;
+        });
+        return;
+      }
       e.preventDefault();
       stop();
       // Only fill in the booking form with what the visitor chose: an example they never touched
-      // would book the wrong appliance in the wrong suburb.
-      if (touched) {
+      // would book the wrong appliance or the wrong suburb.
+      const pickedFault = touched.has("fault");
+      const pickedAppliance = pickedFault || touched.has("appliance");
+      if (pickedAppliance || touched.has("suburb")) {
         const a = applianceOf(sel("appliance").value);
-        const fault = sel("fault").value;
         window.dispatchEvent(
           new CustomEvent("booking:prefill", {
-            detail: { match: a.match, suburb: sel("suburb").value, note: `My ${a.word} ${fault}.` },
+            detail: {
+              match: pickedAppliance ? a.match : [],
+              suburb: touched.has("suburb") ? sel("suburb").value : "",
+              note: pickedFault ? `My ${a.word} ${sel("fault").value}.` : "",
+            },
           }),
         );
       }
