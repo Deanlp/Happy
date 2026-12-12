@@ -9,6 +9,7 @@ import BookingForm from "../components/taste/BookingForm.astro";
 import SentenceForm from "../components/taste/SentenceForm.astro";
 import BrandRoll from "../components/taste/BrandRoll.astro";
 import { getSuburbs } from "../lib/areas";
+import { repairBookingOptions } from "../lib/booking";
 import { CARE } from "../components/sites/happyappliances/site";
 import {
   business,
@@ -23,6 +24,7 @@ import { getReviews, googleRating, reviewMonth } from "../lib/reviews";
 import smegLogo from "../assets/brand/smeg-logo.svg?url";
 
 const fee = callOutFeeText();
+const bookingOptions = await repairBookingOptions();
 const care = business.carePricing.services;
 const ACTION = "Book a repair";
 
@@ -476,8 +478,8 @@ const schema = {
   </section>
 
   <section class="section" id="book" aria-labelledby="book-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 stack-6">
+    <div class="wrap grid grid--top book-grid">
+      <div class="span-5 book-head">
         <div class="section-head">
           <h2 id="book-h">Repair booking</h2>
           <p>
@@ -485,6 +487,16 @@ const schema = {
             us.
           </p>
         </div>
+      </div>
+      <div class="span-6 start-7 book-main">
+        <BookingForm
+          button="Send the booking"
+          topic="appliance"
+          options={bookingOptions}
+          intro="Hi, I'd like to book a repair."
+        />
+      </div>
+      <div class="span-5 start-1 book-aside">
         <dl class="contact-list">
           <dt>Phone</dt>
           <dd>
@@ -523,19 +535,25 @@ const schema = {
           ))}
         </dl>
       </div>
-      <div class="span-6 start-7">
-        <BookingForm
-          button="Send the booking"
-          topic="appliance"
-          options={[...appliances.map((a) => a.name)]}
-          intro="Hi, I'd like to book a repair."
-        />
-      </div>
     </div>
   </section>
 </TasteLayout>
 
 <style is:global>
+  /* #book: on a phone the form comes straight after the heading (the hero's "Book this repair"
+     lands on it), with the ways to reach us after it. On a wide screen the heading and those
+     details share the left column and the form takes the right. */
+  .book-grid > .book-aside {
+    margin-top: var(--s-6);
+  }
+  @media (min-width: 1024px) {
+    .book-grid {
+      grid-template-rows: auto 1fr;
+    }
+    .book-grid > .book-main {
+      grid-row: 1 / span 2;
+    }
+  }
   /* Hero (DESIGN.md): the H1 at heading size over the sentence form, the photo beside it. */
   main > .hero.hero--sentence {
     height: auto;

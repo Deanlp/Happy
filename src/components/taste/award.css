@@ -6,6 +6,9 @@
 :root {
   --blank: #264b96;
   --settle: cubic-bezier(0.2, 1.25, 0.3, 1);
+  /* The nav is fixed, so anything scrolled to (an #anchor, a focused field, the fault finder's
+     next question) stops below it instead of under it. :root outranks system.css's html rule. */
+  scroll-padding-top: calc(var(--nav, 72px) + 16px);
 }
 
 /* a static blank: a word written in on its underline (the 404, headings) */
