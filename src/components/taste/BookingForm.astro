@@ -216,7 +216,7 @@ const label = topic === "appliance" ? "Appliance" : "Service";
         .catch(() => {});
     }
   };
-  const say = (form, text, link) => {
+  const say = (form, text, link, linkText = "Send it on WhatsApp instead") => {
     const status = form.querySelector("[data-form-status]");
     if (!status) return;
     status.textContent = text;
@@ -226,7 +226,7 @@ const label = topic === "appliance" ? "Appliance" : "Service";
       a.href = link;
       a.target = "_blank";
       a.rel = "noopener";
-      a.textContent = "Send it on WhatsApp instead";
+      a.textContent = linkText;
       status.append(" ", a, ".");
     }
   };
@@ -275,6 +275,14 @@ const label = topic === "appliance" ? "Appliance" : "Service";
       if (!endpoint || !ready.get(endpoint)) {
         sent(form, "whatsapp");
         window.open(wa, "_blank", "noopener");
+        // WhatsApp only gets the message once the customer presses send there, so say so here
+        // (and give the link again in case the browser blocked the new tab).
+        say(
+          form,
+          "WhatsApp has opened with your details. Press send there so we get them.",
+          wa,
+          "Open WhatsApp again",
+        );
         return;
       }
       const topic = form.dataset.topic ?? "appliance";

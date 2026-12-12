@@ -1235,11 +1235,14 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 .rows--spec .rows__name { font-weight: 400; color: var(--muted); }
 
 /* forms (booking-form): fields on the system's control height, one radius, labels above */
+/* a field's border is 55% ink, at least 3:1 on the ground and the surface (WCAG 1.4.11 non-text contrast;
+   --line-strong at 20% measured 1.55:1, too faint to find the boxes on a phone in daylight) */
+.form { --field-line: color-mix(in oklab, var(--ink) 55%, transparent); }
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
 .form > :is(.field--full, .btn-row, p) { grid-column: 1 / -1; }
 .field { display: grid; gap: var(--s-2); font-size: var(--t-small); font-weight: 500; }
 .field :is(input, select, textarea) {
-  width: 100%; height: var(--btn-h); padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  width: 100%; height: var(--btn-h); padding: 0 var(--s-3); border: 1px solid var(--field-line); border-radius: var(--r-sm);
   background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.4 var(--font-text);
 }
 .field textarea { height: auto; min-height: 120px; padding-block: var(--s-3); resize: vertical; }

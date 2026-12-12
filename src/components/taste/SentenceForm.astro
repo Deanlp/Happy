@@ -104,6 +104,9 @@ const data = {
         </svg>
       </button>
       <slot name="aside" />
+      <button class="ss__pause" type="button" data-sentence-pause hidden>
+        Stop the examples
+      </button>
     </div>
   </form>
   <div class="ss__pics" aria-hidden="true">
@@ -208,8 +211,10 @@ const data = {
       f.replaceChildren(...a.faults.map((t) => new Option(t, t, false, t === keep)));
     }
 
-    // What the visitor picks.
+    // What the visitor picks. Until they pick something, the blanks only hold an example.
+    let touched = false;
     form.addEventListener("change", (e) => {
+      touched = true;
       stop();
       const t = e.target;
       if (t.name === "appliance") {
@@ -243,11 +248,20 @@ const data = {
     const start = () => {
       if (!stopped && !timer) timer = setInterval(step, 3600);
     };
+    // A visible way to stop the moving examples (WCAG 2.2.2 Pause, Stop, Hide).
+    const pause = root.querySelector("[data-sentence-pause]");
     function stop() {
       stopped = true;
       clearInterval(timer);
       timer = 0;
       root.classList.add("is-yours");
+      // keep it while it has focus, so a keyboard user's focus isn't lost; it goes when they move on
+      if (pause && document.activeElement !== pause) pause.hidden = true;
+    }
+    if (pause && !stopped) {
+      pause.hidden = false;
+      pause.addEventListener("click", stop);
+      pause.addEventListener("blur", () => stopped && (pause.hidden = true));
     }
     form.addEventListener("focusin", stop);
     form.addEventListener("pointerdown", stop);
@@ -262,13 +276,18 @@ const data = {
       const book = document.querySelector("#book form.form");
       if (!book) return;
       e.preventDefault();
-      const a = applianceOf(sel("appliance").value);
-      const fault = sel("fault").value;
-      window.dispatchEvent(
-        new CustomEvent("booking:prefill", {
-          detail: { match: a.match, suburb: sel("suburb").value, note: `My ${a.word} ${fault}.` },
-        }),
-      );
+      stop();
+      // Only fill in the booking form with what the visitor chose: an example they never touched
+      // would book the wrong appliance in the wrong suburb.
+      if (touched) {
+        const a = applianceOf(sel("appliance").value);
+        const fault = sel("fault").value;
+        window.dispatchEvent(
+          new CustomEvent("booking:prefill", {
+            detail: { match: a.match, suburb: sel("suburb").value, note: `My ${a.word} ${fault}.` },
+          }),
+        );
+      }
       const target = document.querySelector("#book");
       target.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
       setTimeout(
@@ -426,6 +445,21 @@ const data = {
   }
   .ss__go:active {
     transform: scale(0.98);
+  }
+  /* the examples' stop control: a quiet text button beside the main one */
+  .ss__pause {
+    min-height: 44px;
+    padding: 0 var(--s-2);
+    background: none;
+    border: 0;
+    color: var(--ink);
+    font: 500 var(--t-small) / 1.4 var(--font-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .ss__pause[hidden] {
+    display: none;
   }
 
   /* the photographs: stacked, the one in use on top */
