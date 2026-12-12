@@ -134,7 +134,7 @@
     {
       "id": "extractor",
       "name": "Extractor or cooker hood",
-      "booking": "Something else",
+      "booking": "Extractor or cooker hood",
       "symptoms": [
         {
           "id": "weak",
@@ -368,41 +368,6 @@
           ],
           "cause": "Often a turntable motor or a worn roller ring.",
           "fix": "part"
-        }
-      ]
-    },
-    {
-      "id": "coffee-machine",
-      "name": "Coffee machine",
-      "booking": "Something else",
-      "symptoms": [
-        {
-          "id": "no-coffee",
-          "label": "No coffee or very slow",
-          "checks": [
-            "Check that the water tank is full and seated properly.",
-            "Descale the machine, as your manual shows.",
-            "Use a coarser grind if the coffee comes through very slowly."
-          ],
-          "cause": "Often scale, a blocked part or the pump.",
-          "fix": "either"
-        },
-        {
-          "id": "leaking",
-          "label": "Leaking",
-          "checks": [
-            "Check that the water tank and drip tray are seated properly.",
-            "Empty the drip tray and grounds container."
-          ],
-          "cause": "Often a seal or a cracked part.",
-          "fix": "part"
-        },
-        {
-          "id": "not-hot",
-          "label": "Coffee not hot",
-          "checks": ["Descale the machine, as your manual shows.", "Warm the cup first."],
-          "cause": "Often scale or the heating part.",
-          "fix": "either"
         }
       ]
     }
