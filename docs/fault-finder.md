@@ -1,4 +1,4 @@
-# Fault finder and fault code pages (HH-028)
+# Fault finder and fault code pages (HH-028, other brands HH-031)
 
 Two parts, both driven by data files, so new content needs no code changes.
 
@@ -14,17 +14,39 @@ The troubleshooter also looks up error codes in `fault-codes.json`, so a code ad
 Every fault in `fault-codes.json` has a `status`:
 
 - `verified`: checked by Dean or a technician. Published.
-- `sourced`: matches a SMEG manual listed in `sources`. Published. A sourced entry must list at least one source, or the build fails.
+- `sourced`: matches the maker's own manual or support page listed in `sources`. Published. A sourced entry must list at least one source, or the build fails.
 - `to-verify`: not yet checked. **Production builds leave these out completely.** Branch previews show them with a yellow "TO VERIFY" banner, `noindex` and no structured data, so you can read and check them.
 
-AGENTS.md says fault codes come only from SMEG documentation or the owner. That is why every code page cites a SMEG manual, and anything else waits as `to-verify`.
+AGENTS.md says fault codes come only from the owner or the maker's own documentation: SMEG manuals for SMEG, and for other brands that maker's manuals or support pages. That is why every code page cites a source, and anything else waits as `to-verify`.
+
+## Other brands (HH-031)
+
+Brands other than SMEG are the ones the owner listed in `business.json` (`brandsServiced`), which the business repairs once they're out of the maker's warranty. Their pages:
+
+- use the brand's `name` exactly as spelt in `brandsServiced`, so the fault finder's brand step finds their codes;
+- show a warranty note (`FaultBrandNote.astro`): the business is independent, repairs the brand out of warranty, and warranty claims go to the maker or the shop first. Never word anything as authorised by that brand;
+- cite the maker's support pages. Some of these are the maker's UK, US or other regional sites, because the South African site doesn't publish every code. Models sold here can differ, so the owner should spot-check.
+
+| Brand      | Washing machine codes                 | Dishwasher codes             |
+| ---------- | ------------------------------------- | ---------------------------- |
+| Bosch      | E16, E17, E18, E23, E32, E33          | E15, E18, E22, E24, E25, E27 |
+| Siemens    | E16, E17, E18, E23, E32, E33          | E15, E18, E22, E24, E25, E27 |
+| Samsung    | 4C, 5C, dC, UE, OC, LC, 3C, HC        | 4C, 5C, LC, HC, 3C           |
+| LG         | OE, IE, UE, dE, LE, PE, FE, tE        | AE, IE, OE, HE, bE           |
+| Defy       | E1, E2, E3, E4 (top loaders)          | none yet (no Defy source)    |
+| Electrolux | E10, E20, E40, EF0                    | i10, i20, i30, i60           |
+| AEG        | E10, E20, E40, EF0                    | i10, i20, i30, i60           |
+| Whirlpool  | none yet (no source for SA models)    | none yet                     |
+| Hisense    | none yet (no maker's code list found) | none yet                     |
+
+Defy codes mean different things on different top loader models, so each Defy page names the model for each meaning.
 
 ## Add a new fault code
 
 1. Open `src/data/fault-codes.json`.
-2. If the code comes from a SMEG manual not yet listed, add it under `sources` with an id, the model, the manual title and where you found it.
+2. If the code comes from a maker's manual or support page not yet listed, add it under `sources` with an id, the model, the manual title and where you found it.
 3. Add an entry to `faults`, copying an existing one. Fields:
-   - `brand`: `smeg` (add a brand under `brands` first for another make).
+   - `brand`: `smeg`, `bosch`, `siemens`, `samsung`, `lg`, `defy`, `electrolux` or `aeg` (add a brand under `brands` first for another make, named as in `brandsServiced`).
    - `appliance`: `oven`, `dishwasher` or `washing-machine` (add others under `appliances`).
    - `slug`: the URL part, lowercase, e.g. `e15`. Symptom pages use words, e.g. `not-draining`.
    - `code`: as shown on the display, e.g. `E15`. Leave it out for a symptom page.
