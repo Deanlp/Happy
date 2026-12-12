@@ -1,35 +1,11 @@
 /*
  * The award pass (DESIGN.md), shared by every page on the taste shell: the logo blue as the
- * "written in" colour, the short blue mark over a page's first heading, the index list, the
- * page-to-page transition and the press states. One verb throughout: click into place.
+ * "written in" colour, the index list, the page-to-page transition and the press states. One
+ * verb throughout: click into place.
  */
 :root {
   --blank: #264b96;
   --settle: cubic-bezier(0.2, 1.25, 0.3, 1);
-}
-
-/* the mark: a short rule in the logo blue over the first heading of a page */
-.has-mark::before,
-.page-head h1::before {
-  content: "";
-  display: block;
-  width: 40px;
-  height: 3px;
-  margin-bottom: var(--s-4);
-  border-radius: 2px;
-  background: var(--blank);
-  transform-origin: left;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .has-mark::before,
-  .page-head h1::before {
-    animation: mark-in 640ms var(--settle) 120ms both;
-  }
-}
-@keyframes mark-in {
-  from {
-    transform: scaleX(0);
-  }
 }
 
 /* a static blank: a word written in on its underline (the 404, headings) */
