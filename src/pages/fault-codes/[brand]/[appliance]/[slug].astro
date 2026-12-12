@@ -1,6 +1,6 @@
 ---
 /**
- * One fault code or symptom page (HH-028), e.g. /fault-codes/smeg/dishwasher/e5/.
+ * One fault code or symptom page (HH-028, other brands HH-031), e.g. /fault-codes/smeg/dishwasher/e5/.
  * Content comes from src/data/fault-codes.json. Entries marked "to-verify" show here only on
  * previews, with a warning and noindex; production builds leave them out.
  */
@@ -9,6 +9,7 @@ import PageHead from "../../../../components/taste/PageHead.astro";
 import FaultSafety from "../../../../components/faults/FaultSafety.astro";
 import FaultDisclaimer from "../../../../components/faults/FaultDisclaimer.astro";
 import FaultBook from "../../../../components/faults/FaultBook.astro";
+import FaultBrandNote from "../../../../components/faults/FaultBrandNote.astro";
 import { business } from "../../../../lib/business";
 import { fitDescription, pageTitle } from "../../../../lib/seo";
 import {
@@ -153,6 +154,7 @@ const schema = [
           <dd>{FIX_TEXT[f.fix]}</dd>
         </dl>
         <FaultBook booking={app.booking} brand={brand} fault={faultLine} where="fault-page" />
+        <FaultBrandNote brand={f.brand} name={brand} />
       </div>
     </div>
   </section>
