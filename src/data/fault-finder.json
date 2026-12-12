@@ -16,7 +16,6 @@
             "Check that a timer or delayed start isn't set."
           ],
           "cause": "Often a heating element, the thermostat or a control fault.",
-          "fix": "part",
           "pages": { "smeg": "oven/not-heating" }
         },
         {
@@ -28,7 +27,6 @@
             "Don't line the oven floor or shelves with foil."
           ],
           "cause": "Often a thermostat or temperature sensor, a failed element or a worn door seal.",
-          "fix": "part",
           "pages": { "smeg": "oven/temperature-wrong" }
         },
         {
@@ -39,7 +37,6 @@
             "With the oven off at the wall and cold, check that nothing has fallen behind the back grille. Don't remove the back panel."
           ],
           "cause": "Usually the fan motor or the element around it.",
-          "fix": "part",
           "pages": { "smeg": "oven/fan-not-working" }
         },
         {
@@ -51,7 +48,6 @@
             "Note when it trips: straight away, when it heats, or with the grill or fan on."
           ],
           "cause": "Often a heating element that has failed. It can also be wiring.",
-          "fix": "part",
           "pages": { "smeg": "oven/trips-the-power" }
         },
         {
@@ -62,7 +58,6 @@
             "If you change the bulb yourself, follow your manual. Switch off at the wall and let the oven cool completely first."
           ],
           "cause": "Usually a blown bulb. If not, a lamp holder or wiring fault.",
-          "fix": "part",
           "pages": { "smeg": "oven/light-not-working" }
         },
         {
@@ -73,7 +68,6 @@
             "Check that nothing stops the door from closing."
           ],
           "cause": "A worn door seal or worn door hinges.",
-          "fix": "part",
           "pages": { "smeg": "oven/door-seal" }
         },
         {
@@ -106,8 +100,7 @@
             "Check that the child lock or control lock isn't on.",
             "On an induction hob, use a pan with a magnetic base. A fridge magnet should stick to it."
           ],
-          "cause": "Often a failed plate or element, a switch, or a control board fault.",
-          "fix": "part"
+          "cause": "Often a failed plate or element, a switch, or a control board fault."
         },
         {
           "id": "hob-error",
@@ -116,8 +109,7 @@
             "Wipe the glass dry. Spills on the controls can stop a touch hob from working.",
             "Switch the hob off at its isolator switch for a minute, then on again."
           ],
-          "cause": "A control or sensor fault. Tell us the code when you book.",
-          "fix": "either"
+          "cause": "A control or sensor fault. Tell us the code when you book."
         },
         {
           "id": "cracked-glass",
@@ -125,9 +117,7 @@
           "checks": [
             "Stop using the hob and switch it off at its isolator switch or at the distribution board.",
             "Don't clean or press on the cracked area."
-          ],
-          "cause": "The glass top needs replacing.",
-          "fix": "part"
+          ]
         }
       ]
     },
@@ -144,8 +134,7 @@
             "If it's a recirculating hood, check when the charcoal filter was last replaced.",
             "Try a higher fan speed."
           ],
-          "cause": "Usually clogged filters. If not, the fan motor or a blocked duct.",
-          "fix": "either"
+          "cause": "Usually clogged filters. If not, the fan motor or a blocked duct."
         },
         {
           "id": "not-working",
@@ -154,8 +143,7 @@
             "Check your distribution board for a tripped switch.",
             "Check whether the lights work when the fan doesn't, or the other way round."
           ],
-          "cause": "Often a switch, the motor or a control board fault.",
-          "fix": "part"
+          "cause": "Often a switch, the motor or a control board fault."
         },
         {
           "id": "noisy",
@@ -163,8 +151,7 @@
           "checks": [
             "With the hood switched off, check that the grease filters are clipped in properly."
           ],
-          "cause": "Often a worn fan motor or something loose in the fan.",
-          "fix": "either"
+          "cause": "Often a worn fan motor or something loose in the fan."
         }
       ]
     },
@@ -183,7 +170,6 @@
             "If the hose drains into your sink pipe, check that the sink drains freely."
           ],
           "cause": "Often a blocked filter. If that's clear, the drain pump may be blocked or faulty.",
-          "fix": "either",
           "pages": { "smeg": "dishwasher/not-draining" }
         },
         {
@@ -196,7 +182,6 @@
             "Check that the rinse aid and salt containers are filled, if your model has them."
           ],
           "cause": "Often a blocked filter or spray arm. If the water isn't heating, the heating element may be faulty.",
-          "fix": "either",
           "pages": { "smeg": "dishwasher/not-cleaning" }
         },
         {
@@ -209,7 +194,6 @@
             "Check that a delayed start isn't set and the child lock is off."
           ],
           "cause": "Often the door switch or the control board when the power is fine.",
-          "fix": "either",
           "pages": { "smeg": "dishwasher/wont-start" }
         },
         {
@@ -220,8 +204,7 @@
             "Check that you used dishwasher detergent only. Washing-up liquid makes too much foam.",
             "Don't tip or tilt the machine."
           ],
-          "cause": "Often a door seal, a hose or the pump.",
-          "fix": "either"
+          "cause": "Often a door seal, a hose or the pump."
         }
       ]
     },
@@ -241,7 +224,6 @@
             "Start a rinse and spin programme to test it."
           ],
           "cause": "Often a blocked pump filter or drain hose. If those are clear, the drain pump may be faulty.",
-          "fix": "either",
           "pages": { "smeg": "washing-machine/not-draining" }
         },
         {
@@ -253,7 +235,6 @@
             "Check that the programme has a spin and the speed isn't set to low or none."
           ],
           "cause": "Usually an uneven load. If not, a drain problem, the motor or a drive belt.",
-          "fix": "either",
           "pages": { "smeg": "washing-machine/not-spinning" }
         },
         {
@@ -266,7 +247,6 @@
             "Make sure the programme dial isn't on off, and press Start."
           ],
           "cause": "Often the door lock or the control board when the power is fine.",
-          "fix": "either",
           "pages": { "smeg": "washing-machine/wont-start" }
         },
         {
@@ -277,8 +257,7 @@
             "Check that the pump filter cap is screwed in tightly.",
             "Check the door seal for clothing caught in it, or tears."
           ],
-          "cause": "Often a door seal, a hose or the pump.",
-          "fix": "either"
+          "cause": "Often a door seal, a hose or the pump."
         },
         {
           "id": "shaking",
@@ -288,8 +267,7 @@
             "Check that the machine stands level and all its feet touch the floor.",
             "If the machine is new, check that the transport bolts at the back were removed."
           ],
-          "cause": "Usually an uneven load or a machine that isn't level. If not, worn shock absorbers or drum bearings.",
-          "fix": "either"
+          "cause": "Usually an uneven load or a machine that isn't level. If not, worn shock absorbers or drum bearings."
         }
       ]
     },
@@ -307,8 +285,7 @@
             "On a vented dryer, check that the vent hose isn't kinked, crushed or blocked.",
             "Don't overload the drum."
           ],
-          "cause": "Usually a blocked filter, condenser or vent. If not, the heater or a temperature sensor.",
-          "fix": "either"
+          "cause": "Usually a blocked filter, condenser or vent. If not, the heater or a temperature sensor."
         },
         {
           "id": "not-turning",
@@ -317,8 +294,7 @@
             "Check that the door is properly shut.",
             "Check your distribution board for a tripped switch."
           ],
-          "cause": "Often a broken drive belt, the door switch or the motor.",
-          "fix": "part"
+          "cause": "Often a broken drive belt, the door switch or the motor."
         },
         {
           "id": "burning-smell",
@@ -328,8 +304,7 @@
             "Once it's cool, clean the lint filter and check for lint around the door.",
             "Don't use it again until it has been checked."
           ],
-          "cause": "Often lint build-up or a blocked vent. This is a fire risk, so book a technician.",
-          "fix": "repair"
+          "cause": "Often lint build-up or a blocked vent. This is a fire risk, so book a technician."
         }
       ]
     },
@@ -346,8 +321,7 @@
             "Check that no metal, foil or gold-rimmed dishes were inside.",
             "Don't use it again until it has been checked."
           ],
-          "cause": "Often a damaged cover inside the cavity or a fault that needs a technician. Never open the casing: parts inside hold a dangerous charge even when unplugged.",
-          "fix": "repair"
+          "cause": "Often a damaged cover inside the cavity or a fault that needs a technician. Never open the casing: parts inside hold a dangerous charge even when unplugged."
         },
         {
           "id": "not-heating",
@@ -356,8 +330,7 @@
             "Check that the power level isn't set very low and a defrost setting isn't on.",
             "Never open the casing. Parts inside hold a dangerous charge even when unplugged."
           ],
-          "cause": "Usually a part inside that only a technician should test.",
-          "fix": "part"
+          "cause": "Usually a part inside that only a technician should test."
         },
         {
           "id": "plate",
@@ -366,8 +339,7 @@
             "With the microwave off, check that the glass plate sits properly on its roller ring.",
             "Clean the floor of the cavity and the roller ring."
           ],
-          "cause": "Often a turntable motor or a worn roller ring.",
-          "fix": "part"
+          "cause": "Often a turntable motor or a worn roller ring."
         }
       ]
     }

@@ -13,7 +13,6 @@ import FaultBrandNote from "../../../../components/faults/FaultBrandNote.astro";
 import { business } from "../../../../lib/business";
 import { fitDescription, pageTitle } from "../../../../lib/seo";
 import {
-  FIX_TEXT,
   appliancePath,
   applianceInfo,
   brandName,
@@ -64,7 +63,10 @@ const faq = [
     q: f.code ? `Can I fix ${f.code} myself?` : `What can I check myself?`,
     a: `Switch off at the wall first. Then: ${f.checks.join(" ")}`,
   },
-  { q: "When should I call a technician?", a: `${f.callWhen} ${FIX_TEXT[f.fix]}` },
+  {
+    q: "When should I call a technician?",
+    a: `${f.callWhen} The technician diagnoses the fault and quotes before any repair work starts.`,
+  },
 ];
 const schema = [
   {
@@ -150,8 +152,6 @@ const schema = [
         <dl class="ff-facts">
           <dt>Likely cause</dt>
           <dd>{f.likelyCause}</dd>
-          <dt>Repair or part?</dt>
-          <dd>{FIX_TEXT[f.fix]}</dd>
         </dl>
         <FaultBook booking={app.booking} brand={brand} fault={faultLine} where="fault-page" />
         <FaultBrandNote brand={f.brand} name={brand} />
