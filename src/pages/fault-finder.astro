@@ -76,11 +76,7 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
   moments={[]}
   flow
 >
-  <PageHead
-    crumbs={[{ label: "Fault finder" }]}
-    label="Fault finder"
-    title="What's wrong with your appliance?"
-  >
+  <PageHead crumbs={[{ label: "Fault finder" }]} title="What's wrong with your appliance?">
     <Fragment slot="lead">
       Answer three quick questions. We'll show you the safe checks to try first, and you can book a
       technician if it's still not working.

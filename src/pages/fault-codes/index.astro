@@ -24,11 +24,7 @@ const groups = [...new Set(faults.map((f) => `${f.brand}/${f.appliance}`))].map(
   moments={[]}
   flow
 >
-  <PageHead
-    crumbs={[{ label: "Fault codes" }]}
-    label="Fault codes"
-    title="Appliance fault codes explained"
-  >
+  <PageHead crumbs={[{ label: "Fault codes" }]} title="Appliance fault codes explained">
     <Fragment slot="lead">
       What the code on your appliance means, what you can safely check yourself, and when it's time
       to book a technician.
