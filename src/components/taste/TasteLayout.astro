@@ -246,6 +246,13 @@ const analyticsOn = Boolean(ga4Id());
           grid-column: auto / span 4;
         }
       }
+      /* A small laptop has no room for a sixth word in the bar: the fault finder stays in the
+         Repairs menu there, and in the phone menu (HH-029). */
+      @media (min-width: 1024px) and (max-width: 1179px) {
+        .nav__item--ff {
+          display: none;
+        }
+      }
       .wa-link {
         display: inline-flex;
         align-items: center;
@@ -325,6 +332,9 @@ const analyticsOn = Boolean(ga4Id());
                 </div>
                 <div class="menu-col span-3">
                   <p class="t-label">Good to know</p>
+                  <a href="/fault-finder/">
+                    Fault finder<span>Safe checks and error codes</span>
+                  </a>
                   <a href="/plumbing/">
                     Plumbing<span>Taps, toilets and appliance hoses</span>
                   </a>
@@ -368,6 +378,19 @@ const analyticsOn = Boolean(ga4Id());
           <div class="nav__item">
             <a class="nav__link" href={CARE} aria-current={path === CARE ? "page" : undefined}>
               Appliance care
+            </a>
+          </div>
+          <div class="nav__item nav__item--ff">
+            <a
+              class="nav__link"
+              href="/fault-finder/"
+              aria-current={
+                path.startsWith("/fault-finder/") || path.startsWith("/fault-codes/")
+                  ? "page"
+                  : undefined
+              }
+            >
+              Fault finder
             </a>
           </div>
           <div class="nav__item">
@@ -478,6 +501,12 @@ const analyticsOn = Boolean(ga4Id());
                 </li>
                 <li>
                   <a href="/repair-or-replace/">Repair or replace?</a>
+                </li>
+                <li>
+                  <a href="/fault-finder/">Fault finder</a>
+                </li>
+                <li>
+                  <a href="/fault-codes/">Fault codes</a>
                 </li>
                 <li>
                   <a href="/faq/">Questions</a>

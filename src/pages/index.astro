@@ -243,7 +243,13 @@ const schema = {
     <div class="wrap">
       <div class="section-head idx__head">
         <h2 id="repairs-h">The appliances we repair</h2>
-        <p>Repaired on-site. Something else? Ask us.</p>
+        <p>
+          Repaired on-site. Something else? Ask us. Not sure what's wrong?{" "}
+          <a class="link" href="/fault-finder/">
+            Try the fault finder
+          </a>
+          .
+        </p>
       </div>
       {allBrands && <BrandRoll brands={business.brandsServiced} />}
       <ul class="idx">
