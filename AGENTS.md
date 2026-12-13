@@ -8,6 +8,7 @@ This is the website for **Happy Appliances**, a SMEG-authorised appliance repair
 - If a fact is missing, leave the `{{PLACEHOLDER}}` in `business.json`, build the page around it, and comment on the issue saying what you need. The production build fails while any placeholder remains. That is intended.
 - No made-up reviews, ratings, review counts, customer names, prices, response times or "years of experience". Reviews must be real Google reviews, quoted word for word, with a source link.
 - Fault codes, product lines and technical claims come only from the owner or SMEG documentation. The one exception is fault code pages for other brands the business repairs out of warranty (`brandsServiced`): their codes come only from that maker's own manuals or support pages, cited in `fault-codes.json`. If you can't source it, leave it out and ask.
+- Fault code and fault finder pages never say what a technician will fix, replace or find, or whether a repair needs a part (owner, 12 Dec 2026). They can say what a code means, the safe checks to try, when to book, and that the technician diagnoses the fault and quotes before any repair work starts. Nothing that promises a fix or an outcome.
 
 ## Brand and legal wording
 

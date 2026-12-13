@@ -194,7 +194,6 @@
       ],
       "callWhen": "Book a technician if E1 shows at all. The leak has to be found before the dishwasher is used again.",
       "likelyCause": "A leak inside the machine, often from a hose, a seal or the pump. It needs a technician to find it.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
       "related": ["e2", "e9", "e6"]
@@ -214,7 +213,6 @@
       ],
       "callWhen": "Book a technician if E2 comes back after one restart.",
       "likelyCause": "Often a water inlet valve that doesn't close properly, or a faulty level sensor.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
       "related": ["e1", "e9", "e7"]
@@ -233,7 +231,6 @@
       ],
       "callWhen": "Book a technician if E3 comes back after one restart.",
       "likelyCause": "Usually the heating element or the part that controls it.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
       "related": ["e4", "e11"]
@@ -249,7 +246,6 @@
       "checks": ["Switch the dishwasher off and on again, and start a normal programme."],
       "callWhen": "Book a technician if E4 comes back after one restart.",
       "likelyCause": "A faulty temperature sensor or a loose connection to it.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
       "related": ["e3", "e11"]
@@ -269,7 +265,6 @@
       ],
       "callWhen": "Book a technician if the water is on, the tap is open and E5 still shows.",
       "likelyCause": "Often a blocked or faulty water inlet valve. Low water pressure in the area can also cause it.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
       "related": ["e9", "e7", "e6"]
@@ -289,7 +284,6 @@
       ],
       "callWhen": "Book a technician if the filter is clean, the sink drains and E6 still shows.",
       "likelyCause": "Often a blocked filter or hose. If those are clear, the drain pump may be blocked or faulty.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
       "related": ["not-draining", "e5", "e1"]
@@ -308,7 +302,6 @@
       ],
       "callWhen": "Book a technician if E7 shows after most loads.",
       "likelyCause": "Often the flow meter that measures incoming water, or low water pressure.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
       "related": ["e5", "e9", "e2"]
@@ -327,7 +320,6 @@
       ],
       "callWhen": "Book a technician if E8 comes back after one restart.",
       "likelyCause": "Usually the part that switches water between the spray arms.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-dw-dwf614", "smeg-dw-df352cw", "smeg-dw-lvs655eg"],
       "related": ["e11", "not-cleaning"]
@@ -346,7 +338,6 @@
       ],
       "callWhen": "Book a technician if E9 comes back after one restart.",
       "likelyCause": "Often the water inlet valve or the flow meter.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-dw-df352cw", "smeg-dw-lvs655eg", "smeg-dw-pl4325x"],
       "related": ["e5", "e2", "e7"]
@@ -362,7 +353,6 @@
       "checks": ["Switch the dishwasher off and on again once. If E11 comes back, leave it off."],
       "callWhen": "Book a technician if E11 shows at all.",
       "likelyCause": "Usually the wash pump motor, or something jamming it.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-dw-df352cw", "smeg-dw-pl4325x"],
       "related": ["e8", "e3"]
@@ -382,7 +372,6 @@
       ],
       "callWhen": "Book a technician if the door is properly shut and E01 still shows.",
       "likelyCause": "Often a worn door catch or a faulty door lock.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-wm-lbw712en", "smeg-wm-lbw108e"],
       "related": ["wont-start", "e02"]
@@ -402,7 +391,6 @@
       ],
       "callWhen": "Book a technician if the water is on, the tap is open and E02 still shows.",
       "likelyCause": "Low water pressure, or a blocked or faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["smeg-wm-lbw712en", "smeg-wm-swm107es"],
       "related": ["e04", "e01"]
@@ -423,7 +411,6 @@
       ],
       "callWhen": "Book a technician if the filter is clean and E03 still shows.",
       "likelyCause": "Usually a blocked pump filter. If that's clear, the drain pump may be faulty.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["smeg-wm-lbw712en", "smeg-wm-lbw108e", "smeg-wm-swm107es"],
       "related": ["not-draining", "e04"]
@@ -443,7 +430,6 @@
       ],
       "callWhen": "Book a technician after the machine has drained. SMEG says this alarm needs a technician.",
       "likelyCause": "Often a water inlet valve that doesn't close, or a faulty water level sensor.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-wm-lbw712en", "smeg-wm-lbw108e", "smeg-wm-swm107es"],
       "related": ["e02", "e03"]
@@ -462,7 +448,6 @@
       ],
       "callWhen": "Book a technician. SMEG says this fault needs a technician.",
       "likelyCause": "Usually the heating element or the temperature sensor.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-wm-swm86"],
       "related": ["e07", "e06"]
@@ -481,7 +466,6 @@
       ],
       "callWhen": "Book a technician. SMEG says this fault needs a technician.",
       "likelyCause": "A motor fault, or a problem with its wiring or brushes.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-wm-swm86"],
       "related": ["e08", "not-spinning"]
@@ -500,7 +484,6 @@
       ],
       "callWhen": "Book a technician. SMEG says this fault needs a technician.",
       "likelyCause": "A faulty control board. Power surges can damage these boards.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-wm-swm86"],
       "related": ["e05", "e06"]
@@ -519,7 +502,6 @@
       ],
       "callWhen": "Book a technician. SMEG says this fault needs a technician.",
       "likelyCause": "A motor fault, or a problem with the part that tells the board how fast the motor turns.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["smeg-wm-swm86"],
       "related": ["e06", "not-spinning"]
@@ -539,7 +521,6 @@
       ],
       "callWhen": "Book a technician if the load is balanced and the drum still won't spin, or if water stays in the drum.",
       "likelyCause": "Usually an uneven load. If not, a drain problem, a worn motor or a drive belt can stop the spin.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["smeg-wm-lbw108e"],
       "related": ["not-draining", "e06", "e08"]
@@ -559,7 +540,6 @@
       ],
       "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
       "likelyCause": "Often a blocked pump filter or drain hose. If those are clear, the drain pump may be faulty.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["smeg-wm-lbw108e"],
       "related": ["e03", "not-spinning"]
@@ -579,7 +559,6 @@
       ],
       "callWhen": "Book a technician if the machine has power, the door is shut and it still won't start, or if it keeps tripping the power.",
       "likelyCause": "Often the door lock or the control board when the power is fine.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["smeg-wm-lbw108e"],
       "related": ["e01", "e07"]
@@ -599,7 +578,6 @@
       ],
       "callWhen": "Book a technician if the filter is clean, the sink drains and water still stays in the machine.",
       "likelyCause": "Often a blocked filter. If that's clear, the drain pump may be blocked or faulty.",
-      "fix": "either",
       "status": "to-verify",
       "sources": [],
       "related": ["e6", "not-cleaning"]
@@ -619,7 +597,6 @@
       ],
       "callWhen": "Book a technician if dishes still come out dirty, or if the water isn't getting hot.",
       "likelyCause": "Often a blocked filter or spray arm. If the water isn't heating, the heating element may be faulty.",
-      "fix": "either",
       "status": "to-verify",
       "sources": [],
       "related": ["e8", "e3", "not-draining"]
@@ -639,7 +616,6 @@
       ],
       "callWhen": "Book a technician if the dishwasher has power, the door is shut and it still won't start.",
       "likelyCause": "Often the door switch or the control board when the power is fine.",
-      "fix": "either",
       "status": "to-verify",
       "sources": [],
       "related": ["e1", "not-draining"]
@@ -659,7 +635,6 @@
       ],
       "callWhen": "Book a technician if the oven has power and settings are right but it still won't heat.",
       "likelyCause": "Often a heating element, the thermostat or a control fault.",
-      "fix": "part",
       "status": "to-verify",
       "sources": [],
       "related": ["temperature-wrong", "fan-not-working", "trips-the-power"]
@@ -678,7 +653,6 @@
       ],
       "callWhen": "Book a technician if food keeps cooking wrong with the right settings.",
       "likelyCause": "Often a thermostat or temperature sensor, a failed element or a worn door seal.",
-      "fix": "part",
       "status": "to-verify",
       "sources": [],
       "related": ["not-heating", "door-seal", "fan-not-working"]
@@ -697,7 +671,6 @@
       ],
       "callWhen": "Book a technician if the fan doesn't turn on a fan function, or if it's noisy.",
       "likelyCause": "Usually the fan motor or the element around it.",
-      "fix": "part",
       "status": "to-verify",
       "sources": [],
       "related": ["not-heating", "temperature-wrong"]
@@ -716,7 +689,6 @@
       ],
       "callWhen": "Book a technician if a new bulb doesn't work, or if the cover is stuck or broken.",
       "likelyCause": "Usually a blown bulb. If not, a lamp holder or wiring fault.",
-      "fix": "part",
       "status": "to-verify",
       "sources": [],
       "related": ["not-heating"]
@@ -735,7 +707,6 @@
       ],
       "callWhen": "Book a technician. An oven that trips the power needs to be checked before it's used again.",
       "likelyCause": "Often a heating element that has failed and is leaking current. It can also be wiring.",
-      "fix": "part",
       "status": "to-verify",
       "sources": [],
       "related": ["not-heating"]
@@ -754,7 +725,6 @@
       ],
       "callWhen": "Book a technician if the seal is damaged, or the door drops, sticks or won't close.",
       "likelyCause": "A worn door seal or worn door hinges.",
-      "fix": "part",
       "status": "to-verify",
       "sources": [],
       "related": ["temperature-wrong"]
@@ -775,7 +745,6 @@
       ],
       "callWhen": "Book a technician if E15 shows at all. The leak has to be found before the dishwasher is used again.",
       "likelyCause": "A leak inside the machine, often from a hose, a seal or the pump. It needs a technician to find it.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["bosch-dw-codes"],
       "related": ["e24", "e25", "e18"]
@@ -795,7 +764,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the water pressure is normal and E18 still shows.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["bosch-za-dw-e18", "bosch-dw-codes"],
       "related": ["e15", "e22", "e24"]
@@ -815,7 +783,6 @@
       ],
       "callWhen": "Book a technician if the filter is clean and E22 still shows.",
       "likelyCause": "Food and grease in the filters. If they're clean, a pump or sensor fault.",
-      "fix": "repair",
       "status": "sourced",
       "sources": ["bosch-dw-codes"],
       "related": ["e24", "e25", "e18"]
@@ -836,7 +803,6 @@
       ],
       "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
       "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["bosch-dw-codes"],
       "related": ["e25", "e22", "e15"]
@@ -854,9 +820,8 @@
         "Look into the sump under the filter for broken glass, bones, labels or pips, and lift them out carefully. Glass can be sharp.",
         "Run the programme again."
       ],
-      "callWhen": "Book a technician if the sump is clear and E25 still shows. The pump may need replacing.",
+      "callWhen": "Book a technician if the sump is clear and E25 still shows.",
       "likelyCause": "Broken glass, a bone or a label jammed in the drain pump, or a failed pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["bosch-dw-codes"],
       "related": ["e24", "e22", "e15"]
@@ -876,7 +841,6 @@
       ],
       "callWhen": "If E27 keeps coming back, ask an electrician to check the supply first. Book a technician if the supply is fine.",
       "likelyCause": "Low or unstable mains voltage, for example after load-shedding, or a fault in the house wiring.",
-      "fix": "repair",
       "status": "sourced",
       "sources": ["bosch-dw-codes"],
       "related": ["e18", "e15"]
@@ -897,7 +861,6 @@
       ],
       "callWhen": "Book a technician if the door is properly shut and E16 still shows.",
       "likelyCause": "Washing in the way of the door, or a worn door lock or latch.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["bosch-wm-codes"],
       "related": ["e17", "e18", "e32"]
@@ -917,7 +880,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the water pressure is normal and E17 still shows.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["bosch-wm-codes"],
       "related": ["e18", "e16", "e23"]
@@ -936,9 +898,8 @@
         "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
         "Start a rinse and spin programme to test it."
       ],
-      "callWhen": "Book a technician if the filter is clean and E18 still shows. The drain pump may need replacing.",
+      "callWhen": "Book a technician if the filter is clean and E18 still shows.",
       "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["bosch-za-wm-e18", "bosch-wm-codes"],
       "related": ["e17", "e23", "e33"]
@@ -958,7 +919,6 @@
       ],
       "callWhen": "Book a technician if E23 shows at all. The leak has to be found and fixed.",
       "likelyCause": "A leak from a hose, the pump, the detergent drawer or a seal inside the machine.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["bosch-wm-codes"],
       "related": ["e18", "e17", "e16"]
@@ -979,7 +939,6 @@
       ],
       "callWhen": "Book a technician if the load is balanced, the machine is level and it still won't spin, or if it bangs loudly.",
       "likelyCause": "An uneven load. If the load is fine, worn shock absorbers or a motor fault.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["bosch-wm-codes"],
       "related": ["e33", "e18", "e16"]
@@ -998,7 +957,6 @@
       ],
       "callWhen": "Book a technician if you're using the right amount of detergent and E33 keeps showing.",
       "likelyCause": "Too much detergent, or the wrong kind. Rarely, a pressure sensor fault.",
-      "fix": "repair",
       "status": "sourced",
       "sources": ["bosch-wm-codes"],
       "related": ["e32", "e18", "e17"]
@@ -1019,7 +977,6 @@
       ],
       "callWhen": "Book a technician if E15 shows at all. The leak has to be found before the dishwasher is used again.",
       "likelyCause": "A leak inside the machine, often from a hose, a seal or the pump. It needs a technician to find it.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["siemens-dw-codes"],
       "related": ["e24", "e25", "e18"]
@@ -1039,7 +996,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the water pressure is normal and E18 still shows.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["siemens-dw-codes"],
       "related": ["e15", "e22", "e24"]
@@ -1059,7 +1015,6 @@
       ],
       "callWhen": "Book a technician if the filter is clean and E22 still shows.",
       "likelyCause": "Food and grease in the filters. If they're clean, a pump or sensor fault.",
-      "fix": "repair",
       "status": "sourced",
       "sources": ["siemens-dw-codes"],
       "related": ["e24", "e25", "e18"]
@@ -1080,7 +1035,6 @@
       ],
       "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
       "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["siemens-dw-e24"],
       "related": ["e25", "e22", "e15"]
@@ -1098,9 +1052,8 @@
         "Look into the sump under the filter for broken glass, bones, labels or pips, and lift them out carefully. Glass can be sharp.",
         "Run the programme again."
       ],
-      "callWhen": "Book a technician if the sump is clear and E25 still shows. The pump may need replacing.",
+      "callWhen": "Book a technician if the sump is clear and E25 still shows.",
       "likelyCause": "Broken glass, a bone or a label jammed in the drain pump, or a failed pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["siemens-dw-e25"],
       "related": ["e24", "e22", "e15"]
@@ -1120,7 +1073,6 @@
       ],
       "callWhen": "If E27 keeps coming back, ask an electrician to check the supply first. Book a technician if the supply is fine.",
       "likelyCause": "Low or unstable mains voltage, for example after load-shedding, or a fault in the house wiring.",
-      "fix": "repair",
       "status": "sourced",
       "sources": ["siemens-dw-codes"],
       "related": ["e18", "e15"]
@@ -1141,7 +1093,6 @@
       ],
       "callWhen": "Book a technician if the door is properly shut and E16 still shows.",
       "likelyCause": "Washing in the way of the door, or a worn door lock or latch.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["siemens-za-wm-codes"],
       "related": ["e17", "e18", "e32"]
@@ -1161,7 +1112,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the water pressure is normal and E17 still shows.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["siemens-za-wm-codes"],
       "related": ["e18", "e16", "e23"]
@@ -1180,9 +1130,8 @@
         "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
         "Start a rinse and spin programme to test it."
       ],
-      "callWhen": "Book a technician if the filter is clean and E18 still shows. The drain pump may need replacing.",
+      "callWhen": "Book a technician if the filter is clean and E18 still shows.",
       "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["siemens-za-wm-codes"],
       "related": ["e17", "e23", "e33"]
@@ -1202,7 +1151,6 @@
       ],
       "callWhen": "Book a technician if E23 shows at all. The leak has to be found and fixed.",
       "likelyCause": "A leak from a hose, the pump, the detergent drawer or a seal inside the machine.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["siemens-za-wm-codes"],
       "related": ["e18", "e17", "e16"]
@@ -1223,7 +1171,6 @@
       ],
       "callWhen": "Book a technician if the load is balanced, the machine is level and it still won't spin, or if it bangs loudly.",
       "likelyCause": "An uneven load. If the load is fine, worn shock absorbers or a motor fault.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["siemens-za-wm-codes"],
       "related": ["e33", "e18", "e16"]
@@ -1242,7 +1189,6 @@
       ],
       "callWhen": "Book a technician if you're using the right amount of detergent and E33 keeps showing.",
       "likelyCause": "Too much detergent, or the wrong kind. Rarely, a pressure sensor fault.",
-      "fix": "repair",
       "status": "sourced",
       "sources": ["siemens-za-wm-codes"],
       "related": ["e32", "e18", "e17"]
@@ -1263,7 +1209,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the pressure is normal and 4C still shows.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["samsung-za-wm-codes"],
       "related": ["5c", "oc", "dc"]
@@ -1282,9 +1227,8 @@
         "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
         "Start a rinse and spin programme to test it."
       ],
-      "callWhen": "Book a technician if the filter is clean and 5C still shows. The drain pump may need replacing.",
+      "callWhen": "Book a technician if the filter is clean and 5C still shows.",
       "likelyCause": "Fluff, coins or a sock in the debris filter, a kinked drain hose, or a failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["samsung-za-wm-codes"],
       "related": ["4c", "lc", "oc"]
@@ -1304,7 +1248,6 @@
       ],
       "callWhen": "Book a technician if the door is properly shut and dC still shows.",
       "likelyCause": "Washing in the way of the door, or a worn door lock or latch.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["samsung-za-wm-codes"],
       "related": ["4c", "ue", "5c"]
@@ -1324,7 +1267,6 @@
       ],
       "callWhen": "Book a technician if the load is balanced, the machine is level and it still won't spin.",
       "likelyCause": "An uneven load or a machine that isn't level. If those are fine, worn shock absorbers or a motor fault.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["samsung-za-wm-codes"],
       "related": ["3c", "5c", "dc"]
@@ -1344,7 +1286,6 @@
       ],
       "callWhen": "Book a technician if OC comes back. Don't keep using the machine while it overfills.",
       "likelyCause": "A faulty water inlet valve or water level sensor.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["samsung-za-wm-codes"],
       "related": ["4c", "5c", "lc"]
@@ -1364,7 +1305,6 @@
       ],
       "callWhen": "Book a technician if the hose is fitted correctly and LC still shows.",
       "likelyCause": "A drain hose that is too low, kinked or blocked, or a leak inside the machine.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["samsung-za-wm-codes"],
       "related": ["5c", "oc", "4c"]
@@ -1384,7 +1324,6 @@
       ],
       "callWhen": "Book a technician if 3C comes back.",
       "likelyCause": "A motor, motor sensor or control board fault, or an overloaded drum.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["samsung-za-wm-codes"],
       "related": ["ue", "hc", "5c"]
@@ -1404,7 +1343,6 @@
       ],
       "callWhen": "Book a technician if HC comes back.",
       "likelyCause": "A faulty heating element or temperature sensor.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["samsung-za-wm-codes"],
       "related": ["3c", "4c", "oc"]
@@ -1424,7 +1362,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the pressure is normal and 4C still shows.",
       "likelyCause": "A closed tap, a blocked valve filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["samsung-za-dw-codes", "samsung-af-dw-codes"],
       "related": ["5c", "lc", "hc"]
@@ -1445,7 +1382,6 @@
       ],
       "callWhen": "Book a technician if the filter and hose are clear and 5C still shows.",
       "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["samsung-za-dw-codes", "samsung-af-dw-codes"],
       "related": ["4c", "lc", "3c"]
@@ -1467,7 +1403,6 @@
       ],
       "callWhen": "Book a technician if LC comes back after the base has dried out, or if you can see water leaking.",
       "likelyCause": "A loose or split hose, a worn door seal, too much foam, or a dishwasher that isn't level.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["samsung-za-dw-codes", "samsung-af-dw-codes"],
       "related": ["5c", "4c", "hc"]
@@ -1486,7 +1421,6 @@
       ],
       "callWhen": "Book a technician if HC comes back.",
       "likelyCause": "A faulty heating element, temperature sensor or control board.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["samsung-af-dw-codes"],
       "related": ["3c", "4c", "5c"]
@@ -1506,7 +1440,6 @@
       ],
       "callWhen": "Book a technician if 3C comes back.",
       "likelyCause": "A faulty wash pump, or something stuck in it.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["samsung-af-dw-codes"],
       "related": ["hc", "5c", "4c"]
@@ -1525,9 +1458,8 @@
         "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
         "Start a rinse and spin programme to test it."
       ],
-      "callWhen": "Book a technician if the filter is clean and OE still shows. The drain pump may need replacing.",
+      "callWhen": "Book a technician if the filter is clean and OE still shows.",
       "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["lg-wm-codes"],
       "related": ["ie", "fe", "ue"]
@@ -1547,7 +1479,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the pressure is normal and IE still shows. LG says the inlet valve may be faulty.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["lg-wm-codes"],
       "related": ["oe", "pe", "fe"]
@@ -1567,7 +1498,6 @@
       ],
       "callWhen": "Book a technician if the load is balanced, the machine is level and it still won't spin.",
       "likelyCause": "An uneven load or a machine that isn't level. If those are fine, worn shock absorbers or a motor fault.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["lg-wm-codes"],
       "related": ["le", "oe", "de"]
@@ -1587,7 +1517,6 @@
       ],
       "callWhen": "Book a technician if the door is properly shut and dE still shows.",
       "likelyCause": "Washing in the way of the door, or a worn door lock or latch.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["lg-wm-codes"],
       "related": ["ue", "le", "ie"]
@@ -1607,7 +1536,6 @@
       ],
       "callWhen": "Book a technician if LE keeps coming back.",
       "likelyCause": "An overloaded drum, an object jamming the drum, or a motor or motor sensor fault.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["lg-wm-codes"],
       "related": ["ue", "oe", "de"]
@@ -1626,7 +1554,6 @@
       ],
       "callWhen": "Book a technician if PE comes back.",
       "likelyCause": "A faulty water level (pressure) sensor or a blocked sensor hose.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["lg-wm-codes"],
       "related": ["fe", "ie", "oe"]
@@ -1646,7 +1573,6 @@
       ],
       "callWhen": "Book a technician if FE comes back. Don't keep using the machine while it overfills.",
       "likelyCause": "A faulty water inlet valve or water level sensor.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["lg-wm-codes"],
       "related": ["pe", "ie", "oe"]
@@ -1666,7 +1592,6 @@
       ],
       "callWhen": "Book a technician if tE comes back.",
       "likelyCause": "A faulty temperature sensor or heating element.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["lg-wm-codes"],
       "related": ["pe", "fe", "le"]
@@ -1687,7 +1612,6 @@
       ],
       "callWhen": "Book a technician if the dishwasher is level and AE comes back, or if AE shows with no water on the floor.",
       "likelyCause": "Too much foam, a dishwasher that isn't level, or a leak from a hose or seal.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["lg-dw-codes"],
       "related": ["oe", "ie", "be"]
@@ -1707,7 +1631,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the pressure is normal and IE still shows.",
       "likelyCause": "A closed valve, low water pressure or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["lg-dw-codes"],
       "related": ["oe", "ae", "he"]
@@ -1728,7 +1651,6 @@
       ],
       "callWhen": "Book a technician if water stays above the filter after these checks.",
       "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["lg-dw-codes"],
       "related": ["ie", "ae", "be"]
@@ -1747,7 +1669,6 @@
       ],
       "callWhen": "Book a technician. LG says this fault needs a technician.",
       "likelyCause": "A faulty heater, temperature sensor or control board.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["lg-dw-codes"],
       "related": ["ie", "oe", "ae"]
@@ -1767,7 +1688,6 @@
       ],
       "callWhen": "Book a technician if bE shows when there's no foam in the machine.",
       "likelyCause": "Washing-up liquid or too much detergent. Rarely, a sensor fault.",
-      "fix": "repair",
       "status": "sourced",
       "sources": ["lg-dw-codes"],
       "related": ["ae", "oe", "ie"]
@@ -1788,7 +1708,6 @@
       ],
       "callWhen": "Book a technician if the water supply and hoses are fine and E1 still shows.",
       "likelyCause": "Low water pressure or a blocked inlet filter (filling), or a blocked drain hose or pump (draining).",
-      "fix": "either",
       "status": "sourced",
       "sources": ["defy-dtl160", "defy-dtl153"],
       "related": ["e2", "e3", "e4"]
@@ -1808,7 +1727,6 @@
       ],
       "callWhen": "Book a technician if the lid is shut, the hose is clear and E2 still shows.",
       "likelyCause": "A kinked or blocked drain hose or pump, or a faulty lid switch.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["defy-dtl160", "defy-dtl153"],
       "related": ["e1", "e3", "e4"]
@@ -1829,7 +1747,6 @@
       ],
       "callWhen": "Book a technician if the load is balanced, the machine is level and E3 keeps showing.",
       "likelyCause": "An uneven load. If the load is fine, worn suspension rods or a motor fault.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["defy-dtl160", "defy-dtl153"],
       "related": ["e1", "e2", "e4"]
@@ -1849,7 +1766,6 @@
       ],
       "callWhen": "Book a technician if E4 shows on a machine that is overfilling, or if the water supply is fine and E4 still shows.",
       "likelyCause": "A faulty water inlet valve or water level sensor, or low water pressure.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["defy-dtl160", "defy-dtl153"],
       "related": ["e1", "e2", "e3"]
@@ -1869,7 +1785,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the pressure is normal and E10 still shows.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["electrolux-wm-e10", "electrolux-wm-codes"],
       "related": ["e20", "e40", "ef0"]
@@ -1888,9 +1803,8 @@
         "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
         "Start a rinse and spin programme to test it."
       ],
-      "callWhen": "Book a technician if the filter is clean and E20 still shows. The drain pump may need replacing.",
+      "callWhen": "Book a technician if the filter is clean and E20 still shows.",
       "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["electrolux-wm-e20", "electrolux-wm-codes"],
       "related": ["e10", "ef0", "e40"]
@@ -1909,9 +1823,8 @@
         "If the drum is packed full, take a few items out.",
         "Start the programme again."
       ],
-      "callWhen": "Book a technician if the door is properly shut and E40 still shows. The door lock may need replacing.",
+      "callWhen": "Book a technician if the door is properly shut and E40 still shows.",
       "likelyCause": "Washing in the way of the door, or a worn door lock.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["electrolux-wm-e40", "electrolux-wm-codes"],
       "related": ["e10", "e20", "ef0"]
@@ -1931,7 +1844,6 @@
       ],
       "callWhen": "Book a technician if there's water on the floor, or if EF0 keeps showing with the right detergent and a balanced load.",
       "likelyCause": "Too much detergent, an uneven load, or a leak inside the machine.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["electrolux-wm-codes"],
       "related": ["e20", "e10", "e40"]
@@ -1952,7 +1864,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the pressure is normal and i10 still shows.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["electrolux-dw-i10", "electrolux-dw-codes"],
       "related": ["i20", "i30", "i60"]
@@ -1973,7 +1884,6 @@
       ],
       "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
       "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["electrolux-dw-i20", "electrolux-dw-codes"],
       "related": ["i10", "i30", "i60"]
@@ -1995,7 +1905,6 @@
       ],
       "callWhen": "Book a technician if i30 comes back once the base has dried out. The leak has to be found before the dishwasher is used again.",
       "likelyCause": "A leak from a hose, a seal or the pump, or foam or spray escaping from the tub.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["electrolux-dw-i30", "electrolux-dw-codes"],
       "related": ["i20", "i10", "i60"]
@@ -2015,7 +1924,6 @@
       ],
       "callWhen": "Book a technician if i60 comes back.",
       "likelyCause": "A faulty heating element, temperature sensor or control board.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["electrolux-dw-codes"],
       "related": ["i10", "i20", "i30"]
@@ -2035,7 +1943,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the pressure is normal and E10 still shows.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["aeg-wm-codes"],
       "related": ["e20", "e40", "ef0"]
@@ -2054,9 +1961,8 @@
         "Check that the drain hose isn't kinked, squashed or pushed too far into the standpipe.",
         "Start a rinse and spin programme to test it."
       ],
-      "callWhen": "Book a technician if the filter is clean and E20 still shows. The drain pump may need replacing.",
+      "callWhen": "Book a technician if the filter is clean and E20 still shows.",
       "likelyCause": "Fluff, coins or a sock in the pump filter, a kinked drain hose, or a failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["aeg-wm-codes"],
       "related": ["e10", "ef0", "e40"]
@@ -2075,9 +1981,8 @@
         "If the drum is packed full, take a few items out.",
         "Start the programme again."
       ],
-      "callWhen": "Book a technician if the door is properly shut and E40 still shows. The door lock may need replacing.",
+      "callWhen": "Book a technician if the door is properly shut and E40 still shows.",
       "likelyCause": "Washing in the way of the door, or a worn door lock.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["aeg-wm-codes"],
       "related": ["e10", "e20", "ef0"]
@@ -2097,7 +2002,6 @@
       ],
       "callWhen": "Book a technician if there's water on the floor, or if EF0 keeps showing with the right detergent and a balanced load.",
       "likelyCause": "Too much detergent, an uneven load, or a leak inside the machine.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["aeg-wm-codes"],
       "related": ["e20", "e10", "e40"]
@@ -2118,7 +2022,6 @@
       ],
       "callWhen": "Book a technician if the tap is open, the pressure is normal and i10 still shows.",
       "likelyCause": "Low water pressure, a blocked inlet filter or a faulty water inlet valve.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["aeg-dw-codes"],
       "related": ["i20", "i30", "i60"]
@@ -2139,7 +2042,6 @@
       ],
       "callWhen": "Book a technician if the filter and hose are clear and the water still won't drain.",
       "likelyCause": "A blocked filter, drain hose or sink trap, or a blocked or failed drain pump.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["aeg-dw-codes"],
       "related": ["i10", "i30", "i60"]
@@ -2161,7 +2063,6 @@
       ],
       "callWhen": "Book a technician if i30 comes back once the base has dried out. The leak has to be found before the dishwasher is used again.",
       "likelyCause": "A leak from a hose, a seal or the pump, or foam or spray escaping from the tub.",
-      "fix": "either",
       "status": "sourced",
       "sources": ["aeg-dw-codes"],
       "related": ["i20", "i10", "i60"]
@@ -2181,7 +2082,6 @@
       ],
       "callWhen": "Book a technician if i60 comes back.",
       "likelyCause": "A faulty heating element, temperature sensor or control board.",
-      "fix": "part",
       "status": "sourced",
       "sources": ["aeg-dw-codes"],
       "related": ["i10", "i20", "i30"]

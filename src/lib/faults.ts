@@ -8,9 +8,6 @@ import { business } from "./business";
  * Both JSON files are checked here at build time, so a typo in a new entry fails the build.
  */
 
-const Fix = z.enum(["repair", "part", "either"]);
-export type Fix = z.infer<typeof Fix>;
-
 const Fault = z.object({
   brand: z.string(),
   appliance: z.string(),
@@ -27,7 +24,6 @@ const Fault = z.object({
   checks: z.array(z.string()).min(1),
   callWhen: z.string(),
   likelyCause: z.string(),
-  fix: Fix,
   status: z.enum(["verified", "sourced", "to-verify"]),
   sources: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
@@ -50,7 +46,6 @@ const Symptom = z.object({
   gas: z.boolean().optional(),
   checks: z.array(z.string()).optional(),
   cause: z.string().optional(),
-  fix: Fix.optional(),
   /** Library page per brand id, as "appliance/slug". */
   pages: z.record(z.string(), z.string()).optional(),
 });
@@ -115,14 +110,6 @@ export function faultName(f: FaultEntry): string {
     ? `${brandName(f.brand)} ${a} ${f.code}`
     : `${brandName(f.brand)} ${a} ${f.symptom}`;
 }
-
-/** Plain words for the repair-or-part guide. */
-export const FIX_TEXT: Record<Fix, string> = {
-  repair: "Usually fixed on the visit, without a new part.",
-  part: "Often needs a new part. We quote before fitting it.",
-  either:
-    "Could be a simple repair or a new part. The technician tells you which, and quotes first.",
-};
 
 /** Codes match however they're typed: "e 05", "Er05", "E5" all become "e5". */
 export function normaliseCode(raw: string): string {

@@ -13,7 +13,6 @@ import FaultDisclaimer from "../components/faults/FaultDisclaimer.astro";
 import { business, callOutFeeText, telHref, whatsappNumber } from "../lib/business";
 import { pageTitle } from "../lib/seo";
 import {
-  FIX_TEXT,
   brandName,
   brandPath,
   faultPath,
@@ -38,7 +37,6 @@ for (const f of published) {
     checks: f.checks,
     callWhen: f.callWhen,
     cause: f.likelyCause,
-    fix: f.fix,
     url: faultPath(f),
   });
 }
@@ -58,7 +56,6 @@ const data = {
     })),
   })),
   codes,
-  fixText: FIX_TEXT,
   wa: whatsappNumber(),
   trading: business.tradingName,
 };
@@ -195,8 +192,6 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
               <dl class="ff-facts">
                 <dt data-r-cause-dt>Likely cause</dt>
                 <dd data-r-cause></dd>
-                <dt data-r-fix-dt>Repair or part?</dt>
-                <dd data-r-fix></dd>
               </dl>
               <div class="btn-row">
                 <a
@@ -276,14 +271,12 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
 </TasteLayout>
 
 <script>
-  type Fix = "repair" | "part" | "either";
   interface Symptom {
     id: string;
     label: string;
     gas?: boolean;
     checks?: string[];
     cause?: string;
-    fix?: Fix;
     pages: Record<string, string>;
   }
   interface Appliance {
@@ -301,14 +294,12 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
     checks: string[];
     callWhen: string;
     cause: string;
-    fix: Fix;
     url: string;
   }
   interface Data {
     brands: string[];
     appliances: Appliance[];
     codes: Record<string, Code[]>;
-    fixText: Record<Fix, string>;
     wa: string;
     trading: string;
   }
@@ -400,7 +391,6 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
       checks?: string[];
       call: string;
       cause?: string;
-      fix?: Fix;
       fault: string;
       more?: string;
     }) => {
@@ -426,9 +416,6 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
       $("[data-r-cause-dt]").hidden = !hasCause;
       $("[data-r-cause]").hidden = !hasCause;
       $("[data-r-cause]").textContent = r.cause ?? "";
-      $("[data-r-fix-dt]").hidden = !r.fix;
-      $("[data-r-fix]").hidden = !r.fix;
-      $("[data-r-fix]").textContent = r.fix ? data.fixText[r.fix] : "";
       const links = bookingLink(r.fault);
       $<HTMLAnchorElement>("[data-r-book]").href = links.book;
       $<HTMLAnchorElement>("[data-r-wa]").href = links.wa;
@@ -457,7 +444,7 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
         return result({
           kind: "unknown",
           title: `Something else wrong with your ${a.name.toLowerCase()}`,
-          call: "Tell us what it's doing when you book, and a technician will find the fault.",
+          call: "Tell us what it's doing when you book. A technician will diagnose it and quote before any repair work starts.",
           fault: "a fault not listed in the fault finder",
         });
       }
@@ -467,7 +454,7 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
         return result({
           kind: "gas",
           title: s.label.replace(/^I /, "You "),
-          call: "Once the gas is off and the smell has gone, book a technician to find the fault. Don't use the appliance until it has been checked.",
+          call: "Once the gas is off and the smell has gone, book a technician to check it. Don't use the appliance until it has been checked.",
           fault: s.label.toLowerCase(),
         });
       }
@@ -477,7 +464,6 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
         checks: s.checks,
         call: "Book a technician if the checks didn't help.",
         cause: s.cause,
-        fix: s.fix,
         fault: s.label.toLowerCase(),
         more: state.brand ? s.pages[state.brand] : undefined,
       });
@@ -501,7 +487,6 @@ const codeBrands = [...new Set(published.filter((f) => f.code).map((f) => f.bran
           checks: hit.checks,
           call: hit.callWhen,
           cause: hit.cause,
-          fix: hit.fix,
           fault: `shows ${hit.code} (${hit.headline})`,
           more: hit.url,
         });
